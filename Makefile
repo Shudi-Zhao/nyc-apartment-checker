@@ -4,7 +4,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 LOCAL := $(shell PYTHONPATH=src python3 -m nyc_checker.config)
 PY := $(LOCAL)/venv/bin/python
 
-.PHONY: public-db app simulate monitor ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
+.PHONY: map public-db app simulate monitor ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
 
 setup:            ## Create the Python environment
 	mkdir -p "$(LOCAL)"
@@ -56,3 +56,5 @@ monitor:          ## Score finished conversations, check limits, fill the review
 	"$(PY)" -W ignore -m evals.monitor
 public-db:        ## The copy that may be published: no apartment numbers, no names in notes
 	"$(PY)" -m nyc_checker.data.public
+map:              ## Where the buildings are, for the map page
+	"$(PY)" -m nyc_checker.data.map

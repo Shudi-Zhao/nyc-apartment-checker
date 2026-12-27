@@ -1,7 +1,7 @@
 /* Selectors use Streamlit 1.69 test ids. Check the page after changing the pinned version. */
 :root { --sign: #006341; --ink: #16211c; --quiet: #55635c; --line: #d3ddd8; --tint: #edf3f0; --hazard: #b3261e; }
 
-[data-testid="stMainBlockContainer"] { max-width: 820px; padding: 4rem 1.25rem 3rem; }
+[data-testid="stMainBlockContainer"] { max-width: 820px; padding: 4.75rem 1.25rem 3rem; }
 [data-testid="stHeader"] { background: transparent; }
 h1 { letter-spacing: -0.02em; text-wrap: balance; }
 h3 { font-size: 1.35rem !important; }
@@ -39,7 +39,7 @@ dl.tiles { padding: 0 !important; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
 
 @media (max-width: 640px) {
-  [data-testid="stMainBlockContainer"] { padding: 3.25rem 1rem 2rem; }
+  [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 2rem; }
   h1 { font-size: 2rem !important; }
   .sign strong { font-size: 1.35rem; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
@@ -54,3 +54,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 [data-testid="stCaptionContainer"] { opacity: 1; color: var(--quiet); }
 [data-testid="stCaptionContainer"] :is(p, a) { opacity: 1; }
 [data-testid="stCaptionContainer"] a { color: var(--sign) !important; }
+
+/* Map page */
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin: 0; padding: 0 !important; list-style: none; font-size: 0.92rem; }
+.legend li { display: flex; align-items: center; gap: 0.45rem; margin: 0 !important; padding: 0 !important; }
+.legend li::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #788f85; }
+.legend .open::before { background: #de8700; }
+.legend .open-c::before { background: var(--hazard); }
+.maplibregl-canvas:focus-visible { outline: 3px solid var(--sign); outline-offset: -3px; }

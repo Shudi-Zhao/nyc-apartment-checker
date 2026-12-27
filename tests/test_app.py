@@ -194,7 +194,7 @@ def test_page_shows_a_saved_example(page):
 def test_address_without_records_says_why(page, monkeypatch):
     from nyc_checker import mcp_server
     b = mcp_server.Building(bin=None, address="473 73 STREET", borough="BROOKLYN")
-    monkeypatch.setattr(mcp_server, "find_building", lambda *a: mcp_server.FoundBuilding(
+    monkeypatch.setattr("app.parts.find_building", lambda *a: mcp_server.FoundBuilding(
         status="candidates", reason="", notes=[], building=None, candidates=[b], sources=[]))
     check(page, "473 73rd street")
     assert not page.exception and "not in the housing department's building list" in page.info[0].value
@@ -204,3 +204,26 @@ def test_address_without_records_says_why(page, monkeypatch):
 def test_building_html_escapes_text():
     from app.evidence import building_html
     assert "<script" not in building_html({"address": "<script>x", "borough": "BRONX", "homes": None, "year_built": None}).lower()
+
+
+def test_map_page_finds_a_building_and_hands_it_to_the_chat(page):
+    page.switch_page("pages/map.py").run()
+    assert not page.exception
+    page.text_input(key="map_address").set_value("1410 Prospect Ave")
+    check_button = next(b for b in page.button if b.label == "Check")
+    check_button.click().run()
+    assert not page.exception
+    assert "1410 Prospect Avenue" in " ".join(h.proto.body for h in page.get("html"))
+    next(b for b in page.button if b.label == "Ask about this building").click().run()
+    assert not page.exception and page.session_state.building["address"] == "1410 PROSPECT AVENUE"
+
+
+def test_map_file_is_complete_and_in_the_city():
+    from pathlib import Path
+
+    import numpy as np
+    with np.load(Path(__file__).parents[1] / "app/map.npz") as p:
+        assert len(p["bbl"]) == len(p["lon"]) == len(p["lat"]) == len(p["status"]) == len(set(p["bbl"].tolist()))
+        assert p["placed"] <= p["buildings"] and set(p["status"].tolist()) == {0, 1, 2}
+        assert 40.4 < p["lat"].min() and p["lat"].max() < 41 and -74.3 < p["lon"].min() and p["lon"].max() < -73.6
+        assert set(p.files) == {"bbl", "lon", "lat", "status", "buildings", "placed"}  # nothing else gets published

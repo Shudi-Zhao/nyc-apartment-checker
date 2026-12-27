@@ -14,19 +14,21 @@ try:
 except ModuleNotFoundError:  # started by a host, with only this folder on the path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from app import hosting
-from app.evidence import building_html, panel, safe
+from app.evidence import panel, safe
+from app.parts import address_form, scroll_to, search, show_building, style
 from app.service import respond, thumbs
 from nyc_checker import config
 from nyc_checker.agent import Conversation
 from nyc_checker.limits import Limits, invites_from_settings
-from nyc_checker.mcp_server import find_building, get_building_history
 
 st.set_page_config(page_title="NYC Apartment Checker", page_icon=":material/apartment:")
-st.html(Path(__file__).parent / "style.css")
+style()
 hosting.prepare()
 state = st.session_state
 if "conversation" not in state:
     state.update(visit=uuid.uuid4().hex, conversation=Conversation(), turns=[], building=None, told=None, found=None)
+if "from_map" in state:  # chosen on the map page
+    state.update(building=state.pop("from_map"), found=None)
 
 
 SUGGESTED = ["Has the heat been a problem?", "Any mice or roaches?", "Any bedbugs?", "What is still not fixed?"]
@@ -42,15 +44,8 @@ def limits() -> Limits:
     return Limits(invites=invites_from_settings())
 
 
-@st.cache_data
-def overview(bin_: int) -> dict:
-    return get_building_history(bin_).model_dump(mode="json")
-
-
 def look_up() -> None:
-    """The address box. Uses the database only, so it costs nothing and is not limited."""
-    typed = state.address.strip()
-    state.found = find_building(typed[:200], state.borough).model_dump(mode="json") if typed else None
+    state.found = search(state.address, state.borough)
     state.building = state.found["building"] if state.found else None
     if state.found and len(state.found["candidates"]) == 1 and state.found["candidates"][0]["bin"] is None:
         choose(state.found["candidates"][0])  # nothing to choose between: say why it has no records
@@ -87,17 +82,6 @@ def ask(question: str) -> None:
     state.asked = question
 
 
-def scroll_to(target: str) -> None:
-    """Bring a part of the page to the top of the window, once it is laid out. Only our own fixed names are passed in,
-    never visitors' text."""
-    st.html(f"""<script>
-        setTimeout(() => {{
-            const part = document.querySelector(".st-key-{target}");
-            if (part) {{ part.style.scrollMarginTop = "1.5rem"; part.scrollIntoView({{behavior: "smooth", block: "start"}}); }}
-        }}, 300);
-        </script>""", unsafe_allow_javascript=True)
-
-
 def records(cards: list[dict]) -> None:
     for card in cards:
         st.markdown(f"**{card['title']}**  \n{card['topic']}, {card['period']}")
@@ -107,29 +91,12 @@ def records(cards: list[dict]) -> None:
         st.caption(f"[{s['dataset']}]({s['url']}), downloaded {s['data_date']}")
 
 
-def show_building(b: dict) -> None:
-    if b["bin"]:
-        seen = overview(b["bin"])
-        st.html(building_html(b, seen))
-        st.caption(f"City records from {seen['period_start']} to {seen['period_end']}. Few records does not prove a building "
-                   "is problem-free: some problems are never reported.")
-        return
-    st.html(building_html(b))
-    st.info("This address exists, but it is not in the housing department's building list, so its records "
-            "cannot be looked up here. That is common for one and two family homes. It can also be a side entrance of a building listed "
-            "under another address. It does not mean the building is problem-free.", icon=":material/info:")
-
-
 with st.container(key="top"):
     st.title("Check a building before you rent")
     st.markdown("See what New York City has on record about heat, pests, violations, bedbugs and evictions.")
 
-with st.form("find", border=False):
-    address, borough, go = st.columns([5, 3, 2], vertical_alignment="bottom")
-    address.text_input("Address", key="address", placeholder="1866 Ocean Avenue", max_chars=200)
-    borough.selectbox("Borough", ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"], index=None,
-                      key="borough", placeholder="Any borough")
-    go.form_submit_button("Check", on_click=look_up, type="primary", width="stretch")
+address_form(look_up)
+st.page_link("pages/map.py", label="Or find it on the map", icon=":material/map:")
 
 if state.building:
     show_building(state.building)

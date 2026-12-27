@@ -379,3 +379,17 @@ Now the page gives the reason, and the chat gets the address too.
 
 The page was redesigned at the same time: one column instead of two, the address box first, the building's name as a street sign, its main counts
 as tiles, and suggested questions once a building is found. The agent and its tests did not change.
+
+### A map of what the app covers
+
+The owner asked for a map, so that people can see which buildings the app knows and look around. It is a second page, at `/map`: 354,320 of
+359,486 buildings, as 336,396 dots, because the city gives places by tax lot. Clicking a dot shows the building's counts, and a button takes it to
+the chat. It uses no AI, so it costs nothing per visitor.
+
+- **Too many dots for the built-in map**, which sends each one as text. The page sends 9 bytes per dot, once, and a small layer draws them all.
+- **The first version was unfair.** Dots with hazardous violations were drawn last and covered the rest, so the city looked mostly red. About one
+  building in eight has one open. The dots are now drawn in mixed order.
+- Two bugs found by looking at the page: the map sometimes started before its data arrived, and the dots were invisible because of a shader error that
+  nothing reported. It is now reported in the browser's console.
+- **The tests failed on GitHub after the redesign was pushed.** One new test only worked with the full database. The app was fine, but the push
+  should have waited for a run on the tiny database that GitHub uses. The test is fixed, and all three databases are now run before a push.
