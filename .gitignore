@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 *.duckdb
+!tests/sample.duckdb
 *.duckdb.wal
 *.csv
 *.csv.gz

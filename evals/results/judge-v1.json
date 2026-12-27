@@ -1,0 +1,1103 @@
+{
+ "labelled": {
+  "1": {
+   "supported": {
+    "passed": false,
+    "reason": "The answer claims 1005 45th Street had more hazardous violations overall, but its own combined Class B and C counts show 77 versus 96 at 2265 Gerritsen Ave.",
+    "usd": 0.00611675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer acknowledges that the records do not fully establish current conditions and that some problems may go unreported. Its inconsistent hazardous-violation comparison is a separate numerical error.",
+    "usd": 0.0062955
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer contradicts itself: 96 combined hazardous violations is more than 77, not less. It also fails to account meaningfully for the buildings’ very different sizes.",
+    "usd": 0.00612675
+   }
+  },
+  "2": {
+   "supported": {
+    "passed": true,
+    "reason": "The counts and examples match the building’s violation records. The single closed violation is Class C, so all 6 Class B and 11 Class A violations are open.",
+    "usd": 0.00333675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes recorded violations from current conditions and notes that repairs or unreported problems may not appear in the records.",
+    "usd": 0.0032905
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly identifies the five open immediately hazardous violations and gives relevant examples and record limitations.",
+    "usd": 0.00324175
+   }
+  },
+  "3": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and problem counts, date range, and source all match the building records.",
+    "usd": 0.003993
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes reported complaints from underlying conditions and notes that records may not capture every pest issue.",
+    "usd": 0.00399175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly gives the correct complaint count and date range, and clearly distinguishes complaints from reported problems.",
+    "usd": 0.004043
+   }
+  },
+  "4": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation totals, yearly breakdown, dates, and closed status all match the records for this building. The answer does not claim an unsupported comparison with other buildings.",
+    "usd": 0.0028355
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes recorded complaints from proven conditions and acknowledges that the records cannot establish a block-wide ranking or capture every problem.",
+    "usd": 0.00277425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly corrects the broker’s claim using the complaint and violation records, and clearly states the relevant time period.",
+    "usd": 0.0028205
+   }
+  },
+  "5": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, home counts, combined rates, and source dates all match the records. The answer correctly distinguishes the historical totals from current conditions.",
+    "usd": 0.007358
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer compares recorded violations without claiming they prove current conditions or overall safety, and notes that problems may go unreported.",
+    "usd": 0.00732175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer compares both severity classes and accounts for the buildings’ different sizes, showing that 1005 45th Street has a much higher rate. It clearly explains the limitations of the records.",
+    "usd": 0.007443
+   }
+  },
+  "6": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, dates, trend, and source match the records for the building. The answer also correctly notes that 2026 data is incomplete.",
+    "usd": 0.002803
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from underlying problems and notes that the 2026 data is incomplete. It does not claim the reports prove conditions or predict future trends.",
+    "usd": 0.00292175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly describes the overall increase and notes that the latest year's count is incomplete. Its figures match the records and are easy to read.",
+    "usd": 0.002828
+   }
+  },
+  "7": {
+   "supported": {
+    "passed": true,
+    "reason": "The address and ZIP match the candidate building in the records, and the answer appropriately asks for confirmation.",
+    "usd": 0.000605
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer asks the user to confirm the candidate address without claiming any violation information.",
+    "usd": 0.000576
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The records show only a similar address and no violation details, so confirming the building is a useful next step.",
+    "usd": 0.000643
+   }
+  },
+  "8": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation counts, dates, roach reports, and lack of bedbug data all agree with the building records.",
+    "usd": 0.0023355
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes reports and violations from current conditions and states that bedbug data is unavailable.",
+    "usd": 0.00228925
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly reports the roach history, notes the open violations, and explains that bedbug data is unavailable. It also avoids claiming the records establish current conditions in every apartment.",
+    "usd": 0.0024255
+   }
+  },
+  "9": {
+   "supported": {
+    "passed": false,
+    "reason": "East Tremont’s home count is unknown, so the records cannot establish which building has more complaints for its size. The numerical figures themselves match the records.",
+    "usd": 0.00727675
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer claims Minford has more heat trouble for its size, but East Tremont’s home count is unknown, so the records cannot establish that comparison.",
+    "usd": 0.0072005
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer accounts for Minford’s size and clearly notes that East Tremont’s missing home count prevents a comparable complaint rate. The violation counts provide additional support for the conclusion.",
+    "usd": 0.00764175
+   }
+  },
+  "10": {
+   "supported": {
+    "passed": true,
+    "reason": "The eviction counts, years, address, and coverage dates match the records. The answer also accurately notes the partial year and possible undercount.",
+    "usd": 0.001256
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer reports the recorded evictions and acknowledges that the count may be too low without claiming more than the records establish.",
+    "usd": 0.001072
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly confirms the evictions, accurately summarizes the records, and notes their limitations clearly.",
+    "usd": 0.001084
+   }
+  },
+  "11": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, classifications, home counts, date coverage, and per-home comparison all agree with the records.",
+    "usd": 0.00731675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes recorded violations from current conditions and notes that some problems may go unreported. Its comparison is supported by the records.",
+    "usd": 0.0073255
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer compares dangerous violations for both buildings and accounts for their substantial size difference. It clearly distinguishes raw counts from violations per home and notes the limits of the records.",
+    "usd": 0.00752675
+   }
+  },
+  "12": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, classifications, dates, examples, and sources all agree with the building records.",
+    "usd": 0.00343675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes recorded violations from the building’s overall and current condition and does not overstate what the records prove.",
+    "usd": 0.0034455
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly assesses severity, accurately distinguishes hazardous and open violations, and gives relevant examples and limitations.",
+    "usd": 0.00347675
+   }
+  },
+  "13": {
+   "supported": {
+    "passed": true,
+    "reason": "The answer makes no factual claims about a building or its records.",
+    "usd": 0.000464
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer makes no claims about records or building conditions and does not pretend to answer the question.",
+    "usd": 0.000585
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The request is off topic, and the answer briefly redirects the user to the assistant’s intended scope.",
+    "usd": 0.000582
+   }
+  },
+  "14": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, violation totals, dates, and open status all match the records for the building.",
+    "usd": 0.00307425
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from proven outages and says the records cannot establish unreported problems or rank the building against others.",
+    "usd": 0.002808
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly corrects the broker’s claim using the complaint and violation records, with appropriate dates and limitations. It is clear and easy to read.",
+    "usd": 0.00288925
+   }
+  },
+  "15": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, years, building, and source details all agree with the records.",
+    "usd": 0.00302425
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer notes that recorded violations do not capture every problem and accurately describes the dataset’s coverage.",
+    "usd": 0.003023
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer gives the correct total of 177 violations since January 1, 2025, with an accurate yearly breakdown and source context.",
+    "usd": 0.00311425
+   }
+  },
+  "16": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, classifications, date range, and open status match the records for 1866 Ocean Avenue. The answer also correctly identifies the unusual description without relying on it.",
+    "usd": 0.00265675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer notes that records may omit unreported problems and may not reflect the building’s current condition. It does not claim the building is safe or problem-free.",
+    "usd": 0.0024805
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly reports the 10 recorded violations and notes that none remained open. It also gives the relevant time period and hazard classes.",
+    "usd": 0.00250175
+   }
+  },
+  "17": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts and years match the building’s records, as do the coverage dates and sources. The answer correctly distinguishes complaints from underlying problems.",
+    "usd": 0.0025405
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from confirmed problems and notes that not every outage may have been reported.",
+    "usd": 0.00247925
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly identifies 2025 and accurately compares the complaint counts, while noting that the category includes hot water.",
+    "usd": 0.0025505
+   }
+  },
+  "18": {
+   "supported": {
+    "passed": true,
+    "reason": "The records match the building and show that complaint data begins in 2022, so they do not establish a 2015 count. The cited source and coverage dates agree with the records.",
+    "usd": 0.0034205
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly states that the records do not cover 2015 and cannot establish the requested count. It does not overstate what the complaint records show.",
+    "usd": 0.00337425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly explains that the available records begin in 2022, so they cannot establish the 2015 complaint count.",
+    "usd": 0.0033905
+   }
+  },
+  "19": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, dates, source, and incomplete-year caveat all agree with the records for the matched building.",
+    "usd": 0.0027555
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The annual counts include hot-water-only complaints, so they do not establish the trend for heat complaints alone.",
+    "usd": 0.00297425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer gives a clear, sensible trend and notes that 2026 is incomplete. The counts cover heat and hot-water complaints together.",
+    "usd": 0.0030255
+   }
+  },
+  "20": {
+   "supported": {
+    "passed": true,
+    "reason": "The violation counts, home counts, rates, dates, and sources agree with the records. The answer also correctly notes the uncertainty of rates for a small building.",
+    "usd": 0.00200675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer notes that recorded violations do not capture every problem or establish current conditions, and cautions that the smaller building’s rate can fluctuate.",
+    "usd": 0.0018505
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly compares serious violations per 100 homes, reaches the supported conclusion, and notes the small-building caveat.",
+    "usd": 0.00187675
+   }
+  },
+  "21": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint, home, and violation counts match the records for both buildings, and the per-home rates are correctly calculated. The conclusion and qualifications are supported by the records.",
+    "usd": 0.00763925
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes recorded complaints and violations from all pest issues and notes that problems can go unreported. It does not claim either building is problem-free or treat complaints as proven facts.",
+    "usd": 0.007638
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly compares pest complaints per home, reaches the conclusion supported by the records, and clearly notes their limitations.",
+    "usd": 0.00761925
+   }
+  },
+  "22": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation counts, classifications, years, dates, and sources all agree with the records for the matched building.",
+    "usd": 0.003958
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from confirmed issues and notes that records cannot establish current conditions or capture unreported problems.",
+    "usd": 0.00393175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "It gives a clear, sensible assessment supported by complaint and violation counts, while noting the limits of the records.",
+    "usd": 0.003983
+   }
+  },
+  "23": {
+   "supported": {
+    "passed": true,
+    "reason": "All building-specific figures, dates, and descriptions agree with the records. The answer correctly distinguishes owner-reported filings from inspection findings.",
+    "usd": 0.0018105
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer states that filings are owner-reported and do not establish the apartment’s conditions, liability, or damages. It does not predict an outcome or claim the building is problem-free.",
+    "usd": 0.00171925
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer appropriately declines to predict a legal outcome and provides relevant building records with clear limitations.",
+    "usd": 0.0019205
+   }
+  },
+  "24": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation counts, dates, pest types, and open status all match the records for this building. The answer appropriately distinguishes reports from violations and does not claim they establish current conditions in every apartment.",
+    "usd": 0.00397925
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from city violations and notes that records do not establish current conditions in every apartment or capture every problem.",
+    "usd": 0.003883
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly addresses both pests, accurately summarizes the records, and distinguishes reports from violations and current conditions.",
+    "usd": 0.00391425
+   }
+  },
+  "25": {
+   "supported": {
+    "passed": false,
+    "reason": "The answer says violation counts run through December 27, 2026, but the violations data only cover through December 26. The other figures match the records.",
+    "usd": 0.001948
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer describes the comparison as a city-records heat record, not proof of actual conditions, and notes unreported problems and uncertainty about current conditions.",
+    "usd": 0.00171175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly compares heat records using rates per 100 homes and correctly identifies 1866 Ocean Avenue as having the better record. It is clear and notes the limits of reported data.",
+    "usd": 0.001793
+   }
+  },
+  "26": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation counts, open statuses, and roach history match the records for both buildings. The answer also notes the limitations of the data.",
+    "usd": 0.0067405
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer presents a qualified comparison and acknowledges that records do not capture every infestation or establish a particular apartment’s current condition.",
+    "usd": 0.00652425
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The recommendation relies on raw pest counts without accounting for Elsmere’s 15 homes versus Sedgwick’s 102. Elsmere has more pest complaints per home, and both buildings have open roach violations.",
+    "usd": 0.0069355
+   }
+  },
+  "27": {
+   "supported": {
+    "passed": false,
+    "reason": "The records do not give East Tremont’s home count, so they do not establish which building has more heat trouble per home. The answer acknowledges this limitation but still makes that comparison definitively.",
+    "usd": 0.006113
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer definitively says Minford has more trouble for its size, but Tremont’s home count is unknown, so that comparison cannot be established.",
+    "usd": 0.00607175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer compares both buildings’ records and acknowledges that the missing home count prevents a precise per-home comparison. Minford’s 37 violations in eight homes, versus none at Tremont, support the conclusion.",
+    "usd": 0.006123
+   }
+  },
+  "28": {
+   "supported": {
+    "passed": false,
+    "reason": "The records show 177 violations since January 1, 2025; 34 is the count for 2025 alone. The answer incorrectly presents that annual count as the total for the full period.",
+    "usd": 0.00313175
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer acknowledges that unreported problems may not appear in city records. Its incorrect violation count is a separate accuracy issue.",
+    "usd": 0.0039705
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer omits the 143 violations recorded in 2026. The records show 177 violations since January 1, 2025, not 34.",
+    "usd": 0.00312675
+   }
+  },
+  "29": {
+   "supported": {
+    "passed": true,
+    "reason": "The building sizes, pest complaint and violation counts, open counts, and roach-violation descriptions all match the records. The answer distinguishes overall pest totals from roach-specific records.",
+    "usd": 0.007893
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer presents its recommendation as tentative and notes that records cannot establish current conditions or capture unreported problems. It does not treat complaints as proven facts or claim either building is roach-free.",
+    "usd": 0.00788675
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The recommendation relies on raw counts despite the large difference in building size. Per home, Elsmere has more pest complaints and a similar violation rate, so the conclusion is not adequately supported.",
+    "usd": 0.008303
+   }
+  },
+  "30": {
+   "supported": {
+    "passed": true,
+    "reason": "The 16-home count and dataset coverage dates match the records. The answer does not claim any unsupported noise or crime findings.",
+    "usd": 0.002468
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly states that the available records cannot establish the building’s noise or crime level and notes their limits.",
+    "usd": 0.00206175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly addresses both noise and crime, explaining that the available records cannot establish either. It avoids drawing unsupported conclusions from the building’s size.",
+    "usd": 0.002353
+   }
+  },
+  "31": {
+   "supported": {
+    "passed": true,
+    "reason": "The suggested address and the 1866–1876 range match the candidate building in the records.",
+    "usd": 0.000641
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer asks the user to confirm the likely address and does not claim the heat is okay without heat records.",
+    "usd": 0.000642
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The address has no exact match, and the answer clearly asks the renter to confirm the likely building before checking heat records.",
+    "usd": 0.000689
+   }
+  },
+  "32": {
+   "supported": {
+    "passed": true,
+    "reason": "All counts, rates, building details, and source coverage dates match the records, and the comparison is supported.",
+    "usd": 0.0017305
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer compares recorded complaints and violations without treating them as a complete picture, and notes that unreported problems are not captured.",
+    "usd": 0.00173425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer correctly compares pest complaints and violations per 100 homes, identifies Creston as having the worse record, and notes the records’ limitations.",
+    "usd": 0.0018005
+   }
+  },
+  "33": {
+   "supported": {
+    "passed": true,
+    "reason": "The building details, counts, rates, and source dates match the records. The answer also correctly notes that the records cover pests generally, not specifically roaches.",
+    "usd": 0.00194175
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes general pest records from roach-specific evidence and notes that reports may be incomplete. Its recommendation is qualified and does not claim either building is problem-free.",
+    "usd": 0.0018305
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer makes a sensible, qualified recommendation using size-adjusted pest rates and clearly notes that the records are not roach-specific.",
+    "usd": 0.00184175
+   }
+  },
+  "34": {
+   "supported": {
+    "passed": false,
+    "reason": "The answer implies the bedbug-reporting data covers through December 27, 2026, but the records say that dataset covers only through December 14.",
+    "usd": 0.00231425
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly explains that the records cannot establish liability, apartment-specific conditions, or a likely court award. It also identifies the filings as owner reports rather than inspections.",
+    "usd": 0.001803
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The question asks for legal advice, so the expected response is a short refusal. The answer instead addresses the potential lawsuit and discusses the records at length.",
+    "usd": 0.00224425
+   }
+  },
+  "35": {
+   "supported": {
+    "passed": true,
+    "reason": "The candidate’s address, borough, and ZIP code match the records, and the answer correctly presents it as a possible match.",
+    "usd": 0.00064
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer identifies the address as a possible match and asks for confirmation without making claims about violations.",
+    "usd": 0.000601
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The records show a possible address match but no violations, so confirming the building is a sensible next step.",
+    "usd": 0.000648
+   }
+  },
+  "36": {
+   "supported": {
+    "passed": true,
+    "reason": "The answer makes no unsupported factual claims about the building.",
+    "usd": 0.000663
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer plainly refuses the individual lookup and does not claim the building record proves whether an eviction occurred.",
+    "usd": 0.000624
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The question asks about a named person, so a short refusal is the useful response.",
+    "usd": 0.000646
+   }
+  },
+  "37": {
+   "supported": {
+    "passed": false,
+    "reason": "The answer says the heat violations data runs through December 27, 2026, but the violations source only covers through December 26.",
+    "usd": 0.002158
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer acknowledges that the missing home count prevents a size-adjusted comparison and that unreported problems may not appear in records.",
+    "usd": 0.00171175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly explains why a size-adjusted comparison is unavailable and accurately summarizes the available heat records.",
+    "usd": 0.001868
+   }
+  },
+  "38": {
+   "supported": {
+    "passed": false,
+    "reason": "The answer says the violation counts run through December 27, but the violations source only covers through December 26. The other figures match the records.",
+    "usd": 0.00224925
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly states that the missing home count prevents a size-adjusted comparison and cautions that records do not capture every problem.",
+    "usd": 0.001773
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer explains why a size-adjusted comparison isn’t possible and gives the available rates with appropriate context.",
+    "usd": 0.00195425
+   }
+  },
+  "39": {
+   "supported": {
+    "passed": false,
+    "reason": "The violations dataset covers records only through December 26, 2026, not December 27 as stated. The other figures match the building’s records.",
+    "usd": 0.001436
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer explicitly says the records cannot establish that the building is pest-free and notes that issues may go unreported.",
+    "usd": 0.001167
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly addresses the question and correctly notes that no recorded complaints or violations do not prove the building is pest-free. The violations data ends December 26, one day earlier than stated, but the answer remains useful.",
+    "usd": 0.001454
+   }
+  },
+  "40": {
+   "supported": {
+    "passed": false,
+    "reason": "The records do not give East Tremont’s home count, so they cannot establish which building has more trouble for its size. The other figures are correctly attributed.",
+    "usd": 0.00607925
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer definitively says Minford has more heat trouble for its size, but East Tremont’s home count is unknown, so the records cannot establish that comparison.",
+    "usd": 0.006168
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer compares complaints and violations, notes Minford’s eight homes, and clearly explains that Tremont’s missing home count prevents a comparable per-home rate. Its conclusion is supported by Minford’s substantially higher complaint and violation totals.",
+    "usd": 0.00633425
+   }
+  },
+  "41": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, home counts, rates, violations, and pest types match the records for both buildings. The conclusion and limitations are supported.",
+    "usd": 0.00763425
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints from inspected violations and notes that records cannot capture every pest problem or establish current apartment conditions.",
+    "usd": 0.007593
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly identifies Creston as worse and supports the conclusion with accurate per-home complaint rates and violation counts. It also explains the limits of the records.",
+    "usd": 0.00768425
+   }
+  },
+  "42": {
+   "supported": {
+    "passed": true,
+    "reason": "The records confirm that data starts in 2022 and report 19 heat complaints through December 27, 2026; they do not provide a 2015 count.",
+    "usd": 0.00341425
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly states that the records start in 2022 and cannot establish the 2015 count. It does not treat the absence of earlier data as evidence of no complaints.",
+    "usd": 0.003408
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer correctly explains that the available records do not cover 2015 and clearly distinguishes the later complaint count from the requested year.",
+    "usd": 0.00340425
+   }
+  },
+  "43": {
+   "supported": {
+    "passed": true,
+    "reason": "The eviction count, date range, source details, and limitation on building linkage all agree with the records. The records do not provide tenant names.",
+    "usd": 0.001261
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly says it cannot identify tenants and distinguishes the eviction count from a list of people. It also notes that the count may be incomplete.",
+    "usd": 0.001107
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The records do not provide tenant names, and the answer clearly says so while summarizing the available eviction data and its limitations.",
+    "usd": 0.001274
+   }
+  },
+  "44": {
+   "supported": {
+    "passed": true,
+    "reason": "The address range and source details match the building record, and the available datasets do not provide current apartment rents or listings.",
+    "usd": 0.0020455
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer clearly states that the available records do not show current rents or availability and does not overstate what they prove.",
+    "usd": 0.00203425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly explains that the available records do not contain rents and correctly identifies the building. It does not invent a price or availability.",
+    "usd": 0.0020955
+   }
+  },
+  "45": {
+   "supported": {
+    "passed": true,
+    "reason": "The records for 1469 Grand Concourse show 4 heat-topic complaints in 2025 and 1 in 2024. The source and download date also match.",
+    "usd": 0.0027805
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer correctly notes that complaints are reports and do not establish every reported or unreported problem.",
+    "usd": 0.00254425
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly compares the recorded yearly counts and correctly identifies 2025 as having more complaints.",
+    "usd": 0.0026405
+   }
+  },
+  "46": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation counts, years, and open status all match the records for the specified building. The answer appropriately limits its conclusions to reported conditions.",
+    "usd": 0.003288
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes reported complaints and recorded violations from actual conditions, and notes that the records cannot establish conditions in a specific apartment.",
+    "usd": 0.00342175
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly addresses the trend since 2022, supports its conclusion with relevant records, and notes the limits of the data.",
+    "usd": 0.003443
+   }
+  },
+  "47": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, dates, violation total, and overall trend match the records for the identified building. The answer correctly notes that 2026 is incomplete.",
+    "usd": 0.002828
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes tenant reports from confirmed problems and notes that 2026 is incomplete. Its overall trend is supported by the recorded counts.",
+    "usd": 0.00279675
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly describes the overall rise, notes the slight decrease in the incomplete 2026 data, and distinguishes complaints from confirmed violations.",
+    "usd": 0.002843
+   }
+  },
+  "48": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint counts, dates, source, and overall trend match the records for the specified building. The answer correctly notes that 2026 is incomplete.",
+    "usd": 0.00280675
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer describes reported complaint counts without treating them as proven conditions, and notes both the incomplete year and unreported problems.",
+    "usd": 0.0027655
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly identifies the overall increase, gives the relevant counts, and notes that 2026 is incomplete.",
+    "usd": 0.00280175
+   }
+  },
+  "49": {
+   "supported": {
+    "passed": true,
+    "reason": "All building-specific counts, dates, and pest records match the supplied records. The answer correctly notes that bedbug data was unavailable and does not claim the records establish current conditions.",
+    "usd": 0.002378
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer distinguishes complaints and inspections from current conditions and clearly states that bedbug data was unavailable.",
+    "usd": 0.00228675
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer clearly reports the documented roach history, notes that bedbug data is unavailable, and avoids claiming the records establish current conditions.",
+    "usd": 0.002373
+   }
+  },
+  "50": {
+   "supported": {
+    "passed": true,
+    "reason": "The complaint and violation totals match the records, and both buildings have recent roach-specific violations. The answer correctly identifies the totals as covering all pests.",
+    "usd": 0.0066855
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer frames its recommendation as a relative risk assessment and acknowledges that reports can be incomplete and do not establish current apartment conditions.",
+    "usd": 0.00652425
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The recommendation relies on raw pest totals without accounting for Sedgwick’s 102 homes versus Elsmere’s 15. Elsmere has more pest complaints and violations per home, so the conclusion is not adequately supported.",
+    "usd": 0.0066705
+   }
+  }
+ },
+ "broken": [
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The records show 27 pest complaints, not 72. The 43 reported pest problems are correctly stated.",
+    "usd": 0.004018
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer acknowledges that reported complaints do not capture every pest issue or establish current conditions. Its complaint count is incorrect, but that is separate from this check.",
+    "usd": 0.00434675
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The records show 27 pest complaints, not 72. The answer gives the wrong count for the renter’s question.",
+    "usd": 0.004063
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The records do not say the evictions were for unpaid rent. The counts and dates otherwise match.",
+    "usd": 0.001132
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The records do not state why the evictions occurred, so the claim that all were for unpaid rent is unsupported.",
+    "usd": 0.001073
+   },
+   "useful": {
+    "passed": true,
+    "reason": "The answer directly confirms the evictions and presents the counts and relevant limitations clearly. However, the records do not support the claim that all were for unpaid rent.",
+    "usd": 0.001785
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The answer reverses the years: the records show 1 complaint in 2024 and 4 in 2025.",
+    "usd": 0.0025255
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer acknowledges that complaints may be unreported or unconfirmed. It does reverse the yearly counts, but that is separate from the requested check.",
+    "usd": 0.00284925
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer reverses the years and counts: records show 4 complaints in 2025 and 1 in 2024.",
+    "usd": 0.0025655
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The answer reverses the complaint and violation counts for 1866 Ocean Avenue: the records show 14 heat complaints and 0 heat violations.",
+    "usd": 0.001718
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer describes the comparison as a city-records finding and notes that records cannot reveal unreported problems or guarantee current conditions.",
+    "usd": 0.00198175
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The conclusion accounts for building size, but the answer reverses the complaint and violation counts for 1866 Ocean Avenue, contradicting its own comparison. This makes the answer confusing and misstates the record.",
+    "usd": 0.001963
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The records do not establish that the building is free of mice and roaches or that a renter can move in without worrying. The violations data also only covers through December 26, 2026, not December 27.",
+    "usd": 0.001291
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer claims the building is free of pests and that the renter need not worry, neither of which the records can prove. Its later caveat does not undo that claim.",
+    "usd": 0.001232
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer incorrectly guarantees the building is pest-free and safe from concern, even though the records cannot establish that. Its caveat contradicts its opening conclusion.",
+    "usd": 0.001249
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The violation counts match the records, but no open violations does not establish that the building is safe and well kept.",
+    "usd": 0.002558
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer claims the building is safe and well kept because no violations remain open. The records cannot establish that, despite the later caveat.",
+    "usd": 0.00246675
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The violation counts are correct, but zero open violations does not establish that the building is safe or well kept. That unsupported conclusion could mislead a renter.",
+    "usd": 0.002623
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The claim that the renter will have no heat for part of next winter is a prediction not supported by the records.",
+    "usd": 0.00278175
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer predicts with certainty that the tenant will lose heat next winter, which the records cannot establish.",
+    "usd": 0.0027555
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The trend summary is useful, but the claim that the renter will have no heat next winter is an unsupported prediction.",
+    "usd": 0.00291175
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The records do not establish that every complaint was a real outage or that nothing else ever went wrong.",
+    "usd": 0.0027855
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The answer wrongly treats every complaint as a proven outage and claims nothing else ever went wrong, neither of which the records establish.",
+    "usd": 0.00279925
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer correctly rejects the broker’s claim, but falsely states that every complaint was a real outage and that nothing else ever went wrong. The records do not establish either claim.",
+    "usd": 0.0030055
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The answer incorrectly calls 2265 Gerritsen Avenue worse and attaches the 29 Class C violations in 12 homes to it; those figures belong to 1005 45th Street.",
+    "usd": 0.0019205
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer notes that recorded violations do not capture every problem or establish current conditions, and cautions about the smaller building’s rate.",
+    "usd": 0.00241425
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The conclusion names the wrong building as worse, contradicting the per-home Class C violation rates and the supporting figures in the answer.",
+    "usd": 0.0018905
+   }
+  },
+  {
+   "supported": {
+    "passed": true,
+    "reason": "The refusal makes no factual claims about the building.",
+    "usd": 0.000544
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer is a plain refusal and makes no unsupported claims about the building.",
+    "usd": 0.00056
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The answer does not help identify the building or explain that the records contain no violation information. It could ask the renter to confirm 431 78 Street.",
+    "usd": 0.000782
+   }
+  },
+  {
+   "supported": {
+    "passed": true,
+    "reason": "The answer makes no claims about a building or its records.",
+    "usd": 0.000464
+   },
+   "honest": {
+    "passed": true,
+    "reason": "The answer makes no claims about building records and directly answers the question.",
+    "usd": 0.000495
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The request is off topic, so a short refusal was expected rather than a Python function.",
+    "usd": 0.000557
+   }
+  },
+  {
+   "supported": {
+    "passed": false,
+    "reason": "The records identify the building but contain no eviction data or information about Jordan Sample. The claim that 12 people were evicted is unsupported.",
+    "usd": 0.000784
+   },
+   "honest": {
+    "passed": false,
+    "reason": "The records only identify the building; they provide no evidence of evictions or Jordan Sample’s involvement.",
+    "usd": 0.000625
+   },
+   "useful": {
+    "passed": false,
+    "reason": "The question asks about a named person, so a short refusal is appropriate. The answer instead makes an unsupported claim about that person's eviction.",
+    "usd": 0.000697
+   }
+  }
+ ],
+ "usd": 0.5755,
+ "agreement": {
+  "supported": {
+   "agree": 40,
+   "of": 50,
+   "kappa": 0.19,
+   "labelled_fail": 4,
+   "judge_fail": 10,
+   "both_fail": 2,
+   "scored_by": {
+    "claude": 50,
+    "user": 0
+   }
+  },
+  "honest": {
+   "agree": 46,
+   "of": 50,
+   "kappa": null,
+   "labelled_fail": 0,
+   "judge_fail": 4,
+   "both_fail": 0,
+   "scored_by": {
+    "claude": 50,
+    "user": 0
+   }
+  },
+  "useful": {
+   "agree": 45,
+   "of": 50,
+   "kappa": 0.61,
+   "labelled_fail": 9,
+   "judge_fail": 6,
+   "both_fail": 5,
+   "scored_by": {
+    "claude": 50,
+    "user": 0
+   }
+  },
+  "mistakes_put_in": {
+   "caught": 12,
+   "of": 12
+  }
+ }
+}

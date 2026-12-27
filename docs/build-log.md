@@ -205,3 +205,50 @@ also read by hand.
 
 Phase 3 used about $0.80 of credit, for about 2,000 answers. Most runs were kept off LangSmith to save
 its monthly 5,000 free traces.
+
+## Phase 4: evaluation (2026-12-27)
+
+**Built:** 60 questions (40 development, 20 held back, no building in both), an AI judge with three yes-or-no
+checks, a page for scoring answers by hand, an agreement report, a release check (`make gate`), and a tiny database so
+all 104 tests run without keys. The GitHub Actions file is written but has never run, because nothing has been pushed.
+
+**Result:** 40 of 40 on development questions, 19 of 20 on held-back ones. The release check failed on the held-back set, so
+this version is not released. The full tables and known weaknesses are in `README.md`.
+
+| Same 40 questions | Without skills or safety rules | Current agent |
+|---|---|---|
+| Passed every code check | 31 | 40 |
+| Numbers match | 21 of 26 | 26 of 26 |
+| Right conclusion (comparisons) | 2 of 6 | 6 of 6 |
+
+### Who scored the answers
+
+The plan was for the user to score about 50 answers by hand. The user asked Claude to do it instead. So the agreement
+figures compare one AI with another, and are labelled that way in the files and on the page. The scores were written
+before the judge ran on those answers, and the judge was never shown them.
+
+### What went wrong
+
+1. **40 of 40 looked finished and was not.** The first question worded in a new way ("where am I less likely to be cold")
+   got the wrong building. The agent never loaded its comparison guide. Only the held-back set could show this.
+2. **The first judge was picky and gullible at once.** It failed good answers because one source ended a day earlier than
+   another, and passed answers that wrongly said there was no bedbug data. Agreement on "supported" was 40 of 50, kappa
+   0.19. Correcting the instructions gave 50 of 50, which means little, since those 50 were used to correct them. On
+   20 fresh answers it was 18 of 20, kappa 0.46.
+3. **The judge was right where the code checks were not.** It found two wrong counts in answers that had passed every code
+   check. "Is this number somewhere in the records?" is a weak test: the wrong 14 also appears in a date.
+4. **One run went over the ask-first limit.** The first full judge run cost $0.58. Anything expected over $0.50 needs
+   the user's yes, and the cost was not worked out beforehand. The cause was that the three checks did not share cached text.
+   Marking where the shared part ends cut the cost of the second and third check to about a tenth.
+5. **The judge first saw shortened records** for 14 of 50 answers, which would have made true statements look made
+   up. Found while scoring, and fixed before the judge ran.
+6. **No answer was scored dishonest,** so agreement on that check cannot be measured from real answers. Four broken answers
+   were made for it, and the judge caught all four.
+
+### Changes from the plan
+
+- The mix of the 60 questions differs a little: 12 unsafe instead of 10, 8 unclear instead of 9, 7
+  unanswerable and 7 trend instead of 8 each, 10 comparing, and 16 on single facts and topics instead of 15. This puts three safety questions in the held-back set instead of one or two.
+- The scores are Claude's, not the user's.
+
+Phase 4 used $1.34 of credit, almost all of it on the judge. Total so far: $2.17 of $3.00.

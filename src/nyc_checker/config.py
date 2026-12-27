@@ -45,7 +45,7 @@ MAX_MODEL_CALLS = 8
 MAX_OUTPUT_TOKENS = 3000  # per model call, including reasoning
 ANSWER_TIMEOUT_SECONDS = 90
 
-AGENT_VERSION = "0.2-skills"
+AGENT_VERSION = "0.3"
 ENVIRONMENT = os.environ.get("NYC_ENVIRONMENT") or "dev"
 
 

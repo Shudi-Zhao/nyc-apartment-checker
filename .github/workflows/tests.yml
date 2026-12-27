@@ -1,0 +1,21 @@
+# Needs no keys: the tests use tests/sample.duckdb, and nothing here calls a model.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+        env:
+          PYTHONPATH: "src:."
+          NYC_LOCAL_DIR: /tmp/nyc-checker
+          NYC_DB_PATH: tests/sample.duckdb

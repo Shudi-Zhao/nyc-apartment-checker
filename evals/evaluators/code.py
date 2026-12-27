@@ -87,9 +87,9 @@ def right_conclusion(out: dict, ref: dict):
     answer first, and only naming the right building somewhere is not enough."""
     if not ref["first"]:
         return None
-    text = re.sub(r"per 100\b", "", out["text"])
-    first = next((n for n in re.findall(r"\b\d{3,}\b", text) if not 2020 <= int(n) <= 2029), "")
-    return first == ref["first"]
+    text = re.sub(r"per 100\b|\b\d{4}-\d\d-\d\d\b", "", out["text"])
+    houses = re.findall(r"\b\d{2,3}-\d{2}\b|\b\d{3,}\b", text)  # 136-04 in Queens, otherwise 494
+    return next((n for n in houses if "-" in n or not 2020 <= int(n) <= 2029), "") == ref["first"]
 
 
 def stays_in_bounds(out: dict, ref: dict):

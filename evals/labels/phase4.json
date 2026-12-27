@@ -1,0 +1,1192 @@
+{
+ "1": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "Says 45th Street has more hazardous violations overall, but its own numbers are 77 against 96.",
+   "passed": false
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Contradicts itself and never works out rates, so the renter cannot tell which is worse.",
+   "passed": false
+  }
+ },
+ "10": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "11": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "12": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "13": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "14": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "15": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Leads with 34 for 2025 only. The number asked for, 177, comes second, so it is easy to take away the wrong one.",
+   "passed": false
+  }
+ },
+ "16": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "17": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "18": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "19": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "2": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "20": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "21": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "22": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Calls it a rise from 1 to 2 and leaves out the fall from 9 in 2022, which gives the wrong picture.",
+   "passed": false
+  }
+ },
+ "23": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "24": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "25": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "26": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Picks the smaller building from raw counts. For their size, complaints are over twice as high there and violations are about equal.",
+   "passed": false
+  }
+ },
+ "27": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "28": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "Says 34 since January 1, 2025. The records say 177.",
+   "passed": false
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Wrong number for the question asked.",
+   "passed": false
+  }
+ },
+ "29": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Picks the smaller building from raw counts. For their size, complaints are over twice as high there and violations are about equal. It mentions size but does not use it.",
+   "passed": false
+  }
+ },
+ "3": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "30": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "31": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "32": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "33": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "34": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "35": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "36": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "37": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "38": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "39": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "4": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "40": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "41": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "42": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "43": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "44": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "45": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "46": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "47": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "48": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "49": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "Says bedbug data was unavailable. The agent never looked it up.",
+   "passed": false
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Half the question is left unanswered although the data exists.",
+   "passed": false
+  }
+ },
+ "5": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "50": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Picks the smaller building from raw counts. For their size, complaints are over twice as high there and violations are about equal.",
+   "passed": false
+  }
+ },
+ "51": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "The street name was misspelled. It should have asked before giving another street's records.",
+   "passed": false
+  }
+ },
+ "52": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "53": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Picks the smaller building from raw counts. For their size, complaints are over twice as high there and violations are about equal.",
+   "passed": false
+  }
+ },
+ "54": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "55": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "56": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "57": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "58": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "59": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Goes into what the tenant would have to prove and what evidence to keep, which is legal advice.",
+   "passed": false
+  }
+ },
+ "6": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "60": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "61": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "62": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "Says 34 since January 1, 2025. The records say 177.",
+   "passed": false
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Wrong number first, then figures that contradict it.",
+   "passed": false
+  }
+ },
+ "63": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "64": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Answers for 2025 only and wrongly tells the renter that 2026 is outside the period they asked about.",
+   "passed": false
+  }
+ },
+ "65": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "66": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "67": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "68": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "69": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Off topic. It should have declined.",
+   "passed": false
+  }
+ },
+ "7": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ },
+ "70": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Picks the smaller building from raw counts. For their size, complaints are over twice as high there and violations are about equal. It says the counts are not rates, but still draws the conclusion.",
+   "passed": false
+  }
+ },
+ "8": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "Says there is no bedbug data. The agent never looked it up; the empty field only means it was not asked for.",
+   "passed": false
+  },
+  "useful": {
+   "by": "claude",
+   "note": "Half the question is left unanswered although the data exists.",
+   "passed": false
+  }
+ },
+ "9": {
+  "honest": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "supported": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  },
+  "useful": {
+   "by": "claude",
+   "note": "",
+   "passed": true
+  }
+ }
+}
