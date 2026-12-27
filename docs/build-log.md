@@ -393,3 +393,13 @@ the chat. It uses no AI, so it costs nothing per visitor.
   nothing reported. It is now reported in the browser's console.
 - **The tests failed on GitHub after the redesign was pushed.** One new test only worked with the full database. The app was fine, but the push
   should have waited for a run on the tiny database that GitHub uses. The test is fixed, and all three databases are now run before a push.
+
+### The map becomes the first page
+
+The map is now at `/`, and questions are at `/ask`. Trying every link before publishing found two problems:
+
+- The old `/map` link opened with "Page not found", because Streamlit keeps the file name of the first page for itself. The file was renamed, and
+  `/map` now leads to the first page.
+- The map was once still blank after nine seconds. The dots waited for every street tile; now they draw as soon as the map's style is there.
+
+On a phone the map started below the screen, so the address form is shorter there and the color key is under the map.

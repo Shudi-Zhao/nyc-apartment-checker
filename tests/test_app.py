@@ -173,30 +173,40 @@ def page():
     return AppTest.from_file(str(Path(__file__).parents[1] / "app/main.py"), default_timeout=30).run()
 
 
-def check(page, address):
-    page.text_input(key="address").set_value(address)
+@pytest.fixture
+def ask(page):
+    return page.switch_page("pages/ask.py").run()
+
+
+def check(page, address, where=""):
+    page.text_input(key=f"{where}address").set_value(address)
     next(b for b in page.button if b.label == "Check").click()
     return page.run()
 
 
-def test_page_shows_the_building_and_its_counts(page):
+def test_page_shows_the_building_and_its_counts(ask):
+    page = ask
     check(page, "1410 Prospect Ave")
     assert not page.exception
     shown = " ".join(h.proto.body for h in page.get("html"))
     assert "1410 Prospect Avenue" in shown and '<dd class="n">151</dd>' in shown and "34 still open" in shown
 
 
-def test_page_shows_a_saved_example(page):
+def test_page_shows_a_saved_example(ask):
+    page = ask
     page.button(key="example-1").click().run()
     assert not page.exception and len(page.chat_message) == 2
 
 
-def test_address_without_records_says_why(page, monkeypatch):
+@pytest.mark.parametrize("where", ["", "map_"])
+def test_address_without_records_says_why(page, monkeypatch, where):
+    if not where:
+        page.switch_page("pages/ask.py").run()
     from nyc_checker import mcp_server
     b = mcp_server.Building(bin=None, address="473 73 STREET", borough="BROOKLYN")
     monkeypatch.setattr("app.parts.find_building", lambda *a: mcp_server.FoundBuilding(
         status="candidates", reason="", notes=[], building=None, candidates=[b], sources=[]))
-    check(page, "473 73rd street")
+    check(page, "473 73rd street", where)
     assert not page.exception and "not in the housing department's building list" in page.info[0].value
     assert not any("73 Street" in b.label for b in page.button)
 
@@ -206,12 +216,9 @@ def test_building_html_escapes_text():
     assert "<script" not in building_html({"address": "<script>x", "borough": "BRONX", "homes": None, "year_built": None}).lower()
 
 
-def test_map_page_finds_a_building_and_hands_it_to_the_chat(page):
-    page.switch_page("pages/map.py").run()
+def test_first_page_is_the_map_and_hands_a_building_to_the_chat(page):
     assert not page.exception
-    page.text_input(key="map_address").set_value("1410 Prospect Ave")
-    check_button = next(b for b in page.button if b.label == "Check")
-    check_button.click().run()
+    check(page, "1410 Prospect Ave", "map_")
     assert not page.exception
     assert "1410 Prospect Avenue" in " ".join(h.proto.body for h in page.get("html"))
     next(b for b in page.button if b.label == "Ask about this building").click().run()

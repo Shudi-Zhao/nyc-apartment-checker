@@ -136,7 +136,8 @@ export default function ({ data, parentElement, setTriggerValue }) {
     }));
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    map.on("load", () => { map.addLayer(layer(points)); box.dataset.ready = "yes"; });
+    // Once the style is there: "load" also waits for every street tile, and the dots should not depend on those.
+    map.once("style.load", () => { map.addLayer(layer(points)); box.dataset.ready = Math.round(performance.now()); });
     const reach = () => radius(map.getZoom()) + (matchMedia("(pointer: coarse)").matches ? 14 : 5);
     map.on("click", (e) => {
       const i = closest(map, points, e, reach());
@@ -147,7 +148,7 @@ export default function ({ data, parentElement, setTriggerValue }) {
     });
     map.on("mousemove", (e) => { map.getCanvas().style.cursor = closest(map, points, e, reach()) < 0 ? "" : "pointer"; });
     // The box may get its final size only now, so fit the city again unless a building is already chosen.
-    map.once("load", () => { map.resize(); if (box.selected === null) map.fitBounds(CITY, { animate: false }); });
+    map.once("style.load", () => { map.resize(); if (box.selected === null) map.fitBounds(CITY, { animate: false }); });
     if (box.selected !== null) mark(box, box.selected, true);
   }).catch((error) => {
     console.error(error);

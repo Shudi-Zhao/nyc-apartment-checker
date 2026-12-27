@@ -42,6 +42,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 2rem; }
   h1 { font-size: 2rem !important; }
   .sign strong { font-size: 1.35rem; }
+  /* Address on its own line, borough and button side by side */
+  [data-testid="stForm"] [data-testid="stHorizontalBlock"] { flex-flow: row wrap; gap: 0.75rem; }
+  [data-testid="stForm"] [data-testid="stColumn"] { min-width: 0; flex: 1 1 35%; }
+  [data-testid="stForm"] [data-testid="stColumn"]:first-child { flex-basis: 100%; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .tiles > div:last-child:nth-child(odd) { grid-column: span 2; }
   .st-key-talk [class*="st-key-q-"] [data-testid="stChatMessage"] { max-width: 94%; }

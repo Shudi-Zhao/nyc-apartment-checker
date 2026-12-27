@@ -1,23 +1,14 @@
-"""The map page, at /map: every building in our data that the city gives a place for."""
+"""The first page: a map of every building in our data that the city gives a place for."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
 import streamlit as st
 
-try:
-    from app import hosting
-except ModuleNotFoundError:  # started by a host, with only the app folder on the path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from app import hosting
-from app.parts import address_form, scroll_to, search, show_building, style
+from app.parts import address_form, scroll_to, search, show_building
 from nyc_checker.mcp_server import load_building, store
 
 APP = Path(__file__).resolve().parents[1]
-st.set_page_config(page_title="Building map, NYC Apartment Checker", page_icon=":material/map:")
-style()
-hosting.prepare()
 state = st.session_state
 for name in ("map_lot", "map_building", "map_found"):
     state.setdefault(name, None)
@@ -73,11 +64,12 @@ city_map = st.components.v2.component("building_map", html='<div class="map" rol
                                       css=".map { height: min(62vh, 640px); border-radius: 14px; overflow: hidden; background: #edf3f0; }",
                                       js=(APP / "map.js").read_text(), isolate_styles=False)
 
-st.page_link("main.py", label="Ask a question", icon=":material/arrow_back:")
 with st.container(key="top"):
-    st.title("Explore buildings on the map")
-    st.markdown(f"The {int(points()['placed']):,} buildings you can look up here. Zoom in and click a dot to see its records.")
+    st.title("Check a building before you rent")
+    st.markdown("See what New York City has on record about heat, pests, violations, bedbugs and evictions. Type an address, "
+                f"or click one of {int(points()['placed']):,} buildings on the map.")
 address_form(look_up, "map_")
+st.page_link("pages/ask.py", label="Ask a question or see example answers", icon=":material/chat:")
 if state.map_found and not state.map_building:
     if state.map_found["candidates"]:
         st.markdown("**Which one do you mean?**")
@@ -88,10 +80,10 @@ if state.map_found and not state.map_building:
         st.warning("No building found at that address. Check the house number, or add the borough.",
                    icon=":material/search_off:")
 
-st.html("""<ul class="legend"><li class="open-c">Open violation, immediately hazardous</li><li class="open">Other open violation</li>
-<li>No open violation on record</li></ul>""")
 send_points(data=points()["packed"], key="building_points", height=1)
 city_map(data={"selected": place_of(state.map_lot)}, key="city_map", on_picked_change=picked)
+st.html("""<ul class="legend"><li class="open-c">Open violation, immediately hazardous</li><li class="open">Other open violation</li>
+<li>No open violation on record</li></ul>""")
 
 if state.map_lot or state.map_building:
     with st.container(key="picked"):
@@ -106,11 +98,11 @@ if state.map_lot or state.map_building:
                 st.caption("The city gives no place for this building, so it is not on the map.")
             if building["bin"] and st.button("Ask about this building", type="primary", icon=":material/chat:"):
                 state.from_map = building
-                st.switch_page("main.py")
+                st.switch_page("pages/ask.py")
     scroll_to("picked", "nearest")
 
 st.divider()
-st.caption("Colors show violations the city lists as open on the day the data was downloaded. They are not a rating: large "
+st.caption("**NYC Apartment Checker.** Colors show violations the city lists as open on the day the data was downloaded. They are not a rating: large "
            "buildings collect more violations, and some problems are never reported. Buildings on one tax lot share a dot. "
            f"{int(points()['buildings'] - points()['placed']):,} buildings have no place in the city's data and are not shown. "
            "Records and places: [NYC Open Data](https://opendata.cityofnewyork.us). The City of New York does not run or "
