@@ -15,6 +15,8 @@ LOCAL_DIR = Path(
 RAW_DIR = LOCAL_DIR / "raw"
 DB_PATH = Path(os.environ.get("NYC_DB_PATH") or LOCAL_DIR / "nyc.duckdb").expanduser()
 
+SKILLS_DIR = Path(__file__).resolve().parents[2] / "skills"
+
 API_BASE = "https://data.cityofnewyork.us"
 START_DATE = "2022-01-01"
 
@@ -43,7 +45,7 @@ MAX_MODEL_CALLS = 8
 MAX_OUTPUT_TOKENS = 3000  # per model call, including reasoning
 ANSWER_TIMEOUT_SECONDS = 90
 
-AGENT_VERSION = "0.1-baseline"
+AGENT_VERSION = "0.2-skills"
 ENVIRONMENT = os.environ.get("NYC_ENVIRONMENT") or "dev"
 
 

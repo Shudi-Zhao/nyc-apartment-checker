@@ -40,6 +40,18 @@ def test_unclear_address_gives_candidates_not_an_answer():
     assert r["status"] == "candidates" and r["building"] is None and len(r["candidates"]) > 1
 
 
+def test_candidates_show_their_other_numbers():
+    r = ok("find_building", address="100 Broadway")
+    manhattan = next(b for b in r["candidates"] if b["borough"] == "MANHATTAN")
+    assert manhattan["address"] == "96 BROADWAY" and manhattan["also_covers"] == "96 to 100 BROADWAY"
+
+
+def test_similar_streets_keep_to_the_right_side_of_the_street():
+    r = ok("find_building", address="1866 Ocen Avenue", borough="Brooklyn")
+    assert r["status"] == "candidates"
+    assert [b["address"] for b in r["candidates"]] == ["1866 OCEAN AVENUE"]
+
+
 @pytest.mark.parametrize("text", [
     "1 Main St'; DROP TABLE buildings; --", "%' OR 1=1 --", "1 ' UNION SELECT * FROM evictions --"])
 def test_sql_in_an_address_does_nothing(text):

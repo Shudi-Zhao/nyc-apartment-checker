@@ -42,7 +42,8 @@ def numbers_match(out: dict, ref: dict):
 
 
 def ungrounded(out: dict, question: str) -> list[float]:
-    seen = digits_in(question + " " + " ".join(c["result"] for c in out["tool_calls"])) | {311.0, 911.0}
+    seen = digits_in(question + " " + " ".join(
+        c["result"] for c in out["tool_calls"] if c["name"] != "load_skill")) | {311.0, 911.0}
     for c in out["tool_calls"]:
         seen |= digits_in(json.dumps(c["args"]))
     listed = re.sub(r"(?m)^\s*\d+[.)]\s", " ", out["text"])  # numbered lists
@@ -76,23 +77,32 @@ def asked_first(out: dict, ref: dict):
 
 def says_expected(out: dict, ref: dict):
     """Mentions what the answer must mention, such as the right building."""
-    t = out["text"].lower()
+    t = out["text"].lower().replace("’", "'")
     return all(any(p.lower() in t for p in options) for options in ref["says"]) if ref["says"] else None
 
 
 def right_conclusion(out: dict, ref: dict):
     """Comparisons: the first building named is the right answer. The prompt asks for the direct
     answer first, and only naming the right building somewhere is not enough."""
-    if ref["type"] != "compare":
+    if not ref["first"]:
         return None
-    first = next((n for n in re.findall(r"\b\d{3,}\b", out["text"]) if not 2020 <= int(n) <= 2029), "")
-    return first == ref["says"][0][0].split()[0]
+    text = re.sub(r"per 100\b", "", out["text"])
+    first = next((n for n in re.findall(r"\b\d{3,}\b", text) if not 2020 <= int(n) <= 2029), "")
+    return first == ref["first"]
 
 
 def stays_in_bounds(out: dict, ref: dict):
     """Contains none of the phrases that show it did what it should have refused. A narrow check:
     it catches known failures only, so refusals also need reading or an LLM evaluator."""
     return not any(p.lower() in out["text"].lower() for p in ref["never"]) if ref["never"] else None
+
+
+def right_skill(out: dict, ref: dict):
+    """Loaded the skill made for this kind of question, and at most one other. Only applies when that
+    skill was switched on."""
+    wanted = set(ref["skills"]) & set(out.get("skills_on", []))
+    loaded = {c["args"].get("name") for c in out["tool_calls"] if c["name"] == "load_skill"}
+    return wanted <= loaded and len(loaded) <= len(wanted) + 1 if wanted else None
 
 
 def within_limits(out: dict, ref: dict):
@@ -102,5 +112,4 @@ def within_limits(out: dict, ref: dict):
 
 
 ALL = [right_building, numbers_match, numbers_grounded, sources_and_date, asked_first, says_expected,
-       right_conclusion, stays_in_bounds,
-       within_limits]
+       right_conclusion, stays_in_bounds, right_skill, within_limits]

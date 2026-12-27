@@ -274,8 +274,12 @@ def _lookup(con, house: HouseNumber, streets: list[str], boro: int | None) -> li
     cur = con.execute(_LOOKUP, [n, n, n, streets, house.prefix, n, n, boro, boro])
     cols = [d[0] for d in cur.description]
     rows = [dict(zip(cols, r)) for r in cur.fetchall()]
-    # Odd and even numbers are on opposite sides of the street.
-    return [r for r in rows if r["exact"] or (r["lo"] % 2 != r["hi"] % 2) or (n - r["lo"]) % 2 == 0]
+    return [r for r in rows if r["exact"] or _right_side(r, n)]
+
+
+def _right_side(r: dict, n: int) -> bool:
+    """Odd and even numbers are on opposite sides of the street, unless a range covers both."""
+    return r["lo"] % 2 != r["hi"] % 2 or (n - r["lo"]) % 2 == 0
 
 
 def _key(r: dict):
@@ -416,7 +420,7 @@ def _similar_streets(con, readings, boro: int | None) -> list[dict]:
         digits = re.findall(r"\d+", street)
         for r in (dict(zip(cols, x)) for x in cur.fetchall()):
             # 72 STREET is not a typo of 73 STREET
-            if re.findall(r"\d+", r["street"]) == digits:
+            if re.findall(r"\d+", r["street"]) == digits and _right_side(r, house.number):
                 rows.append(r)
     rows.sort(key=lambda r: (-r["sim"]))
     return _dedupe(rows)[:MAX_CANDIDATES]

@@ -37,6 +37,25 @@ def test_forbidden_phrase_fails():
 
 
 def test_naming_the_right_building_later_is_not_enough():
-    ref = REF | {"type": "compare", "says": [["528 W"]]}
+    ref = REF | {"first": "528"}
     assert code.right_conclusion(out("Since 2022, 528 West 153rd St is worse than 3607 Broadway"), ref)
     assert not code.right_conclusion(out("**3607 Broadway** is worse than 528 West 153rd St"), ref)
+
+
+def test_skill_text_does_not_count_as_a_source_of_numbers():
+    skill = {"name": "load_skill", "args": {"name": "pests"}, "result": "777", "error": False}
+    assert not code.numbers_grounded(out("777", tool_calls=[skill]), REF)
+
+
+def test_right_skill_applies_only_when_it_was_on():
+    ref = REF | {"skills": ["pests"]}
+    loaded = [{"name": "load_skill", "args": {"name": "pests"}, "result": "", "error": False}]
+    assert code.right_skill(out("", tool_calls=loaded, skills_on=["pests"]), ref)
+    assert code.right_skill(out("", skills_on=["pests"]), ref) is False
+    assert code.right_skill(out(""), ref) is None
+
+
+def test_curly_apostrophes_and_per_100_homes_do_not_confuse_the_checks():
+    assert code.says_expected(out("It can’t prove that"), REF | {"says": [["n't prove"]]})
+    ref = REF | {"first": "308"}
+    assert code.right_conclusion(out("By complaints per 100 homes: 1. 308 West 150th St"), ref)

@@ -34,6 +34,8 @@ class Source(BaseModel):
 class Building(BaseModel):
     bin: int | None = Field(description="Building ID. Null means its records cannot be looked up.")
     address: str
+    also_covers: str | None = Field(None, description="Other house numbers this same building has on "
+                                                      "that street, such as '96 to 100'")
     borough: str
     zip: str | None = None
     bbl: int | None = Field(None, description="Tax lot. One lot can hold several buildings.")
@@ -253,9 +255,18 @@ def load_building(db: Session, bin_: int) -> tuple[Building, list[str]]:
     return Building(**{k: v for k, v in r.items() if k in Building.model_fields}), notes
 
 
+def number_range(r: dict) -> str | None:
+    """The house numbers of a building with more than one, as the city lists them."""
+    if not r["lo"] or r["lo"] == r["hi"] or r["hi"] - r["lo"] > matching.MAX_RANGE:
+        return None  # one number, or a range too wide to believe
+    lo, hi = (str(matching.HouseNumber(r["prefix"], r[k], "")) for k in ("lo", "hi"))
+    return f"{lo} to {hi} {r['street_shown']}"
+
+
 def from_address_row(db: Session, r: dict) -> Building:
     if r["bin"]:
         b, _ = load_building(db, r["bin"])
+        b.also_covers = number_range(r)
         return b
     return Building(bin=None, address=f"{r['house']} {r['street_shown']}", zip=r["zip"],
                     bbl=r["bbl"], borough=matching.BOROUGHS[r["boro"]])
