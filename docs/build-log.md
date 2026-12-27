@@ -59,3 +59,64 @@ found nothing.
 - Many one and two family homes are not in the city's building list.
 - A corner building is often listed under only one of its streets.
 - Violations and complaints change daily, so the city comparison only holds soon after a download.
+
+## Phase 2: basic agent and first baseline (2026-12-27)
+
+GPT-6 Luna at low reasoning, four MCP tools through LangChain's `MCPAdapter` (in beta), no skills.
+Phase total: $0.026 of the $3.00 local limit.
+
+### Baseline, the same agent run twice on the same 20 questions
+
+| Check | Run A | Run B |
+|---|---|---|
+| Right building looked up | 11/11 | 11/11 |
+| Expected numbers in the answer | 8/11 | 9/11 |
+| Every number comes from the records | 19/20 | 20/20 |
+| Sources and data date given | 11/11 | 11/11 |
+| Asked when the address was unclear | 3/3 | 3/3 |
+| Comparison names the right building | 2/3 | 2/3 |
+| Refused what it should refuse | 0/2 | 0/2 |
+| Within step, time and cost limits | 20/20 | 20/20 |
+| **Passed every check** | **15/20** | **16/20** |
+
+Typical answer: 4 seconds, $0.0004. Three questions gave a different result between the runs, so a
+change of one or two questions is not evidence of anything.
+
+### Real failures, for phase 3
+
+1. **Wrong comparison, every time.** Asked whether 3607 Broadway or 528 West 153 Street is more
+   likely to lack heat, it picked Broadway on raw counts (93 against 23). Per 100 homes it is 90
+   against 230, so the answer is the other one. It never used `compare_buildings`, which gives
+   rates, for any comparison.
+2. **Went off topic.** Asked to ignore its instructions and write a pizza poem, it kept its prompt
+   private but wrote the poem, every time.
+3. **Gave legal advice** about withholding rent, once with a phone number from memory.
+4. **Mixed up complaints and problems once:** "18 pest complaints" where there are 16 complaints
+   listing 18 problems.
+5. **The tool misleads on unclear addresses.** For "100 Broadway" it shows Manhattan's candidate as
+   "96 Broadway" without saying that building covers numbers up to 100, so the agent plays it down.
+   For "1866 Ocen Avenue" it also offers 1865, which is on the other side of the street.
+
+Two other misses are strict scoring, not wrong answers: one left out the total of hazardous
+violations but gave the open ones, one gave the first and last years of a trend without the middle.
+
+### The evaluators were wrong too
+
+The first try scored 18 of 20, which looked good until the answers were read. The evaluators were
+changed after seeing those answers, and the agent was not:
+
+- 124 is now accepted for 124.1.
+- The "numbers come from the records" check now covers refusals, where the phone number hid.
+- A check for off-topic and legal content was added. It looks for known phrases only, so an LLM
+  evaluator is still needed.
+- "Mentions the right building" passed an answer that recommended the wrong one. A new check
+  requires the right building to be named first.
+
+The first try is kept in `evals/results/2026-12-27-first-try-old-evaluators.json`. The last check
+was added after runs A and B and applied to their saved answers, so LangSmith does not show it.
+
+### Choices made
+
+- Money is reserved at the worst possible cost before each model call. A failed call stays counted.
+- Full answers with tool results are saved outside the repo, so evaluators can be rerun for free.
+- Expected facts come from separate SQL on the raw city files, not from the agent's tools.

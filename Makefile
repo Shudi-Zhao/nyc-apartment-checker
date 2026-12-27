@@ -1,10 +1,10 @@
 # The local folder comes from NYC_LOCAL_DIR, or the default in config.py.
-export PYTHONPATH := src
+export PYTHONPATH := src:.
 export PYTHONDONTWRITEBYTECODE := 1
 LOCAL := $(shell PYTHONPATH=src python3 -m nyc_checker.config)
 PY := $(LOCAL)/venv/bin/python
 
-.PHONY: setup data download build checks test check-addresses check-city check-speed serve
+.PHONY: ask eval budget setup data download build checks test check-addresses check-city check-speed serve
 
 setup:            ## Create the Python environment
 	mkdir -p "$(LOCAL)"
@@ -30,3 +30,10 @@ check-speed:      ## Time every tool
 
 serve:            ## Run the MCP server over stdin and stdout
 	"$(PY)" -m nyc_checker.mcp_server
+
+ask:              ## One question: make ask Q="Has 1785 Townsend Ave, Bronx had heat problems?"
+	"$(PY)" -m nyc_checker.agent "$(Q)"
+eval:             ## Run the 20 questions, about 1 cent: make eval NAME=my-change
+	"$(PY)" -W ignore -m evals.run --name "$(NAME)"
+budget:           ## What has been spent
+	"$(PY)" -m nyc_checker.budget
