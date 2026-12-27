@@ -5,7 +5,7 @@ What runs where:
 | Part | Where | Limit |
 |---|---|---|
 | App, agent, MCP server | Streamlit Community Cloud, free | about 2.7 GB of memory; the app uses about 0.3 GB. Sleeps after 12 hours without visitors |
-| Database | A file in a GitHub release, 74 MB packed | Downloaded when the app starts, and used only if its checksum matches `app/database.json` |
+| Database | A file on this repo's `data` branch, 74 MB packed | Downloaded when the app starts, and used only if its checksum matches `app/database.json` |
 | Question counter | Upstash Redis, free plan | If it cannot be reached, no question is answered |
 | Model | OpenAI, in a project of its own | $2 a month, set in OpenAI as a hard limit |
 
@@ -22,7 +22,7 @@ LANGSMITH_API_KEY = ""
 LANGSMITH_TRACING = "true"
 UPSTASH_REDIS_REST_URL = ""
 UPSTASH_REDIS_REST_TOKEN = ""
-NYC_DB_URL = "https://github.com/<user>/<repo>/releases/download/data-2026-12-27/nyc-public.duckdb.gz"
+NYC_DB_URL = "https://github.com/Shudi-Zhao/nyc-apartment-checker/raw/data/nyc-public.duckdb.gz"
 NYC_INVITE_CODES = ""
 NYC_BUDGET_USD = "2"
 NYC_ENVIRONMENT = "public"
@@ -33,7 +33,7 @@ Invite codes are separated by commas and need at least 10 characters. Main file:
 ## Order
 
 1. Push the code. The tests run on GitHub without keys.
-2. Create the release `data-2026-12-27` with `nyc-public.duckdb.gz`.
+2. Push `nyc-public.duckdb.gz` to the `data` branch.
 3. Deploy, with the settings above, and keep the app private at first.
 4. Check: a saved example, an address, one question, one follow-up, a thumbs up, and the trace in LangSmith.
 5. Give invite codes to 5 to 10 friends. Run `make monitor` each day and look at the review queue.
@@ -44,5 +44,6 @@ keep working.
 
 ## New data
 
-`make data`, `make public-db`, a new release, then put the new checksum in `app/database.json` and the new address in `NYC_DB_URL`.
+`make data`, `make public-db`, then replace the file on the `data` branch and put the new checksum in `app/database.json` at the same time.
+Replace the branch's only commit instead of adding one, so old copies do not pile up. GitHub refuses files over 100 MB.
 The expected answers in `evals/` belong to the data of 2026-12-27 and need to be made again too.

@@ -332,8 +332,7 @@ together and does not say so clearly. The exact counts added in 0.5 cover one bu
 
 ## Phase 6: getting ready to go public (2026-12-27)
 
-Built: a public copy of the database, a checked download at start, a hosted question counter, invite codes and a launch guide. Nothing has
-been published.
+Built: a public copy of the database, a checked download at start, a hosted question counter, invite codes and a launch guide.
 
 ### What went wrong
 
@@ -351,3 +350,8 @@ correctly (9 mouse violations, 4 open), counted the question, refused a wrong in
 All 73 questions on the public data, asked once: 71 passed every code check. Neither failure comes from the data. One asks for a house number without a
 question mark, which has failed in earlier versions too. The other gives the right zeros and says they prove nothing, in words the check does
 not know. The tests were not changed.
+
+### Published
+
+The code went public on 2026-12-27, and the tests passed on GitHub without keys. The database is on a `data` branch instead of in a release: the
+browser tool used for the release page takes files up to 10 MB, and pushing with git needed no extra sign-in. The cost is a larger clone.
