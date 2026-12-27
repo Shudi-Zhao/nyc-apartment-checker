@@ -5,6 +5,7 @@ import sys
 import pytest
 from mcp import Client, StdioServerParameters
 
+from nyc_checker import mcp_server
 from nyc_checker.config import MAX_ROWS
 from nyc_checker.mcp_server import server
 
@@ -111,3 +112,16 @@ def test_works_as_a_separate_program():
             return await c.call_tool("find_building", {"address": "1785 Townsend Ave, Bronx"})
     r = asyncio.run(run())
     assert r.structured_content["building"]["bin"] == SMALL
+
+
+def test_pests_are_counted_in_full_not_from_the_recent_list():
+    """Live answers once said 8 mouse violations instead of 9, counted from a list that stops at 20."""
+    with mcp_server.store().session() as db:
+        b = db.row("SELECT bin FROM violations WHERE topic = 'pests' GROUP BY 1 HAVING count(*) > 20 ORDER BY bin LIMIT 1")["bin"]
+        texts = [r["d"] for r in db.rows("SELECT description AS d FROM violations LEFT JOIN violation_text USING (text_id) "
+                                         "WHERE bin = ? AND topic = 'pests'", [b])]
+    h = mcp_server.get_building_history(b, "pests")
+    got = {p.pest: p.violations for p in h.by_pest}
+    assert got["mice"] == sum("MICE" in t for t in texts) and got["roaches"] == sum("ROACH" in t for t in texts)
+    assert any("Do not count" in n for n in h.notes)
+    assert mcp_server.get_building_history(b, "heat").by_pest is None

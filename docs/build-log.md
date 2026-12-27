@@ -280,3 +280,43 @@ the 64 live answers. This is the same lesson as phase 3: a prompt makes a mistak
    as a miss.
 
 Result: 20 of 20 on the new held-back set. This round used $0.45, for a total of $2.63 of $3.00.
+
+## Phase 5: local app and monitoring (2026-12-27)
+
+Built: the page, visit and day limits behind a swappable counter, thumbs, live code checks, a sampled judge, whole-conversation
+scoring, one check hosted by LangSmith, a monitor script and a review queue. Traffic: two batches of 22 simulated questions, plus
+three typed into the page. Everything is tagged `simulated`.
+
+### The failure loop
+
+| Step | What happened |
+|---|---|
+| Found | First question in the app: "Any problems with mice or bedbugs here?" It said 8 mouse violations, 2 open, 6 complaints. True: 9, 4 and 7 |
+| Why nothing stopped it | The checks ask whether a number appears in the records. An 8 did |
+| Flagged | Thumbs down, clicked by Claude after checking the database. The judge caught the same mistake in a roach question |
+| Tested | Six questions written before the fix. Version 0.4 passed 1 of 48 tries |
+| Fixed | Exact counts from the tool: 43 of 48. Pointing to the right topic: 48 of 48 |
+| Checked | All 73 questions twice: 143 of 146. The original question, asked again in the page, is right |
+
+Phase 4 had already listed "sometimes counts wrongly" as a weakness. One real question showed how bad it was: not sometimes, but nearly
+every time a building has more than 20 records.
+
+### What went wrong
+
+1. **The live number check raised false alarms.** It saw only the lookups of the current turn, so 4 correct follow-ups that repeated
+   an earlier number were marked as invented. It now sees the whole conversation. Those four wrong scores are still in LangSmith.
+2. **"Event loop is closed" errors** in the first batch. Each question started its own loop, while the OpenAI library reused old
+   connections. One shared loop fixed it: none in the second batch.
+3. **A swapped-in counter was ignored when empty,** because the code tested whether it was "true". A test caught it.
+4. **One new question was wrong at first.** I read the wrong column and expected 0 mice complaints instead of 19. Fixed before the
+   fix to the agent, and the saved answers were scored again.
+5. **One old test was changed after the fix.** `single-4` asks about mice or roaches but expected the total for all pests. The new
+   answers give both exact counts, so the test now expects those. With the old test the result would be 141 of 146.
+6. **The judge is harsh live.** It passed only 2 of 5 answers as useful in the second batch. One was fair (evictions compared without
+   building size). One was the known problem with good refusals. Five answers are too few to draw a conclusion.
+
+### Not done
+
+- The judge part of the release check for version 0.5. It costs about $0.30 and would pass the $3.00 limit, so it needs the user's yes.
+- A third held-back set. Both earlier sets have been used.
+- LLM scoring hosted by LangSmith. It needs an OpenAI key stored there, so the judge runs from this project instead.

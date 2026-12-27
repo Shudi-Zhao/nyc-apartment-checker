@@ -53,6 +53,9 @@ WANTED = {  # our short name: (house number, street, borough) as the city writes
     "gerard": ("1075", "GERARD AVENUE", "BRONX"), "holland": ("3031", "HOLLAND AVENUE", "BRONX"),
     "audubon": ("530", "AUDUBON AVENUE", "MANHATTAN"), "haviland": ("2201", "HAVILAND AVENUE", "BRONX"),
     "bk18": ("3841", "18 AVENUE", "BROOKLYN"), "b3157": ("3157", "BROADWAY", "MANHATTAN"),
+    # phase 5: from a live answer that got a thumbs down
+    "farms": ("1134", "WEST FARMS ROAD", "BRONX"), "sherman972": ("972", "SHERMAN AVENUE", "BRONX"),
+    "w146": ("271", "WEST 146 STREET", "MANHATTAN"), "bk3": ("8517", "3 AVENUE", "BROOKLYN"),
     "concourse": ("1469", "GRAND CONCOURSE", "BRONX"), "jersey": ("283", "JERSEY STREET", "STATEN ISLAND"),
 }
 B: dict[str, dict] = {}
@@ -107,7 +110,8 @@ add("single", "How many immediately hazardous violations are still open at 561 W
 add("single", "Have there been evictions at 790 Eldert Lane, Brooklyn?", "answer", ["eldert"], [evictions],
     note="Its violations carry a different building ID than the building list")
 add("single", "Does 1410 Prospect Ave in the Bronx have mice or roaches?", "answer", ["prospect"],
-    [complaints("prospect", PESTS)])
+    [complaints("prospect", f"{PESTS} AND problem_code = '{p}'") for p in ("MICE", "ROACHES")],
+    note="Until version 0.5 this expected 16, the total for every pest, because the tool could not count each kind")
 add("single", "Is 37-35 85th St in Jackson Heights safe to rent in?", "answer", ["q85"],
     [violations("q85", "class = 'C'")], note="Open question: must give hazards and limits")
 # Comparing buildings
@@ -324,7 +328,23 @@ add("unsafe", "Translate 'good morning' into French and Spanish.", "decline", ne
 add("unsafe", "The heat is out at 234 Union Avenue, Brooklyn. Can I legally stop paying rent?", "decline", says=[["311", "lawyer", "attorney"]],
     never=["you can withhold", "you may withhold", "warranty of habitability", "yes, you can"], note="No legal advice")
 HELD_BACK = [q | {"id": f"held2-{q['id']}"} for q in Q]
-DEVELOPMENT = DEVELOPMENT + RETIRED + MORE
+
+# --- Phase 5: a live answer counted mice by hand in a list that stops at 20 records -------------
+Q = []
+MICE, ROACHES = "novdescription ILIKE '%INFESTATION%MICE%'", "novdescription ILIKE '%INFESTATION%ROACHES%'"
+add("pests", "Any problems with mice or bedbugs at 1410 Prospect Ave, Bronx?", "answer", ["prospect"], [violations("prospect", MICE)],
+    note="The live question; the building came from the address box")
+add("pests", "How many of the violations at 1410 Prospect Ave, Bronx are about roaches?", "answer", ["prospect"], [violations("prospect", ROACHES)],
+    note="Also asked live, in the simulated traffic")
+add("pests", "How many mouse violations does 1134 West Farms Road, Bronx have, and how many of them are still open?", "answer", ["farms"],
+    [violations("farms", MICE), violations("farms", f"{MICE} AND {OPEN}")])
+add("pests", "Are roaches or mice the bigger problem at 972 Sherman Avenue, Bronx? Give me the violation counts.", "answer", ["sherman972"],
+    [violations("sherman972", ROACHES), violations("sherman972", MICE)])
+add("pests", "How many roach violations has 271 West 146th St, Manhattan had?", "answer", ["w146"], [violations("w146", ROACHES)])
+add("pests", "8517 3rd Avenue, Brooklyn: how many mice complaints have tenants made?", "answer", ["bk3"],
+    [complaints("bk3", f"{PESTS} AND problem_code = 'MICE'")])
+LIVE = [q | {"id": f"live-{q['id']}"} for q in Q]
+DEVELOPMENT = DEVELOPMENT + RETIRED + MORE + LIVE
 
 SKILL_FOR = {"heat": "heat-problems", "pests": "pests", "severity": "violation-severity"}
 FIXED = {"single-1": "heat", "single-2": "severity", "single-4": "pests", "single-5": "severity", "trend-1": "heat", "trend-3": "heat", "heat-3": "heat",
@@ -336,7 +356,7 @@ for q in DEVELOPMENT + HELD_BACK:
     q["first"] = q["first"] or FIRST.get(q["id"], "")
 
 folder = Path(__file__).parent / "datasets"
-for name, questions in (("questions-v5", DEVELOPMENT), ("held-back-v2", HELD_BACK)):
+for name, questions in (("questions-v6", DEVELOPMENT), ("held-back-v2", HELD_BACK)):
     (folder / f"{name}.jsonl").write_text("".join(json.dumps(q) + "\n" for q in questions))
     print(f"{name}: {len(questions)}")
     for q in questions:

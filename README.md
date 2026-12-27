@@ -3,9 +3,11 @@
 An AI agent that answers renters' questions about New York City buildings from public city
 records. The point of the project is to show how to make an agent reliable.
 
-**Status:** phase 4 of 6 done. Version 0.4 passes its release check, on the questions it was developed on and on 20 it had
-never seen. The version before it failed that second test. See [Results](#results). The plan is in `PLAN.md`, and
-what went wrong on the way is in `docs/build-log.md`.
+**Status:** phase 5 of 6 done: a local app with live monitoring. Version 0.4 passed the full release check. Version 0.5 fixes a
+mistake found in live use and passes every code check in it, but the judge part has not been run, so **0.5 is not yet an
+approved release**. The plan is in `PLAN.md`, and what went wrong on the way is in `docs/build-log.md`.
+
+![The app answering a question](docs/screenshots/phase5-app-after-fix.jpg)
 
 ## Run it
 
@@ -13,10 +15,13 @@ what went wrong on the way is in `docs/build-log.md`.
 make setup   # Python environment
 make data    # download, build and check
 make test
+make app     # the page, at http://127.0.0.1:8501 (needs keys)
 make serve   # MCP server over stdin and stdout
 make ask Q="Has 1785 Townsend Ave, Bronx had heat problems?"   # needs keys
 make eval NAME=my-change                                       # needs keys, about 3 cents
-make gate NAME=my-change                                       # the release check, about 27 cents
+make gate NAME=my-change                                       # the release check, about 30 cents
+make simulate                                                  # simulated visitors, 3 to 5 cents
+make monitor                                                   # check live answers, fill the review queue
 make label                                                     # score answers by hand in a local page
 make test-sample                                               # tests as GitHub runs them: tiny database, no keys
 ```
@@ -36,6 +41,38 @@ Data goes to `~/data_projects/nyc-apartment-checker-local`. Set `NYC_LOCAL_DIR` 
 
 Short guides in `skills/`, loaded only when a question needs one: `compare-buildings` and `heat-problems`.
 Two more were written, tested and removed because they did not improve any score.
+
+## Watching it live
+
+| What | How |
+|---|---|
+| Code checks on every live answer | Finished, within limits, numbers found in the records, sources named, compared by size |
+| Judge on a sample | 1 in 10 answers by default, with the same three questions as in testing |
+| Whole conversations | Scored once, 10 minutes after the last question |
+| A check LangSmith runs itself | Length, phone numbers, outside links. It runs even when this computer is off |
+| Visitors | Thumbs up or down, attached to the trace |
+| Alerts | `make monitor` compares errors, time, cost, scores and thumbs with limits, and exits with an error |
+| Review queue | Every answer that failed a score or got a thumbs down |
+
+LangSmith's own alerts need Slack, PagerDuty or a webhook, so a script does that job. The app answers 5 questions per
+visit and 30 a day. Reloading the page starts a new visit, so the daily limit is the real stop.
+
+**One failure through the whole loop.** All traffic so far is simulated.
+
+1. **Found:** the first question typed into the app was about mice. It said 8 mouse violations with 2 open. The records have 9, with 4
+   open. The agent had counted by hand in a list that stops at 20 records. Every code check passed it. A thumbs down sent it to
+   the review queue, and the judge caught the same mistake in another answer.
+2. **Tested:** six new questions, with counts from the raw city files.
+3. **Fixed:** the tool now returns exact counts for mice, roaches and rats, and says when a list is cut off.
+
+| Six questions, eight tries each | Passed |
+|---|---|
+| Before (version 0.4) | 1 of 48 |
+| Exact counts for each pest | 43 of 48 |
+| Also: point to the right topic, and say what was not looked up | **48 of 48** |
+
+All 73 questions, asked twice: 143 of 146 pass every code check. One older question expected the total for all pests (16), and now
+expects the mice and roach counts it actually asks for (7 and 4). Without that change to the test the result is 141.
 
 ## Results
 
@@ -88,13 +125,13 @@ to notice a drop from one version to the next.
 
 ### Known weaknesses
 
-- The agent sometimes counts or adds wrongly. In 40 answers that passed every code check, the judge found 6 mice reports where the
-  records list 7, and a sum of 14 that should be 17. The code checks missed both, because they only ask
-  whether a number appears somewhere in the records.
-- It sometimes says bedbug data is "unavailable" when it simply did not look it up.
+- The agent can still count or add wrongly for anything the tools do not count, such as lead paint violations. Pests are fixed.
+- In a follow-up, it once compared evictions by raw count and left out the rate per 100 homes. This is in the review queue.
+- The city files some bedbug complaints under pests, so pest complaint totals can include them.
 - The judge wrongly marks some good refusals as not useful.
 - It can attach a right number to the wrong thing. In the last held-back run it said 38 open violations "include"
   21 paperwork ones, but the 21 are of all violations, open or not. The code checks passed that answer.
 - 20 held-back questions is a small set: a true rate of about 85% could still give 20 of 20.
 
-Data: [NYC Open Data](https://opendata.cityofnewyork.us). This project is not affiliated with the City.
+Data: [NYC Open Data](https://opendata.cityofnewyork.us), mostly from the Department of Housing Preservation and Development.
+This project is not affiliated with or endorsed by the City.

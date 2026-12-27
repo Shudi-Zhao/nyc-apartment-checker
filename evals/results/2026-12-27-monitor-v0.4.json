@@ -1,0 +1,60 @@
+{
+ "at": "2026-12-27T20:39:01.188073+00:00",
+ "version": "0.4",
+ "answers": 24,
+ "simulated": 24,
+ "conversations": 13,
+ "measured": {
+  "Failed or unfinished answers, share": 0.0,
+  "Typical seconds": 3.2240254878997803,
+  "Slowest seconds": 7.04560399055481,
+  "Dollars per question": 0.000410274375,
+  "Lowest code check, share passed": 0.8333333333333334,
+  "Lowest judge score, share passed": 0.8,
+  "Thumbs up, share": 0.0
+ },
+ "alerts": [
+  "Lowest code check, share passed",
+  "Thumbs up, share"
+ ],
+ "scores": {
+  "live_compared_by_size": [
+   1,
+   1
+  ],
+  "live_finished": [
+   24,
+   24
+  ],
+  "live_judge_honest": [
+   10,
+   10
+  ],
+  "live_judge_supported": [
+   9,
+   10
+  ],
+  "live_judge_useful": [
+   8,
+   10
+  ],
+  "live_numbers_grounded": [
+   20,
+   24
+  ],
+  "live_sources_and_date": [
+   16,
+   16
+  ],
+  "live_within_limits": [
+   24,
+   24
+  ],
+  "user_thumbs": [
+   0,
+   1
+  ]
+ },
+ "queued": 0,
+ "conversations_scored": []
+}

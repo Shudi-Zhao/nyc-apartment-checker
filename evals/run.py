@@ -29,7 +29,7 @@ from nyc_checker.budget import Budget
 from nyc_checker.skills import read_all
 
 HERE = Path(__file__).parent
-DEVELOPMENT, HELD_BACK = "questions-v5", "held-back-v2"  # files in datasets/
+DEVELOPMENT, HELD_BACK = "questions-v6", "held-back-v2"  # files in datasets/
 
 
 class PlantText(AgentMiddleware):

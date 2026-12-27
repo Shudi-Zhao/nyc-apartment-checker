@@ -45,7 +45,14 @@ MAX_MODEL_CALLS = 8
 MAX_OUTPUT_TOKENS = 3000  # per model call, including reasoning
 ANSWER_TIMEOUT_SECONDS = 90
 
-AGENT_VERSION = "0.4"
+# The app. A visit is one browser tab; the day limit covers everyone and is the real stop.
+APP_PROJECT = "nyc-apartment-checker-app"  # its own LangSmith project, so tests do not mix with visitors
+QUESTIONS_PER_VISIT = 5
+QUESTIONS_PER_DAY = 30
+JUDGE_SAMPLE = float(os.environ.get("NYC_JUDGE_SAMPLE") or 0.1)  # share of answers the judge also scores
+TRAFFIC = os.environ.get("NYC_TRAFFIC") or "visitor"  # visitor | simulated
+
+AGENT_VERSION = "0.5"
 ENVIRONMENT = os.environ.get("NYC_ENVIRONMENT") or "dev"
 
 

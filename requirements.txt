@@ -8,3 +8,4 @@ fastmcp==4.2.11
 langchain==1.7.1
 langchain-openai==1.8.11
 langsmith==0.18.3
+streamlit==1.69.0

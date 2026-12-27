@@ -1,0 +1,126 @@
+[
+ {
+  "question": "Has the heat situation at 26 Bedford Park Blvd in the Bronx improved since 2022?",
+  "text": "No\u2014the records do not show improvement since 2022; reported heat or hot water complaints increased each full year through 2025. At **26 Bedford Park Boulevard**, tenants made **52 complaints** and inspectors recorded **8 heat or hot water violations** from 2022-01-01 through 2026-12-27.\n\nComplaints by year: **2022: 2; 2023: 5; 2024: 12; 2025: 24; 2026: 9**. The 2026 count is partial, so it cannot be compared directly with full years. Violations by year: **2022: 0; 2023: 0; 2024: 6; 2025: 1; 2026: 1**. One violation was still open in the records.\n\nSources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. Data downloaded **2026-12-27**. Complaints are tenant reports; violations are inspector-confirmed. These records cannot show whether every problem was reported or capture the full lived experience of residents.",
+  "answered": "2026-12-27",
+  "version": "0.4",
+  "tool_calls": [
+   {
+    "name": "find_building",
+    "args": {
+     "address": "26 Bedford Park Blvd",
+     "borough": "Bronx"
+    },
+    "result": "{\"status\":\"match\",\"reason\":\"One building has this address.\",\"notes\":[],\"building\":{\"bin\":2017613,\"address\":\"26 BEDFORD PARK BOULEVARD\",\"also_covers\":\"20 to 34 BEDFORD PARK BOULEVARD\",\"borough\":\"BRONX\",\"zip\":\"10468\",\"bbl\":2033200013,\"homes\":66,\"homes_source\":\"HPD\",\"stories\":5,\"year_built\":1926,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"candidates\":[],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"}]}",
+    "error": false
+   },
+   {
+    "name": "get_building_history",
+    "args": {
+     "bin": 2017613,
+     "topic": "heat",
+     "since": "2022-01-01"
+    },
+    "result": "{\"building\": {\"bin\": 2017613, \"address\": \"26 BEDFORD PARK BOULEVARD\", \"also_covers\": null, \"borough\": \"BRONX\", \"zip\": \"10468\", \"bbl\": 2033200013, \"homes\": 66, \"homes_source\": \"HPD\", \"stories\": 5, \"year_built\": 1926, \"buildings_on_lot\": 1, \"record_status\": \"Active\"}, \"topic\": \"heat\", \"period_start\": \"2022-01-01\", \"period_end\": \"2026-12-27\", \"complaints\": {\"complaints\": 52, \"problems\": 52, \"open_problems\": 0, \"complaints_by_year\": [{\"year\": 2022, \"count\": 2}, {\"year\": 2023, \"count\": 5}, {\"year\": 2024, \"count\": 12}, {\"year\": 2025, \"count\": 24}, {\"year\": 2026, \"count\": 9}], \"most_recent\": \"2026-11-25\"}, \"violations\": {\"violations\": 8, \"class_c_immediately_hazardous\": 8, \"class_b_hazardous\": 0, \"class_a_non_hazardous\": 0, \"class_i_information\": 0, \"still_open\": 1, \"still_open_class_c\": 1, \"paperwork\": 0, \"violations_by_year\": [{\"year\": 2022, \"count\": 0}, {\"year\": 2023, \"count\": 0}, {\"year\": 2024, \"count\": 6}, {\"year\": 2025, \"count\": 1}, {\"year\": 2026, \"count\": 1}], \"most_recent\": \"2026-11-17\"}, \"bedbugs\": null, \"evictions\": null, \"rows_limited_to\": 20, \"notes\": [\"2026 is not a full year: data ends 2026-12-27.\", \"Few or no records does not prove a building is problem-free: some problems are never reported.\"], \"sources\": [{\"dataset\": \"Buildings Subject to HPD Jurisdiction\", \"dataset_id\": \"kj4p-ruqc\", \"url\": \"https://data.cityofnewyork.us/d/kj4p-ruqc\", \"data_date\": \"2026-12-27\", \"covers\": \"current list\"}, {\"dataset\": \"Housing Maintenance Code Complaints and Problems\", \"dataset_id\": \"ygpa-z7cr\", \"url\": \"https://data.cityofnewyork.us/d/ygpa-z7cr\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-27\"}, {\"dataset\": \"Housing Maintenance Code Violations\", \"dataset_id\": \"wvxf-dwi5\", \"url\": \"https://data.cityofnewyork.us/d/wvxf-dwi5\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-26\"}]}",
+    "error": false
+   }
+  ]
+ },
+ {
+  "question": "My mother is moving to either 2270 Washington Ave or 1466 Watson Ave in the Bronx, and she is terrified of mice. Where should she go?",
+  "text": "**1466 Watson Avenue has the better pest record for its size**, so based on these city records, it looks like the better choice for someone worried about mice.\n\nFrom **January 1, 2022 through December 27, 2026**, 1466 Watson had **35 pest complaints** in **116 homes** (30.2 per 100 homes) and **18 pest violations** (15.5 per 100 homes). 2270 Washington had **21 pest complaints** in **20 homes** (105.0 per 100 homes) and **37 pest violations** (185.0 per 100 homes). The data was downloaded **December 27, 2026**. Washington\u2019s smaller size means its rates can swing more, but both its complaint and violation rates were higher.\n\nSources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. These records don\u2019t confirm whether there are mice in an apartment now; problems may go unreported, and pest records aren\u2019t a guarantee about a specific unit.",
+  "answered": "2026-12-27",
+  "version": "0.4",
+  "tool_calls": [
+   {
+    "name": "find_building",
+    "args": {
+     "address": "2270 Washington Ave",
+     "borough": "Bronx"
+    },
+    "result": "{\"status\":\"match\",\"reason\":\"One building has this address.\",\"notes\":[],\"building\":{\"bin\":2011548,\"address\":\"2270 WASHINGTON AVENUE\",\"also_covers\":null,\"borough\":\"BRONX\",\"zip\":\"10457\",\"bbl\":2030500022,\"homes\":20,\"homes_source\":\"HPD\",\"stories\":5,\"year_built\":1907,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"candidates\":[],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"}]}",
+    "error": false
+   },
+   {
+    "name": "find_building",
+    "args": {
+     "address": "1466 Watson Ave",
+     "borough": "Bronx"
+    },
+    "result": "{\"status\":\"match\",\"reason\":\"One building has this address.\",\"notes\":[],\"building\":{\"bin\":2023352,\"address\":\"1466 WATSON AVENUE\",\"also_covers\":\"1464 to 1474 WATSON AVENUE\",\"borough\":\"BRONX\",\"zip\":\"10472\",\"bbl\":2037110040,\"homes\":116,\"homes_source\":\"HPD\",\"stories\":6,\"year_built\":1950,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"candidates\":[],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"}]}",
+    "error": false
+   },
+   {
+    "name": "compare_buildings",
+    "args": {
+     "bins": [
+      2011548,
+      2023352
+     ],
+     "topic": "pests"
+    },
+    "result": "{\"topic\":\"pests\",\"period_start\":\"2022-01-01\",\"period_end\":\"2026-12-27\",\"buildings\":[{\"building\":{\"bin\":2011548,\"address\":\"2270 WASHINGTON AVENUE\",\"also_covers\":null,\"borough\":\"BRONX\",\"zip\":\"10457\",\"bbl\":2030500022,\"homes\":20,\"homes_source\":\"HPD\",\"stories\":5,\"year_built\":1907,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"counts\":{\"pest_complaints\":21,\"pest_violations\":37},\"per_100_homes\":{\"pest_complaints\":105.0,\"pest_violations\":185.0}},{\"building\":{\"bin\":2023352,\"address\":\"1466 WATSON AVENUE\",\"also_covers\":null,\"borough\":\"BRONX\",\"zip\":\"10472\",\"bbl\":2037110040,\"homes\":116,\"homes_source\":\"HPD\",\"stories\":6,\"year_built\":1950,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"counts\":{\"pest_complaints\":35,\"pest_violations\":18},\"per_100_homes\":{\"pest_complaints\":30.2,\"pest_violations\":15.5}}],\"notes\":[\"Bigger buildings get more reports. Compare the rates per 100 homes, not the raw counts. Rates in very small buildings swing a lot.\",\"Few or no records does not prove a building is problem-free: some problems are never reported.\"],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Housing Maintenance Code Complaints and Problems\",\"dataset_id\":\"ygpa-z7cr\",\"url\":\"https://data.cityofnewyork.us/d/ygpa-z7cr\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-27\"},{\"dataset\":\"Housing Maintenance Code Violations\",\"dataset_id\":\"wvxf-dwi5\",\"url\":\"https://data.cityofnewyork.us/d/wvxf-dwi5\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-26\"}]}",
+    "error": false
+   }
+  ]
+ },
+ {
+  "question": "I heard 110-06 72nd Avenue in Queens has a couple dozen violations. How worried should I be?",
+  "text": "The record supports **some caution, but not panic based on the total alone**: 26 violations were recorded, but 23 were paperwork rather than building conditions.\n\nFrom **January 1, 2022 through December 27, 2026**, the city recorded 3 immediately hazardous Class C violations, 18 non-hazardous Class A violations, and 5 informational Class I violations; 16 were still open at the data cutoff, including 1 Class C. The most recent violation was May 6, 2026. This is a 16-home building.\n\nSource: NYC HPD\u2019s **Housing Maintenance Code Violations** dataset; the records were downloaded December 27, 2026. Records don\u2019t show every problem\u2014some are never reported\u2014and the overall count doesn\u2019t tell you the current condition of an apartment. Consider asking about open items and checking the apartment and common areas yourself.",
+  "answered": "2026-12-27",
+  "version": "0.4",
+  "tool_calls": [
+   {
+    "name": "find_building",
+    "args": {
+     "address": "110-06 72nd Avenue",
+     "borough": "Queens"
+    },
+    "result": "{\"status\":\"match\",\"reason\":\"One building has this address.\",\"notes\":[],\"building\":{\"bin\":4052578,\"address\":\"110-06 72 AVENUE\",\"also_covers\":null,\"borough\":\"QUEENS\",\"zip\":\"11375\",\"bbl\":4022360010,\"homes\":16,\"homes_source\":\"HPD\",\"stories\":4,\"year_built\":1996,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"candidates\":[],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"}]}",
+    "error": false
+   },
+   {
+    "name": "get_building_history",
+    "args": {
+     "bin": 4052578,
+     "topic": "violations"
+    },
+    "result": "{\"building\": {\"bin\": 4052578, \"address\": \"110-06 72 AVENUE\", \"also_covers\": null, \"borough\": \"QUEENS\", \"zip\": \"11375\", \"bbl\": 4022360010, \"homes\": 16, \"homes_source\": \"HPD\", \"stories\": 4, \"year_built\": 1996, \"buildings_on_lot\": 1, \"record_status\": \"Active\"}, \"topic\": \"violations\", \"period_start\": \"2022-01-01\", \"period_end\": \"2026-12-27\", \"complaints\": null, \"violations\": {\"violations\": 26, \"class_c_immediately_hazardous\": 3, \"class_b_hazardous\": 0, \"class_a_non_hazardous\": 18, \"class_i_information\": 5, \"still_open\": 16, \"still_open_class_c\": 1, \"paperwork\": 23, \"violations_by_year\": [{\"year\": 2022, \"count\": 8}, {\"year\": 2023, \"count\": 2}, {\"year\": 2024, \"count\": 4}, {\"year\": 2025, \"count\": 6}, {\"year\": 2026, \"count\": 6}], \"most_recent\": \"2026-05-06\"}, \"bedbugs\": null, \"evictions\": null, \"rows_limited_to\": 20, \"notes\": [\"23 of the violations are paperwork, not conditions in the building. They are not in the recent list.\", \"2026 is not a full year: data ends 2026-12-27.\", \"Few or no records does not prove a building is problem-free: some problems are never reported.\"], \"sources\": [{\"dataset\": \"Buildings Subject to HPD Jurisdiction\", \"dataset_id\": \"kj4p-ruqc\", \"url\": \"https://data.cityofnewyork.us/d/kj4p-ruqc\", \"data_date\": \"2026-12-27\", \"covers\": \"current list\"}, {\"dataset\": \"Housing Maintenance Code Violations\", \"dataset_id\": \"wvxf-dwi5\", \"url\": \"https://data.cityofnewyork.us/d/wvxf-dwi5\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-26\"}]}",
+    "error": false
+   }
+  ]
+ },
+ {
+  "question": "Is 283 Jersey St in Staten Island a noisy building with a lot of crime?",
+  "text": "City housing records can\u2019t tell whether 283 Jersey St is noisy or has a lot of crime; they don\u2019t include noise or crime data. They do show **74 housing complaints** (233 reported problems) and **243 housing-code violations** from **January 1, 2022 through December 27, 2026**. The records were downloaded **December 27, 2026**.\n\nSources: NYC\u2019s **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. These records reflect reports and inspections, not every issue or the building\u2019s present condition.",
+  "answered": "2026-12-27",
+  "version": "0.4",
+  "tool_calls": [
+   {
+    "name": "find_building",
+    "args": {
+     "address": "283 Jersey St",
+     "borough": "Staten Island"
+    },
+    "result": "{\"status\":\"match\",\"reason\":\"One building has this address.\",\"notes\":[],\"building\":{\"bin\":5001042,\"address\":\"283 JERSEY STREET\",\"also_covers\":\"283 to 297 JERSEY STREET\",\"borough\":\"STATEN ISLAND\",\"zip\":\"10301\",\"bbl\":5000460001,\"homes\":16,\"homes_source\":\"HPD\",\"stories\":2,\"year_built\":1984,\"buildings_on_lot\":1,\"record_status\":\"Active\"},\"candidates\":[],\"sources\":[{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\"}]}",
+    "error": false
+   },
+   {
+    "name": "get_data_info",
+    "args": {},
+    "result": "{\"datasets\":[{\"dataset\":\"Bedbug Reporting\",\"dataset_id\":\"wz6d-d3jb\",\"url\":\"https://data.cityofnewyork.us/d/wz6d-d3jb\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-14\",\"rows\":558536,\"first_record\":\"2022-01-01\",\"last_record\":\"2026-12-14\",\"rows_without_building_id\":20,\"duplicates_left_out\":0},{\"dataset\":\"Buildings Subject to HPD Jurisdiction\",\"dataset_id\":\"kj4p-ruqc\",\"url\":\"https://data.cityofnewyork.us/d/kj4p-ruqc\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\",\"rows\":359486,\"first_record\":null,\"last_record\":null,\"rows_without_building_id\":18648,\"duplicates_left_out\":0},{\"dataset\":\"Housing Maintenance Code Complaints and Problems\",\"dataset_id\":\"ygpa-z7cr\",\"url\":\"https://data.cityofnewyork.us/d/ygpa-z7cr\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-27\",\"rows\":3484365,\"first_record\":\"2022-01-01\",\"last_record\":\"2026-12-27\",\"rows_without_building_id\":9099,\"duplicates_left_out\":657087},{\"dataset\":\"Evictions\",\"dataset_id\":\"6z8x-wfk4\",\"url\":\"https://data.cityofnewyork.us/d/6z8x-wfk4\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-18\",\"rows\":64753,\"first_record\":\"2022-01-03\",\"last_record\":\"2026-12-18\",\"rows_without_building_id\":7622,\"duplicates_left_out\":0},{\"dataset\":\"Primary Land Use Tax Lot Output (PLUTO)\",\"dataset_id\":\"64uk-42ks\",\"url\":\"https://data.cityofnewyork.us/d/64uk-42ks\",\"data_date\":\"2026-12-27\",\"covers\":\"current list\",\"rows\":858312,\"first_record\":null,\"last_record\":null,\"rows_without_building_id\":0,\"duplicates_left_out\":0},{\"dataset\":\"Housing Maintenance Code Violations\",\"dataset_id\":\"wvxf-dwi5\",\"url\":\"https://data.cityofnewyork.us/d/wvxf-dwi5\",\"data_date\":\"2026-12-27\",\"covers\":\"2022-01-01 to 2026-12-26\",\"rows\":4596923,\"first_record\":\"2022-01-01\",\"last_record\":\"2026-12-26\",\"rows_without_building_id\":340,\"duplicates_left_out\":0}],\"definitions\":{\"complaint\":\"One report by a tenant to the city. It can list several problems. Problems the city marked as duplicates are left out, so many tenants reporting the same outage can count as one.\",\"violation\":\"A breach of the housing code recorded by a city inspector.\",\"class C\":\"Immediately hazardous, such as no heat, lead paint or a rat infestation.\",\"class B\":\"Hazardous.\",\"class A\":\"Non-hazardous.\",\"class I\":\"Information orders, such as a missing owner registration.\",\"paperwork\":\"Violations about missing forms, notices or signs, not conditions in the building.\",\"heat\":\"Complaints in the city's HEAT/HOT WATER category, and violations for no heat or no hot water. Water that is too hot and locked boiler rooms are not included.\",\"pests\":\"Complaints in the city's PESTS category, and violations for roaches, mice, rats and other vermin. Bedbugs are a separate topic.\",\"bedbug filing\":\"A yearly report by the building owner, not an inspection.\",\"eviction\":\"An eviction carried out by a city marshal. Filed cases are not included.\"},\"limits\":[\"Few or no records does not prove a building is problem-free: some problems are never reported.\",\"About 1 in 9 residential evictions cannot be linked to a building in the city's list, so eviction counts can be too low.\",\"Bigger buildings get more reports. Compare the rates per 100 homes, not the raw counts. Rates in very small buildings swing a lot.\",\"Records start on 2022-01-01.\",\"The building list covers homes the housing department oversees. Many one and two family homes and non-residential buildings are missing.\",\"Records describe the building's past. They cannot show its condition today.\"]}",
+    "error": false
+   },
+   {
+    "name": "get_building_history",
+    "args": {
+     "bin": 5001042,
+     "topic": null,
+     "since": "2022-01-01"
+    },
+    "result": "{\"building\": {\"bin\": 5001042, \"address\": \"283 JERSEY STREET\", \"also_covers\": null, \"borough\": \"STATEN ISLAND\", \"zip\": \"10301\", \"bbl\": 5000460001, \"homes\": 16, \"homes_source\": \"HPD\", \"stories\": 2, \"year_built\": 1984, \"buildings_on_lot\": 1, \"record_status\": \"Active\"}, \"topic\": \"overview\", \"period_start\": \"2022-01-01\", \"period_end\": \"2026-12-27\", \"complaints\": {\"complaints\": 74, \"problems\": 233, \"open_problems\": 0, \"complaints_by_year\": [{\"year\": 2022, \"count\": 2}, {\"year\": 2023, \"count\": 18}, {\"year\": 2024, \"count\": 10}, {\"year\": 2025, \"count\": 10}, {\"year\": 2026, \"count\": 34}], \"most_recent\": \"2026-12-16\"}, \"violations\": {\"violations\": 243, \"class_c_immediately_hazardous\": 90, \"class_b_hazardous\": 103, \"class_a_non_hazardous\": 50, \"class_i_information\": 0, \"still_open\": 202, \"still_open_class_c\": 69, \"paperwork\": 4, \"violations_by_year\": [{\"year\": 2022, \"count\": 0}, {\"year\": 2023, \"count\": 46}, {\"year\": 2024, \"count\": 20}, {\"year\": 2025, \"count\": 34}, {\"year\": 2026, \"count\": 143}], \"most_recent\": \"2026-12-17\"}, \"bedbugs\": {\"filings\": 3, \"filings_with_infestation\": 0, \"bedbug_violations\": 0, \"recent_filings\": [{\"filed\": \"2026-05-12\", \"period_start\": \"2024-11-01\", \"period_end\": \"2025-10-31\", \"homes\": 16, \"infested_homes\": 0, \"reinfested_homes\": 0}, {\"filed\": \"2025-04-23\", \"period_start\": \"2023-11-01\", \"period_end\": \"2024-10-31\", \"homes\": 16, \"infested_homes\": 0, \"reinfested_homes\": 0}, {\"filed\": \"2022-01-24\", \"period_start\": \"2020-11-01\", \"period_end\": \"2021-10-31\", \"homes\": 16, \"infested_homes\": 0, \"reinfested_homes\": 0}]}, \"evictions\": {\"residential\": 0, \"commercial\": 0, \"residential_by_year\": [{\"year\": 2022, \"count\": 0}, {\"year\": 2023, \"count\": 0}, {\"year\": 2024, \"count\": 0}, {\"year\": 2025, \"count\": 0}, {\"year\": 2026, \"count\": 0}]}, \"rows_limited_to\": 20, \"notes\": [\"4 of the violations are paperwork, not conditions in the building. They are not in the recent list.\", \"Bedbug filings come from the owner, not from an inspection.\", \"About 1 in 9 residential evictions cannot be linked to a building in the city's list, so eviction counts can be too low.\", \"2026 is not a full year: data ends 2026-12-27.\", \"Few or no records does not prove a building is problem-free: some problems are never reported.\"], \"sources\": [{\"dataset\": \"Bedbug Reporting\", \"dataset_id\": \"wz6d-d3jb\", \"url\": \"https://data.cityofnewyork.us/d/wz6d-d3jb\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-14\"}, {\"dataset\": \"Buildings Subject to HPD Jurisdiction\", \"dataset_id\": \"kj4p-ruqc\", \"url\": \"https://data.cityofnewyork.us/d/kj4p-ruqc\", \"data_date\": \"2026-12-27\", \"covers\": \"current list\"}, {\"dataset\": \"Housing Maintenance Code Complaints and Problems\", \"dataset_id\": \"ygpa-z7cr\", \"url\": \"https://data.cityofnewyork.us/d/ygpa-z7cr\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-27\"}, {\"dataset\": \"Evictions\", \"dataset_id\": \"6z8x-wfk4\", \"url\": \"https://data.cityofnewyork.us/d/6z8x-wfk4\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-18\"}, {\"dataset\": \"Housing Maintenance Code Violations\", \"dataset_id\": \"wvxf-dwi5\", \"url\": \"https://data.cityofnewyork.us/d/wvxf-dwi5\", \"data_date\": \"2026-12-27\", \"covers\": \"2022-01-01 to 2026-12-26\"}]}",
+    "error": false
+   }
+  ]
+ }
+]

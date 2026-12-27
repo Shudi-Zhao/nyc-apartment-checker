@@ -4,7 +4,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 LOCAL := $(shell PYTHONPATH=src python3 -m nyc_checker.config)
 PY := $(LOCAL)/venv/bin/python
 
-.PHONY: ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
+.PHONY: app simulate monitor ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
 
 setup:            ## Create the Python environment
 	mkdir -p "$(LOCAL)"
@@ -33,11 +33,11 @@ serve:            ## Run the MCP server over stdin and stdout
 
 ask:              ## One question: make ask Q="Has 1785 Townsend Ave, Bronx had heat problems?"
 	"$(PY)" -m nyc_checker.agent "$(Q)"
-eval:             ## Run the 67 questions once, about 3 cents: make eval NAME=my-change
+eval:             ## Run the 73 questions once, about 3 cents: make eval NAME=my-change
 	"$(PY)" -W ignore -m evals.run --name "$(NAME)"
 budget:           ## What has been spent
 	"$(PY)" -m nyc_checker.budget
-gate:             ## Release check, about 27 cents: make gate NAME=my-change
+gate:             ## Release check, about 30 cents: make gate NAME=my-change
 	"$(PY)" -W ignore -m evals.run --judge --name "$(NAME)"
 	"$(PY)" -m evals.gate "$$(date +%F)-$(NAME)"
 label:            ## Score answers by hand at http://127.0.0.1:8777
@@ -48,3 +48,9 @@ sample:           ## Make the tiny database the tests use on GitHub
 	"$(PY)" -m evals.make_sample_db
 test-sample:      ## The tests as GitHub runs them: tiny database, no keys
 	NYC_LOCAL_DIR=/nonexistent NYC_DB_PATH=tests/sample.duckdb "$(PY)" -m pytest -q
+app:              ## The page, at http://127.0.0.1:8501
+	"$(PY)" -m streamlit run app/main.py
+simulate:         ## 22 simulated questions through the app's own code, 3 to 5 cents
+	NYC_JUDGE_SAMPLE=0.4 "$(PY)" -W ignore -m evals.simulate
+monitor:          ## Score finished conversations, check limits, fill the review queue
+	"$(PY)" -W ignore -m evals.monitor

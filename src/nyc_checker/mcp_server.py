@@ -5,7 +5,7 @@ Run: python -m nyc_checker.mcp_server   (talks over stdin and stdout)
 
 from datetime import date
 from functools import lru_cache, wraps
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -124,6 +124,13 @@ class EvictionCounts(BaseModel):
     residential_by_year: list[YearCount]
 
 
+class PestCount(BaseModel):
+    pest: str
+    complaints: int | None = Field(description="Null: the city does not record this pest separately in complaints")
+    violations: int
+    violations_still_open: int
+
+
 class BuildingHistory(BaseModel):
     building: Building
     topic: str
@@ -131,6 +138,8 @@ class BuildingHistory(BaseModel):
     period_end: date
     complaints: ComplaintCounts | None = None
     violations: ViolationCounts | None = None
+    by_pest: list[PestCount] | None = Field(None, description="Exact counts for each kind of pest. Use these; "
+                                                              "never count from the recent lists.")
     bedbugs: BedbugCounts | None = None
     evictions: EvictionCounts | None = None
     recent_violations: list[ViolationRow] = []
@@ -324,6 +333,23 @@ def recent_complaints(db: Session, bin_: int, topic: str, start) -> list[Complai
         [bin_, start, topic, MAX_ROWS])]
 
 
+PESTS = {"mice": ("mice|mouse", "MICE"), "roaches": ("roach", "ROACHES"), "rats": (r"\brats?\b", None)}
+
+
+def pest_counts(db: Session, bin_: int, start) -> list[PestCount]:
+    """The city names the pest in the violation text and in the complaint's problem. Complaints about
+    any other pest are only in the total."""
+    out = []
+    for pest, (words, problem) in PESTS.items():
+        v = db.row("""SELECT count(*) AS violations, count(*) FILTER (is_open) AS violations_still_open
+            FROM violations LEFT JOIN violation_text USING (text_id) WHERE bin = ? AND inspected >= ?
+            AND topic = 'pests' AND regexp_matches(description, ?, 'i')""", [bin_, start, words])
+        c = db.row("""SELECT count(DISTINCT complaint_id) AS complaints FROM complaints WHERE bin = ?
+            AND received >= ? AND topic = 'pests' AND problem::VARCHAR = ?""", [bin_, start, problem])
+        out.append(PestCount(pest=pest, **v, complaints=c["complaints"] if problem else None))
+    return out
+
+
 def bedbug_counts(db: Session, bin_: int, start) -> tuple[BedbugCounts, list[str]]:
     notes = ["Bedbug filings come from the owner, not from an inspection."]
     filings = db.rows("""SELECT filed, period_start, period_end, homes, infested AS infested_homes,
@@ -406,6 +432,8 @@ def get_building_history(
                              "conditions in the building. They are not in the recent list.")
         if topic in ("heat", "pests"):
             out.recent_complaints = recent_complaints(db, b, topic, start)
+        if topic == "pests":
+            out.by_pest = pest_counts(db, b, start)
         if topic in (None, "bedbugs"):
             out.bedbugs, more = bedbug_counts(db, b, start)
             notes += more
@@ -414,6 +442,18 @@ def get_building_history(
             out.evictions = eviction_counts(db, b, start, end)
             notes.append(EVICTION_GAP)
             used.add("evictions")
+        if topic:
+            others = ", ".join(t for t in get_args(Topic) if t != topic)
+            notes.append(f"Only '{topic}' was looked up. The city also has records on {others}: look a topic up "
+                         "before saying anything about it, including that it is not available.")
+        if topic in (None, "violations"):
+            notes.append("For exact counts of mice, roaches or rats, use the topic 'pests'.")
+        for shown, total, what in (
+                (out.recent_violations, out.violations and out.violations.violations, "violations"),
+                (out.recent_complaints, out.complaints and out.complaints.problems, "problems in complaints")):
+            if len(shown) == MAX_ROWS < (total or 0):
+                notes.append(f"The recent list shows only the latest {MAX_ROWS} of {total} {what}. Do not count "
+                             "from it. If no exact count is given, say it is not available here.")
         if end.month < 12 or end.day < 31:
             notes.append(f"{end.year} is not a full year: data ends {end}.")
         if start.month > 1 or start.day > 1:

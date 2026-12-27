@@ -9,12 +9,14 @@ import logging
 import sys
 import time
 import warnings
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware, ModelCallLimitMiddleware
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_openai import ChatOpenAI
+from langsmith import tracing_context, uuid7
 
 from . import config
 from .budget import Budget, BudgetExceeded, worst_case
@@ -148,6 +150,14 @@ class CompareFirst(AgentMiddleware):
 
 
 @dataclass
+class Conversation:
+    """What was said so far. ask() adds to it, so a follow-up such as "and its evictions?" works."""
+    id: str = field(default_factory=lambda: str(uuid7()))
+    messages: list = field(default_factory=list)
+    turns: list[dict] = field(default_factory=list)  # question, text and tool_calls of each answer
+
+
+@dataclass
 class Answer:
     text: str
     status: str  # ok | too_long | timeout | step_limit | budget | cut_off
@@ -157,11 +167,13 @@ class Answer:
     input_tokens: int = 0
     output_tokens: int = 0
     tool_calls: list[dict] = field(default_factory=list)  # name, args, result, error
+    run_id: str = ""  # the LangSmith trace, so scores and thumbs can be attached to it
 
 
 async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_MODEL,
               tags: list[str] | None = None, budget: Budget | None = None,
-              setup: Setup = Setup(), extra_middleware: tuple[AgentMiddleware, ...] = ()) -> Answer:
+              setup: Setup = Setup(), extra_middleware: tuple[AgentMiddleware, ...] = (),
+              conversation: Conversation | None = None, project: str | None = None) -> Answer:
     """Answer one question, within the limits in config.py."""
     question = question.strip()
     if not question or len(question) > config.MAX_QUESTION_CHARS:
@@ -175,7 +187,10 @@ async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_
                      max_tokens=config.MAX_OUTPUT_TOKENS, timeout=60)
     prompt, skill_tools = setup.prompt_and_tools()
     started = time.perf_counter()
+    history = conversation.messages if conversation else []
     messages: list = []
+    run_id = uuid7()
+    thread = {"thread_id": conversation.id} if conversation else {}
     status = "ok"
     try:
         async with asyncio.timeout(config.ANSWER_TIMEOUT_SECONDS):
@@ -187,14 +202,15 @@ async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_
                                 *([CompareFirst()] if setup.compare else []),
                                 *extra_middleware])
                 run = agent.astream(
-                    {"messages": [{"role": "user", "content": question}]}, stream_mode="values",
-                    config={"run_name": "apartment-checker",
+                    {"messages": [*history, HumanMessage(question)]}, stream_mode="values",
+                    config={"run_name": "apartment-checker", "run_id": run_id,
                             "tags": [f"version:{config.AGENT_VERSION}", f"model:{model}",
                                      f"env:{config.ENVIRONMENT}", *(tags or [])],
                             "metadata": {"version": config.AGENT_VERSION, "model": model,
-                                         "environment": config.ENVIRONMENT, "purpose": purpose}})
-                async for state in run:
-                    messages = state["messages"]
+                                         "environment": config.ENVIRONMENT, "purpose": purpose, **thread}})
+                with tracing_context(project_name=project) if project else nullcontext():
+                    async for state in run:
+                        messages = state["messages"]
     except TimeoutError:
         status = "timeout"
     except BudgetExceeded as e:
@@ -202,8 +218,9 @@ async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_
         print(e, file=sys.stderr)
 
     # A step-limit stop adds a final AI message that no model wrote, so it has no usage
-    ai = [m for m in messages if isinstance(m, AIMessage) and m.usage_metadata]
-    results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
+    new = messages[len(history):]
+    ai = [m for m in new if isinstance(m, AIMessage) and m.usage_metadata]
+    results = {m.tool_call_id: m for m in new if isinstance(m, ToolMessage)}
     calls = []
     for call in (c for m in ai for c in m.tool_calls):
         r = results.get(call["id"])
@@ -217,9 +234,13 @@ async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_
         status = "cut_off"
     if not text:
         text = "Sorry, I could not finish this answer. Please try a simpler question."
+    elif conversation and status == "ok":
+        conversation.messages = messages  # an unfinished answer is not carried forward
+    if conversation is not None:
+        conversation.turns.append({"question": question, "text": text, "tool_calls": calls})
     return Answer(text, status, money.usd, time.perf_counter() - started, len(ai),
                   sum(m.usage_metadata["input_tokens"] for m in ai),
-                  sum(m.usage_metadata["output_tokens"] for m in ai), calls)
+                  sum(m.usage_metadata["output_tokens"] for m in ai), calls, str(run_id))
 
 
 async def _main() -> None:
