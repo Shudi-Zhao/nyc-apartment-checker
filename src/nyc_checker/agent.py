@@ -40,6 +40,8 @@ Every answer about a building includes
 4. The sources: the names of the city datasets used.
 5. What the records cannot show.
 
+"Since" a date means from that date to the end of the data, not just that year.
+
 Use only numbers that appear in tool results. Write in plain language and keep it under 200 words."""
 
 

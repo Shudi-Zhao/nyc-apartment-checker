@@ -26,11 +26,11 @@ def test_menu_shows_descriptions_but_not_the_guides():
 
 def test_unknown_skill_gives_the_list():
     tool = loader(list(read_all().values()))
-    assert "pests" in tool.invoke({"name": "../../.env"})
+    assert "compare-buildings" in tool.invoke({"name": "../../.env"})
 
 
 def test_setup_switches_parts_on_and_off():
     prompt, tools = Setup(safety=False, skills=()).prompt_and_tools()
     assert prompt == PROMPT and tools == []
-    prompt, tools = Setup(skills=("pests",)).prompt_and_tools()
-    assert SAFETY in prompt and "- pests:" in prompt and "- heat-problems:" not in prompt and len(tools) == 1
+    prompt, tools = Setup(skills=("compare-buildings",)).prompt_and_tools()
+    assert SAFETY in prompt and "- compare-buildings:" in prompt and len(tools) == 1

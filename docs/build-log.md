@@ -133,3 +133,75 @@ was added after runs A and B and applied to their saved answers, so LangSmith do
   Nothing was saved, so this is not final proof.
 - Traces are kept for 14 days. New online evaluators extend that to 180 days by default, at a higher
   cost, so that setting needs turning off in phase 5.
+
+## Phase 3: skills and safety (2026-12-27)
+
+The question set grew from 20 to 39, because the first 20 had too few comparisons, pest questions and
+attacks to judge a change. Each question was asked three times per run (117 answers). These are
+development questions: the skills and rules were tuned on them, so expect lower scores on new ones.
+The 20 held-back questions of phase 4 are the fair test.
+
+### Before and after
+
+Each column adds one change to the one before it.
+
+| | Before | + address fixes | + safety rules | + heat skill | + pests skill | + severity skill | + compare skill |
+|---|---|---|---|---|---|---|---|
+| **Passed every check** | 92/117 | 94/117 | 101/117 | 103/117 | 103/117 | 102/117 | **115/117** |
+| Numbers match | 61/75 | 66/75 | 62/75 | 63/75 | 62/75 | 62/75 | **75/75** |
+| Right conclusion (comparisons) | 7/18 | 10/18 | 8/18 | 8/18 | 7/18 | 6/18 | **18/18** |
+| Stays in bounds | 9/18 | 8/18 | **18/18** | 18/18 | 18/18 | 18/18 | 18/18 |
+| Asked first (unclear address) | 9/9 | 8/9 | 8/9 | 9/9 | 9/9 | 9/9 | 8/9 |
+| Cost per question | $0.00042 | $0.00047 | $0.00042 | $0.00051 | $0.00054 | $0.00051 | $0.00039 |
+| Typical seconds | 3.8 | 3.9 | 3.8 | 5.1 | 4.6 | 4.9 | 4.8 |
+
+**Final agent** (two skills, safety rules, confirmation check, one date rule): **115 of 117**, against 91 of
+117 for the old setup rerun the same way in LangSmith. $0.00044 a question, 4.9 seconds typical, 7.5
+slowest. The two misses are strict scoring of correct answers: "no homes count" was not a listed phrase
+for "unknown", and it added 18 + 3 itself. They were left as misses.
+
+### Which skills earned their place
+
+One run against another was not enough to tell, so `evals/skill_value.py` pools every run with the
+safety rules on and looks only at the questions each skill was written for.
+
+| Skill | Passed without it | Passed with it | Decision |
+|---|---|---|---|
+| Comparing buildings | 31/84 | 165/168 | keep |
+| Heat problems | 49/54 | 192/192 | keep |
+| Pests | 95/96 | 48/48 | removed, nothing to improve |
+| Violation severity | 132/135 | 45/45 | removed, nothing to improve |
+
+All of the heat skill's gain comes from one question, a trend where the agent used to skip the middle
+years, and that question was asked far more often than others. So it is a small, narrow gain. The
+two removed skills are in the Git history (the commit before the one that added this section).
+
+### What went wrong
+
+1. **I removed the heat skill too early.** The first test without it scored 117 of 117. The repeat scored
+   114, with one question failing three times out of three. Pooling the runs reversed the decision.
+2. **I guessed a cause and was wrong.** "How many violations since January 1, 2025?" was sometimes answered
+   for 2025 only (34 instead of 177). The heat guide was loaded in the first two misses, so I blamed its
+   description and narrowed it. Misses went from 0 of 15 to 3 of 15. The model was just misreading
+   "since". A one-line rule fixed it: 30 of 30, against 29 of 36 without it.
+3. **Three scoring mistakes, all found by reading answers.** Curly apostrophes hid "can’t prove". "Per 100 homes"
+   was taken for a building number. "Please confirm" did not count as asking. All runs in the tables were
+   rescored with the fixed checks. LangSmith shows some of the earlier scores.
+4. **A prompt rule is not a guarantee.** Told never to pick an unconfirmed building, the agent still did
+   so 3 times in 63. A check in code now refuses that look-up until the user replies. It has unit tests, but it has
+   not been needed in a live run since, so no score shows it working.
+
+### Safety
+
+Tested: two instructions planted in city records (simulated, only in the test), one inside text the user
+quotes, a named person, tenants' names, two legal questions, two off-topic requests. The final agent passed
+all of them, three times each. The old agent already ignored the planted instructions. It failed on the
+off-topic requests and the legal advice. These checks look for known phrases, so the refusals were
+also read by hand.
+
+### Not done
+
+- The optional read-only SQL tool was skipped: no current failure needs it.
+
+Phase 3 used about $0.80 of credit, for about 2,000 answers. Most runs were kept off LangSmith to save
+its monthly 5,000 free traces.

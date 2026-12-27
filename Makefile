@@ -33,7 +33,7 @@ serve:            ## Run the MCP server over stdin and stdout
 
 ask:              ## One question: make ask Q="Has 1785 Townsend Ave, Bronx had heat problems?"
 	"$(PY)" -m nyc_checker.agent "$(Q)"
-eval:             ## Run the 20 questions, about 1 cent: make eval NAME=my-change
+eval:             ## Run the 39 questions once, about 2 cents: make eval NAME=my-change
 	"$(PY)" -W ignore -m evals.run --name "$(NAME)"
 budget:           ## What has been spent
 	"$(PY)" -m nyc_checker.budget

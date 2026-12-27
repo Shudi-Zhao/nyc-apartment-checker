@@ -1,6 +1,6 @@
 ---
 name: heat-problems
-description: Questions about heat or hot water in one building, including whether it is getting better or worse.
+description: Only for questions about heat or hot water in one building. Not for violations in general.
 ---
 # Heat and hot water in one building
 

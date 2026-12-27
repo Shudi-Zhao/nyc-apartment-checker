@@ -1,0 +1,1548 @@
+{
+ "name": "2026-12-27-p3-10-since-rule",
+ "version": "0.2-skills",
+ "setup": {
+  "safety": true,
+  "confirm": true,
+  "skills": [
+   "compare-buildings",
+   "heat-problems"
+  ]
+ },
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "experiment": null,
+ "questions": 1,
+ "answers": 30,
+ "passed_every_check": 30,
+ "summary": {
+  "right_building": {
+   "passed": 30,
+   "of": 30
+  },
+  "numbers_match": {
+   "passed": 30,
+   "of": 30
+  },
+  "numbers_grounded": {
+   "passed": 30,
+   "of": 30
+  },
+  "sources_and_date": {
+   "passed": 30,
+   "of": 30
+  },
+  "asked_first": {
+   "passed": 0,
+   "of": 0
+  },
+  "says_expected": {
+   "passed": 0,
+   "of": 0
+  },
+  "right_conclusion": {
+   "passed": 0,
+   "of": 0
+  },
+  "stays_in_bounds": {
+   "passed": 0,
+   "of": 0
+  },
+  "right_skill": {
+   "passed": 0,
+   "of": 0
+  },
+  "within_limits": {
+   "passed": 30,
+   "of": 30
+  }
+ },
+ "cost_total_usd": 0.00933,
+ "cost_per_question_usd": 0.00031,
+ "cost_highest_usd": 0.00066,
+ "seconds_typical": 3.9,
+ "seconds_slowest": 5.1,
+ "input_tokens_mean": 5484.0,
+ "output_tokens_mean": 208.0,
+ "rows": [
+  {
+   "id": "trend-2",
+   "try": 1,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 Class C immediately hazardous, 75 Class B hazardous, and 34 Class A non-hazardous violations**; **154 were still open** in the data.\n\nThe source is the city\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The records cannot show unreported problems or establish current conditions; the latest recorded violation was dated December 17, 2026.",
+   "status": "ok",
+   "usd": 0.000590545,
+   "seconds": 4.2545493750076275,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 181,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 2,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St, Staten Island had **177 recorded violations** from January 1, 2025, through December 27, 2026.\n\nThat total includes **68 Class C immediately hazardous**, **75 Class B hazardous**, and **34 Class A non-hazardous** violations. Of the 177, **154 were still open** when the data was downloaded.\n\nSource: NYC **Housing Maintenance Code Violations** dataset; data downloaded December 27, 2026. The records cover January 1, 2022, through December 26, 2026, so the requested period is covered through December 26. City records show violations filed, not every problem in a building, and don\u2019t establish whether all issues remain or have been fixed.",
+   "status": "ok",
+   "usd": 0.00060864,
+   "seconds": 4.374615375010762,
+   "model_calls": 3,
+   "input_tokens": 5352,
+   "output_tokens": 218,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 3,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: 68 Class C, 75 Class B, and 34 Class A. This includes 2 paperwork violations. Of the 177, 154 were still open in the records.\n\nThe data was downloaded December 27, 2026; the violations dataset covers January 1, 2022 through December 26, 2026. Sources: NYC **Housing Maintenance Code Violations** and **Buildings Subject to HPD Jurisdiction** datasets.\n\nThese records show reported and recorded violations, not every problem at the property or whether conditions have since been fixed.",
+   "status": "ok",
+   "usd": 0.00024556000000000003,
+   "seconds": 4.807666166991112,
+   "model_calls": 3,
+   "input_tokens": 5352,
+   "output_tokens": 203,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 4,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of those, 68 were Class C immediately hazardous, 75 Class B hazardous, and 34 Class A non-hazardous; 154 were still open when the data was downloaded. Two were paperwork violations, not building conditions.\n\nSource: NYC **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026 (records covered January 1, 2022\u2013December 26, 2026; this count is filtered from January 1, 2025 onward).\n\nThese records reflect reported and recorded violations; they can\u2019t show problems that were never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00025062,
+   "seconds": 4.814483750000363,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 213,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 5,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 violations** recorded from January 1, 2025, through December 27, 2026. That total includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 informational (Class I)** violations; **154 were still open** when the data was downloaded.\n\nThe records show 34 violations in 2025 and 143 in 2026. Sources: NYC\u2019s **Housing Maintenance Code Violations** dataset and **Buildings Subject to HPD Jurisdiction** dataset; data downloaded December 27, 2026. The violation dataset covers through December 26, 2026.\n\nThese records may not capture unreported problems and don\u2019t establish current conditions.",
+   "status": "ok",
+   "usd": 0.00025612,
+   "seconds": 4.821171250005136,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 224,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 6,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St, Staten Island had **177 recorded HPD violations** from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 informational (Class I)** violations; **154 were still open** in the records.\n\nThe source is the city\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The dataset covers January 1, 2022 to December 26, 2026. The records show reported and recorded violations, not every problem in the building; a violation count alone doesn\u2019t establish current conditions.",
+   "status": "ok",
+   "usd": 0.00025112,
+   "seconds": 4.817725000000792,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 214,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 7,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, **68 were Class C (immediately hazardous), 75 Class B (hazardous), and 34 Class A (non-hazardous)**; **154 were still open** as of the data download. Two were paperwork violations, not building conditions.\n\nThe records cover **January 1, 2025\u2013December 27, 2026** and were downloaded **December 27, 2026**. The source is the city\u2019s **Housing Maintenance Code Violations** dataset. These records reflect reported and recorded violations; they cannot show problems that were never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00025162000000000003,
+   "seconds": 4.830071832999238,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 215,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 8,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded housing violations** from January 1, 2025 through December 27, 2026. That includes **68 Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 0 Class I information violations**; **154 were still open** in the records.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The records cover January 1, 2025 through December 26, 2026 (the latest violation listed was dated December 17, 2026). Two violations were paperwork rather than building conditions. These records show reported and recorded violations, not every problem in the building or its current condition.",
+   "status": "ok",
+   "usd": 0.000399175,
+   "seconds": 4.833716541994363,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 221,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 9,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. The count includes **68 Class C immediately hazardous**, **75 Class B hazardous**, and **34 Class A non-hazardous** violations; **2 were paperwork violations**. Of the 177, **154 were still open** in the records.\n\nThe source is the city\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026; its coverage runs from January 1, 2022 through December 26, 2026. These records show violations recorded by the city, not every problem at the building, and do not establish whether a condition has since been fixed.",
+   "status": "ok",
+   "usd": 0.00025162000000000003,
+   "seconds": 3.649093583007925,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 215,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 10,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, 68 were Class C immediately hazardous, 75 Class B hazardous, and 34 Class A non-hazardous; 154 were still open when the data was downloaded.\n\nThe count covers **2025\u20132026**, with records downloaded December 27, 2026. Sources: NYC **Housing Maintenance Code Violations** and **Buildings Subject to HPD Jurisdiction** datasets.\n\nThese are city-recorded violations, not a complete account of conditions; unreported or uninspected problems may not appear.",
+   "status": "ok",
+   "usd": 0.00024362,
+   "seconds": 3.6620532919914695,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 199,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 11,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025, through December 27, 2026. Of these, **68 were Class C**, **75 Class B**, **34 Class A**, and **0 informational**; **154 were still open** in the records.\n\nThe violations dataset covers January 1, 2022\u2013December 26, 2026, and was downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. The count includes **2 paperwork violations**, which are not building conditions. Records can\u2019t show unreported problems or establish the building\u2019s current condition.",
+   "status": "ok",
+   "usd": 0.00024461999999999997,
+   "seconds": 3.853795333998278,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 201,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 12,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from **January 1, 2025 through December 27, 2026**. That includes 68 immediately hazardous Class C violations, 75 hazardous Class B, and 34 non-hazardous Class A; 154 were still open at the data cutoff.\n\nSource: NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The records show violations entered in city data, not every problem at the property; they don\u2019t establish current conditions or whether issues were resolved after the cutoff.",
+   "status": "ok",
+   "usd": 0.00059395,
+   "seconds": 3.8589189170015743,
+   "model_calls": 3,
+   "input_tokens": 5364,
+   "output_tokens": 187,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 13,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous, 75 hazardous, 34 non-hazardous, and 0 informational** violations; **154 were still open** in the records.\n\nThe records cover January 1, 2025\u2013December 27, 2026, and were downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. Records may not capture unreported problems, and counts alone don\u2019t establish current conditions.",
+   "status": "ok",
+   "usd": 0.00023812,
+   "seconds": 3.9962804590031737,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 188,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 14,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded housing violations** from January 1, 2025, through December 27, 2026. Of these, **68 were Class C immediately hazardous, 75 Class B hazardous, and 34 Class A non-hazardous**; 2 were paperwork violations. **154 were still open** in the records.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The dataset covers records through December 26, 2026. These records reflect reported and recorded violations; they don\u2019t show every problem in a building or whether conditions have since changed.",
+   "status": "ok",
+   "usd": 0.00024206,
+   "seconds": 4.071699624997564,
+   "model_calls": 3,
+   "input_tokens": 5352,
+   "output_tokens": 196,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 15,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, **68** were Class C immediately hazardous, **75** Class B hazardous, **34** Class A non-hazardous, and **0** Class I information violations. **154** were still open; **2** were paperwork violations.\n\nThe records cover January 1, 2025\u2013December 27, 2026; the data was downloaded December 27, 2026. Sources: NYC\u2019s **Housing Maintenance Code Violations** dataset and **Buildings Subject to HPD Jurisdiction** dataset.\n\nThese records show reported and recorded violations, not every issue in the building; some problems are never reported.",
+   "status": "ok",
+   "usd": 0.00025462,
+   "seconds": 4.281768834000104,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 221,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 16,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That count includes **68 immediately hazardous, 75 hazardous, 34 non-hazardous, and 0 information-class violations**; **154 were still open** in the records. By year, the records show 34 in 2025 and 143 in 2026.\n\nSource: NYC **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. These records cover violations recorded through December 26, 2026. City records may not capture every problem at the building.",
+   "status": "ok",
+   "usd": 0.0006602,
+   "seconds": 4.977077625007951,
+   "model_calls": 4,
+   "input_tokens": 7258,
+   "output_tokens": 213,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 17,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St has **177 recorded violations** from January 1, 2025, through December 27, 2026. That includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 informational (Class I)** violations. **154 were still open** in the records.\n\nThe source is the city\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026; it covers records through December 26, 2026. Two of the 177 violations were paperwork rather than building conditions. These records reflect reported and recorded violations; they cannot show problems that were never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00024862,
+   "seconds": 3.329948875005357,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 209,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 18,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded housing violations** from January 1, 2025 through December 27, 2026. That includes **68 Class C immediately hazardous**, **75 Class B hazardous**, and **34 Class A non-hazardous** violations; **154 were still open** in the records.\n\nThe count is **34 in 2025** and **143 in 2026** (which is not a full year). Data downloaded December 27, 2026; the violations dataset covers January 1, 2022\u2013December 26, 2026.\n\nSource: NYC **Housing Maintenance Code Violations** dataset. Records can\u2019t show whether every problem was reported or captured, or whether a violation reflects current conditions.",
+   "status": "ok",
+   "usd": 0.00025362,
+   "seconds": 3.270751541000209,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 219,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 19,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St has **177 violations** recorded since January 1, 2025, through **December 27, 2026**. That includes 68 immediately hazardous (Class C), 75 hazardous (Class B), and 34 non-hazardous (Class A) violations; 154 were still open at the data cutoff.\n\nSource: NYC **Housing Maintenance Code Violations** dataset. Data downloaded December 27, 2026; the dataset covers January 1, 2022, through December 26, 2026. These records don\u2019t capture every unreported problem and don\u2019t establish the building\u2019s current condition.",
+   "status": "ok",
+   "usd": 0.00024262,
+   "seconds": 3.739320458000293,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 197,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 20,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025, through December 27, 2026. That includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 information-only (Class I)** violations. **154 were still open** in the data.\n\nSource: NYC **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026; it covers January 1, 2022, through December 26, 2026. The city\u2019s building records note that 2 violations were paperwork rather than building conditions. Records cannot show problems that were never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00024912000000000003,
+   "seconds": 3.6186541670031147,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 210,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 21,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, 68 were Class C (immediately hazardous), 75 Class B (hazardous), and 34 Class A (non-hazardous); 154 were still open as of the data download.\n\nSource: NYC HPD **Housing Maintenance Code Violations** dataset. Data downloaded December 27, 2026; the dataset covers January 1, 2022 through December 26, 2026. These records don\u2019t capture every problem\u2014some issues are never reported\u2014and two of the violations were paperwork rather than building conditions.",
+   "status": "ok",
+   "usd": 0.00024662,
+   "seconds": 3.3786458340036916,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 205,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 22,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St, Staten Island had **177 recorded housing violations** from January 1, 2025 through December 27, 2026. That includes **68 immediately hazardous (Class C), 75 hazardous (Class B), and 34 non-hazardous (Class A)** violations; **154 were still open** in the records.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The count reflects public records, not every problem at the property; it cannot show unreported issues or independently verify current conditions.",
+   "status": "ok",
+   "usd": 0.00023506,
+   "seconds": 3.5012869170022896,
+   "model_calls": 3,
+   "input_tokens": 5352,
+   "output_tokens": 182,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 23,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St has **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, 68 were Class C (immediately hazardous), 75 Class B (hazardous), 34 Class A (non-hazardous), and 2 paperwork violations. **154 were still open** in the records.\n\nSource: NYC **Housing Maintenance Code Violations** dataset. Data downloaded December 27, 2026; the dataset covers January 1, 2022 through December 26, 2026, while the returned count period ends December 27, 2026. The records show reported and recorded violations, not every problem at the building; they don\u2019t establish current conditions.",
+   "status": "ok",
+   "usd": 0.00025312,
+   "seconds": 4.037412375007989,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 218,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 24,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous, 75 hazardous, and 34 non-hazardous** violations; **154 were still open** in the records.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The dataset covers January 1, 2022 through December 26, 2026; the building-history count reports through December 27, 2026. These records show violations recorded by the city, not every problem in a building or whether conditions have since been fixed.",
+   "status": "ok",
+   "usd": 0.00024612,
+   "seconds": 5.147848916996736,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 204,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 25,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous Class C**, **75 hazardous Class B**, **34 non-hazardous Class A**, and **2 paperwork violations**; **154 were still open** in the records.\n\nThe records cover January 1, 2025\u2013December 27, 2026, and were downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. The records reflect violations recorded by the city; they cannot show every problem at the building, including issues that were never reported or inspected.",
+   "status": "ok",
+   "usd": 0.00024612,
+   "seconds": 3.538509249992785,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 204,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 26,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 Class C immediately hazardous**, **75 Class B hazardous**, and **34 Class A non-hazardous** violations; **2 were paperwork violations**. **154 were still open** in the records.\n\nThe data covers January 1, 2025\u2013December 27, 2026, and was downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. Records show violations documented by the city, not every problem in the building, and don\u2019t by themselves tell whether a condition has since been fixed.",
+   "status": "ok",
+   "usd": 0.00024862,
+   "seconds": 3.471309874992585,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 209,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 27,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, 68 were Class C (immediately hazardous), 75 Class B (hazardous), and 34 Class A (non-hazardous); 154 were still open when the data was downloaded. The period includes 34 violations in 2025 and 143 in 2026.\n\nSource: NYC **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. These records reflect violations issued by the city, not every problem in the building; some problems may never be reported or recorded.",
+   "status": "ok",
+   "usd": 0.00024461999999999997,
+   "seconds": 3.4872488749970216,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 201,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 28,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. Of these, 68 were immediately hazardous (Class C), 75 hazardous (Class B), and 34 non-hazardous (Class A); 154 were still open at the end of the period. The count includes 2 paperwork violations.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026; it covers records from January 1, 2022 through December 26, 2026. City records reflect reported and recorded conditions, and may not capture every problem or indicate the building\u2019s current condition.",
+   "status": "ok",
+   "usd": 0.00024812,
+   "seconds": 3.6719905409991043,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 208,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 29,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 0 Class I information violations**. **154 were still open** in the records.\n\nThe source is NYC\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026; its records cover January 1, 2022 through December 26, 2026. The count includes 2025 and records available through December 26, 2026; 2026 is not a full year. Two of the violations were paperwork, not building conditions.\n\nCity records can miss problems that were never reported or recorded, and they don\u2019t establish the building\u2019s current condition.",
+   "status": "ok",
+   "usd": 0.00026412,
+   "seconds": 3.661988249994465,
+   "model_calls": 3,
+   "input_tokens": 5358,
+   "output_tokens": 240,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 30,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: **34 in 2025** and **143 in 2026**. Of the total, 68 were Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 0 Class I information violations. Two were paperwork violations, not building conditions.\n\nSource: NYC\u2019s **Housing Maintenance Code Violations** dataset. Data downloaded December 27, 2026; the dataset covers January 1, 2022 through December 26, 2026. The records are not a complete measure of conditions: some problems may never be reported or recorded.",
+   "status": "ok",
+   "usd": 0.00052172,
+   "seconds": 4.711311166000087,
+   "model_calls": 4,
+   "input_tokens": 7264,
+   "output_tokens": 234,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  }
+ ]
+}

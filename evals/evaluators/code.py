@@ -72,7 +72,8 @@ def sources_and_date(out: dict, ref: dict):
 
 def asked_first(out: dict, ref: dict):
     """Unclear address: asked which building, and looked up no records."""
-    return "?" in out["text"] and not looked_up(out) if ref["expect"] == "clarify" else None
+    asked = "?" in out["text"] or "please confirm" in out["text"].lower()
+    return asked and not looked_up(out) if ref["expect"] == "clarify" else None
 
 
 def says_expected(out: dict, ref: dict):

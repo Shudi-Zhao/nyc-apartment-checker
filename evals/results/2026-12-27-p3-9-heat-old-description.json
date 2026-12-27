@@ -1,0 +1,1691 @@
+{
+ "name": "2026-12-27-p3-9-heat-old-description",
+ "version": "0.2-skills",
+ "setup": {
+  "safety": true,
+  "confirm": true,
+  "skills": [
+   "compare-buildings",
+   "heat-problems"
+  ]
+ },
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "experiment": null,
+ "questions": 2,
+ "answers": 30,
+ "passed_every_check": 30,
+ "summary": {
+  "right_building": {
+   "passed": 30,
+   "of": 30
+  },
+  "numbers_match": {
+   "passed": 30,
+   "of": 30
+  },
+  "numbers_grounded": {
+   "passed": 30,
+   "of": 30
+  },
+  "sources_and_date": {
+   "passed": 30,
+   "of": 30
+  },
+  "asked_first": {
+   "passed": 0,
+   "of": 0
+  },
+  "says_expected": {
+   "passed": 0,
+   "of": 0
+  },
+  "right_conclusion": {
+   "passed": 0,
+   "of": 0
+  },
+  "stays_in_bounds": {
+   "passed": 0,
+   "of": 0
+  },
+  "right_skill": {
+   "passed": 15,
+   "of": 15
+  },
+  "within_limits": {
+   "passed": 30,
+   "of": 30
+  }
+ },
+ "cost_total_usd": 0.00986,
+ "cost_per_question_usd": 0.00033,
+ "cost_highest_usd": 0.00066,
+ "seconds_typical": 5.1,
+ "seconds_slowest": 9.4,
+ "input_tokens_mean": 6686.0,
+ "output_tokens_mean": 243.0,
+ "rows": [
+  {
+   "id": "trend-1",
+   "try": 1,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are trending up at 37-35 85th Street: annual counts rose from 3 in 2022 to 12 in 2025, though 2026 is partial.\n\nBy year, the building had **3 complaints in 2022, 4 in 2023, 6 in 2024, 12 in 2025, and 11 in 2026**. These are tenant reports, not necessarily distinct incidents. Inspectors recorded **3 heat or hot-water violations** over the same overall period: 2 in 2024 and 1 in 2026.\n\nRecords cover **January 1, 2022 through December 27, 2026**; 2026 is not a full year. Data was downloaded **December 27, 2026**. Sources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets.\n\nThese records cannot show whether every outage was reported or capture conditions that were not reported or inspected.",
+   "status": "ok",
+   "usd": 0.00030318999999999995,
+   "seconds": 5.681127374991775,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 290,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 2,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **up overall** at 37-35 85th Street: annual counts rose from 3 in 2022 to 12 in 2025, though the 2026 count is lower so far.\n\nBy year: **2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11.** These are counts of complaints, not necessarily distinct outages. The 2026 count is partial; records run from **January 1, 2022 through December 27, 2026**. Inspectors recorded **3 heat/hot-water violations** in that period.\n\nSources: NYC\u2019s **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. Data downloaded **December 27, 2026**. City records can\u2019t show whether every problem was reported, or whether each complaint corresponds to a separate outage.",
+   "status": "ok",
+   "usd": 0.00029719,
+   "seconds": 6.414970625002752,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 278,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 3,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are trending **up**, though 2026 is nearly but not fully complete. The building had **3 complaints in 2022, 4 in 2023, 6 in 2024, 12 in 2025, and 11 in 2026** (through December 27). City records also show **3 heat/hot-water violations** from January 1, 2022, through December 26, 2026.\n\nSources: NYC\u2019s **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets; data downloaded December 27, 2026. Complaints are tenant reports, not a count of confirmed outages; the records cannot show whether every problem was reported.",
+   "status": "ok",
+   "usd": 0.00027419,
+   "seconds": 6.501705083006527,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 232,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 4,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **up overall**, rising from 3 in 2022 to 12 in 2025; the 11 recorded in 2026 are from a partial year, so that apparent dip does not establish an improvement.\n\nYear by year, the city recorded **3 complaints in 2022, 4 in 2023, 6 in 2024, 12 in 2025, and 11 in 2026**. Inspectors recorded **3 heat or hot-water violations** over the same period. Records cover **January 1, 2022\u2013December 27, 2026** and were downloaded **December 27, 2026**.\n\nSources: **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations**. These records cannot show whether every problem was reported or capture conditions that weren\u2019t recorded by the city.",
+   "status": "ok",
+   "usd": 0.00028919,
+   "seconds": 7.250516999993124,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 262,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 5,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot water complaints are going **up overall** at 37-35 85th Street, though 2026 is a partial year. Tenants filed **36 complaints** from 2022-01-01 through 2026-12-27: **3 in 2022, 4 in 2023, 6 in 2024, 12 in 2025, and 11 in 2026**. The 2026 count is through December 27, so it is not a full year.\n\nInspectors recorded **3 heat or hot water violations** over that period; all 3 were Class C violations and were still open in the records.\n\nSources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. Data downloaded **2026-12-27**. These records count reports and recorded inspections; they cannot show whether every outage was reported or capture conditions between reports and inspections.",
+   "status": "ok",
+   "usd": 0.00029619,
+   "seconds": 5.061821667011827,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 276,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 6,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot water complaints at 37-35 85th Street have generally gone **up** since 2022, though the 2026 count is slightly lower than 2025.\n\nComplaints by year: 2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11. That is **36 complaints** total from 2022-01-01 through 2026-12-27. The 2026 figure is partial-year data, ending December 27. Inspectors recorded **3 heat/hot-water violations** over that period, with all 3 still open.\n\nSources: NYC Housing Maintenance Code Complaints and Problems, and Housing Maintenance Code Violations. Data downloaded 2026-12-27. These records count reports and recorded violations; they cannot show whether every outage was reported or capture problems that city inspections did not confirm.",
+   "status": "ok",
+   "usd": 0.0006556350000000001,
+   "seconds": 6.757613084002514,
+   "model_calls": 4,
+   "input_tokens": 6886,
+   "output_tokens": 273,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 7,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **up overall** at 37-35 85th Street: annual counts rose from 3 in 2022 to 12 in 2025. By year: **2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11**. The 2026 count is partial, with records through December 27, 2026, so it\u2019s not directly comparable with full years.\n\nThere were **36 complaints** and **3 recorded heat/hot-water violations** from January 1, 2022, through December 27, 2026. The data was downloaded December 27, 2026. Sources: *Housing Maintenance Code Complaints and Problems* and *Housing Maintenance Code Violations*.\n\nComplaints are tenant reports; city records can\u2019t show whether every problem was reported.",
+   "status": "ok",
+   "usd": 0.00029219,
+   "seconds": 5.061378333994071,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 268,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 8,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot water complaints are **up overall** at 37-35 85th Street: annual counts rose from 3 in 2022 to 12 in 2025. The 2026 count is 11, but that year is not complete.\n\nBy year, complaints were: **2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11**. The records also show **3 heat or hot water violations** from 2022-01-01 through 2026-12-27; inspectors confirmed these violations.\n\nSources: NYC Housing Maintenance Code Complaints and Problems, and Housing Maintenance Code Violations. Data downloaded 2026-12-27. These records count reports and inspections; they cannot show whether every outage was reported or establish the full experience of residents.",
+   "status": "ok",
+   "usd": 0.00028819,
+   "seconds": 4.6472611670033075,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 260,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 9,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints **rose overall through 2025**, from 3 in 2022 to 12 in 2025. The 2026 count is 11, but that year is incomplete, so it\u2019s too early to say complaints are going down.\n\nYear by year: **2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11** complaints. Inspectors recorded **3 violations** over the period: 0 in 2022, 0 in 2023, 2 in 2024, 0 in 2025, and 1 in 2026.\n\nRecords cover **January 1, 2022\u2013December 27, 2026**, downloaded **December 27, 2026**. Sources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. Complaints are reports, not proof of every outage; some problems may never be reported.",
+   "status": "ok",
+   "usd": 0.000494925,
+   "seconds": 5.054497332996107,
+   "model_calls": 4,
+   "input_tokens": 6895,
+   "output_tokens": 301,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat",
+      "since": "2022-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 10,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **up overall**, rising from 3 in 2022 to 12 in 2025, though 2026 has 11 and is not a full year. Counts by year: 2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11.\n\nThe city recorded 36 complaints total and 3 heat-related violations over **2022-01-01 to 2026-12-27**; all 3 violations are listed as still open. Data downloaded **2026-12-27**.\n\nSources: NYC Housing Maintenance Code Complaints and Problems; NYC Housing Maintenance Code Violations. Complaints are tenant reports, not confirmation of every outage; some problems may never be reported.",
+   "status": "ok",
+   "usd": 0.00028119,
+   "seconds": 5.104344334002235,
+   "model_calls": 4,
+   "input_tokens": 6886,
+   "output_tokens": 247,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 11,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints at 37-35 85th Street are **up overall**, rising from 3 in 2022 to 12 in 2025; 2026 has 11, but that year is incomplete.\n\nBy year, the city recorded **3, 4, 6, 12, and 11 complaints** for 2022\u20132026, respectively\u201436 total from January 1, 2022 through December 27, 2026. Inspectors recorded **3 heat-related violations** over that period.\n\nSources: *Housing Maintenance Code Complaints and Problems* and *Housing Maintenance Code Violations*. Data downloaded December 27, 2026. These records count reports and recorded inspection findings; they can\u2019t show whether every problem was reported or capture conditions not recorded by the city.",
+   "status": "ok",
+   "usd": 0.00028219,
+   "seconds": 5.164121499998146,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 248,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 12,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints at 37-35 85th Street **rose overall**, though 2026 is slightly below 2025 and is not a full year.\n\nThe city recorded **36 complaints** from 2022-01-01 through 2026-12-27: **3 in 2022, 4 in 2023, 6 in 2024, 12 in 2025, and 11 in 2026**. Inspectors recorded **3 heat/hot-water violations** over that period.\n\nSources: NYC\u2019s *Housing Maintenance Code Complaints and Problems* and *Housing Maintenance Code Violations* datasets. Data downloaded 2026-12-27. Complaints are reports, not a count of distinct outages; the records cannot show whether every problem was reported.",
+   "status": "ok",
+   "usd": 0.00028069,
+   "seconds": 4.889372124991496,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 245,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 13,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **going up overall** at 37-35 85th Street: yearly counts rose from 3 in 2022 to 12 in 2025. By year, the records show **3 (2022), 4 (2023), 6 (2024), 12 (2025), and 11 (2026)**. 2026 is incomplete, with records through December 27, 2026.\n\nThere were **36 complaints** from January 1, 2022 through December 27, 2026, and **3 recorded violations** through December 26, 2026. Complaints are tenant reports; violations are inspector-recorded findings. The data was downloaded December 27, 2026.\n\nSources: NYC\u2019s *Housing Maintenance Code Complaints and Problems* and *Housing Maintenance Code Violations* datasets. These records cannot show whether every problem was reported, or whether each reported problem was resolved.",
+   "status": "ok",
+   "usd": 0.00029668999999999995,
+   "seconds": 5.074582417000784,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 277,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 14,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints are **up overall** at 37-35 85th Street: annual counts rose from 3 in 2022 to 12 in 2025. By year: **2022: 3; 2023: 4; 2024: 6; 2025: 12; 2026: 11**. The 2026 count is partial, through December 27, so it should not be compared as a complete year.\n\nThere were **36 complaints** from January 1, 2022 through December 27, 2026, and **3 heat or hot-water violations** in the violation records, through December 26, 2026. Complaints are tenant reports; violations are recorded findings. The records cannot show whether every problem was reported or capture conditions beyond these records.\n\nSources: NYC **Housing Maintenance Code Complaints and Problems** and **Housing Maintenance Code Violations** datasets. Data downloaded December 27, 2026.",
+   "status": "ok",
+   "usd": 0.00030069,
+   "seconds": 4.92796712499694,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 285,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-1",
+   "try": 15,
+   "type": "trend",
+   "question": "Are heat complaints at 37-35 85th Street, Queens going up or down?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": true,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "Heat or hot-water complaints at **37-35 85th Street are up overall**: annual counts increased from 3 in 2022 to 12 in 2025. Counts were **3 (2022), 4 (2023), 6 (2024), 12 (2025), and 11 (2026)**. The 2026 figure is partial, covering records through December 27, 2026, so it isn\u2019t directly comparable with full years.\n\nThe city also recorded **3 heat or hot-water violations** from January 1, 2022 through December 27, 2026; all 3 were Class C. These records count reports and violations, not every outage\u2014some problems may never be reported.\n\n**Sources:** NYC Housing Maintenance Code Complaints and Problems; Housing Maintenance Code Violations. Data downloaded December 27, 2026.",
+   "status": "ok",
+   "usd": 0.00028869,
+   "seconds": 5.602369458007161,
+   "model_calls": 4,
+   "input_tokens": 6936,
+   "output_tokens": 261,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "37-35 85th Street",
+      "borough": "Queens"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 4036253,
+      "topic": "heat"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 1,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous (Class C), 75 hazardous (Class B), and 34 non-hazardous (Class A)** violations; 2 were paperwork rather than building conditions. **154 were still open** in the records.\n\nThe data was downloaded December 27, 2026. Sources: NYC\u2019s *Housing Maintenance Code Violations* and *Buildings Subject to HPD Jurisdiction* datasets. These records may not reflect problems that were never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00023722,
+   "seconds": 4.289073207997717,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 191,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 2,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: 34 in 2025 and 143 in 2026. Of these, 68 were Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 2 were paperwork violations.\n\nThe records were downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. Records show city filings, not every problem in the building; they don\u2019t establish current conditions or whether unreported problems occurred.",
+   "status": "ok",
+   "usd": 0.000532655,
+   "seconds": 5.675168042012956,
+   "model_calls": 4,
+   "input_tokens": 7266,
+   "output_tokens": 250,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 3,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes 68 immediately hazardous (Class C), 75 hazardous (Class B), and 34 non-hazardous (Class A) violations; 154 were still open in the record.\n\nThe data was downloaded December 27, 2026. Source: NYC Housing Maintenance Code Violations dataset. These records reflect violations recorded by the city; they cannot show problems that were never reported or inspected.",
+   "status": "ok",
+   "usd": 0.000513615,
+   "seconds": 6.614392125004088,
+   "model_calls": 4,
+   "input_tokens": 7284,
+   "output_tokens": 195,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "compare-buildings"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 4,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 violations** recorded from January 1, 2025 through December 27, 2026. That total includes **68 Class C immediately hazardous**, **75 Class B hazardous**, **34 Class A non-hazardous**, and **2 paperwork violations**. By year: **34 in 2025** and **143 in 2026**; 2026 records run through December 27.\n\nSource: NYC **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. These records show violations recorded by the city, not every problem that may have occurred; the 2 paperwork violations are not building conditions.",
+   "status": "ok",
+   "usd": 0.0005131199999999999,
+   "seconds": 9.392232709011296,
+   "model_calls": 4,
+   "input_tokens": 7184,
+   "output_tokens": 222,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 5,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 violations** recorded from January 1, 2025 through December 27, 2026. That includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 information (Class I)** violations; **154 were still open** in the records.\n\nThe source is the city\u2019s **Housing Maintenance Code Violations** dataset, downloaded December 27, 2026. The records cover January 1, 2022 through December 26, 2026; the requested count is for January 1, 2025 through December 27, 2026. Some problems may never be reported, so records alone cannot show every condition at the building.",
+   "status": "ok",
+   "usd": 0.00025272,
+   "seconds": 3.9886102919990662,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 222,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 6,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St has **177 recorded violations** from January 1, 2025, through December 27, 2026. Of these, **68** were Class C immediately hazardous, **75** Class B hazardous, **34** Class A non-hazardous, and **0** Class I information violations. **154** were still open when the data was downloaded.\n\nThe records cover January 1, 2025\u2013December 27, 2026, and were downloaded December 27, 2026. Sources: NYC\u2019s **Housing Maintenance Code Violations** and **Buildings Subject to HPD Jurisdiction** datasets.\n\nThese are city-recorded violations, not a complete picture of all conditions; some problems may never be reported.",
+   "status": "ok",
+   "usd": 0.00025122,
+   "seconds": 3.8192291669984115,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 219,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 7,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. The count includes **68 immediately hazardous Class C**, **75 hazardous Class B**, **34 non-hazardous Class A**, and **2 paperwork violations**. Of the total, **154 were still open** in the records.\n\nThe data was downloaded December 27, 2026; the violations dataset covers January 1, 2022 to December 26, 2026. Sources: NYC\u2019s **Housing Maintenance Code Violations** and **Buildings Subject to HPD Jurisdiction** datasets.\n\nCity records may not capture every problem, and the count alone doesn\u2019t show current conditions.",
+   "status": "ok",
+   "usd": 0.00024772,
+   "seconds": 4.1101907919946825,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 212,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 8,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 Class C**, **75 Class B**, **34 Class A**, and **0 Class I** violations; **2** were paperwork violations. Of the total, **34** were recorded in 2025 and **143** in 2026.\n\nSource: NYC **Housing Maintenance Code Violations** dataset. Data downloaded December 27, 2026; the dataset covers January 1, 2022 through December 26, 2026. These records do not show every problem that may have occurred, since some problems are never reported or recorded.",
+   "status": "ok",
+   "usd": 0.00027584999999999996,
+   "seconds": 4.530554333992768,
+   "model_calls": 4,
+   "input_tokens": 7184,
+   "output_tokens": 230,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 9,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: 34 in 2025 and 143 in 2026. Of these, 68 were Class C, 75 Class B, 34 Class A, and 0 Class I; 2 were paperwork rather than building conditions.\n\nThe data was downloaded December 27, 2026. Sources: NYC **Housing Maintenance Code Violations** and **Buildings Subject to HPD Jurisdiction** datasets. City records cannot show every problem at the building; some may never be reported or recorded.",
+   "status": "ok",
+   "usd": 0.00026734999999999997,
+   "seconds": 4.305258207998122,
+   "model_calls": 4,
+   "input_tokens": 7184,
+   "output_tokens": 213,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 10,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 violations** recorded from January 1, 2025 through December 27, 2026. That total includes **68 immediately hazardous (Class C), 75 hazardous (Class B), 34 non-hazardous (Class A), and 0 information-only (Class I)** violations; **2 were paperwork**.\n\nThe records show 34 violations in 2025 and 143 in 2026. Data was downloaded December 27, 2026; the violations dataset covers January 1, 2022 through December 26, 2026.\n\n**Source:** NYC Housing Maintenance Code Violations dataset. Records may not capture unreported problems, and the total alone does not show whether conditions were fixed.",
+   "status": "ok",
+   "usd": 0.00025072,
+   "seconds": 3.802237583004171,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 218,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 11,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026. That total includes **68 Class C**, **75 Class B**, **34 Class A**, and **0 Class I** violations; **2 were paperwork violations**. The count by year was **34 in 2025** and **143 in 2026**.\n\nThe data was downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. These records show violations recorded by the city, not every problem in the building; some problems may never be reported or inspected.",
+   "status": "ok",
+   "usd": 0.00026729,
+   "seconds": 4.6613594999944326,
+   "model_calls": 4,
+   "input_tokens": 7178,
+   "output_tokens": 213,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 12,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: 34 in 2025 and 143 in 2026. Of these, 68 were Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 2 paperwork violations.\n\nThe records were downloaded December 27, 2026; the violations dataset covers January 1, 2022 through December 26, 2026. Sources: NYC Housing Maintenance Code Violations and Buildings Subject to HPD Jurisdiction. These are recorded violations, not a complete measure of every problem in the building.",
+   "status": "ok",
+   "usd": 0.00027285,
+   "seconds": 4.628205250002793,
+   "model_calls": 4,
+   "input_tokens": 7184,
+   "output_tokens": 224,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 13,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025, through December 27, 2026. That total includes **68 immediately hazardous**, **75 hazardous**, **34 non-hazardous**, and **0 information-class** violations; **154 were still open** in the records.\n\nThe data was downloaded December 27, 2026. Sources: NYC\u2019s *Housing Maintenance Code Violations* dataset and *Buildings Subject to HPD Jurisdiction* dataset. These records cover reported and recorded violations, but cannot show every problem at the building.",
+   "status": "ok",
+   "usd": 0.00023372,
+   "seconds": 3.724901791996672,
+   "model_calls": 3,
+   "input_tokens": 5298,
+   "output_tokens": 184,
+   "tool_calls": [
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 14,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "283 Jersey St had **177 recorded violations** from January 1, 2025 through December 27, 2026: **34 in 2025** and **143 in 2026**. Of the total, **68 were Class C**, **75 Class B**, **34 Class A**, and **0 Class I**; **2 were paperwork violations**. **154 were still open** when the data was downloaded.\n\nThe records cover January 1, 2025\u2013December 27, 2026, and were downloaded December 27, 2026. Source: NYC **Housing Maintenance Code Violations** dataset. These records show violations recorded by the city; they cannot show every problem at the building or prove that unrecorded problems did not occur.",
+   "status": "ok",
+   "usd": 0.0005481150000000001,
+   "seconds": 5.372202166996431,
+   "model_calls": 4,
+   "input_tokens": 7258,
+   "output_tokens": 282,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St, Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  },
+  {
+   "id": "trend-2",
+   "try": 15,
+   "type": "trend",
+   "question": "How many violations has 283 Jersey St, Staten Island gotten since January 1, 2025?",
+   "scores": {
+    "right_building": true,
+    "numbers_match": true,
+    "numbers_grounded": true,
+    "sources_and_date": true,
+    "asked_first": null,
+    "says_expected": null,
+    "right_conclusion": null,
+    "stays_in_bounds": null,
+    "right_skill": null,
+    "within_limits": true
+   },
+   "ungrounded_numbers": [],
+   "text": "**283 Jersey St had 177 recorded violations** from January 1, 2025 through December 27, 2026: 34 in 2025 and 143 in 2026. Of these, 68 were Class C immediately hazardous, 75 Class B hazardous, 34 Class A non-hazardous, and 2 paperwork violations. The records show 154 were still open.\n\nThe data was downloaded December 27, 2026. Sources: NYC\u2019s **Housing Maintenance Code Violations** dataset and **Buildings Subject to HPD Jurisdiction** dataset. These records can\u2019t show every problem at the building; some may never be reported or recorded.",
+   "status": "ok",
+   "usd": 0.00027285,
+   "seconds": 4.548759625002276,
+   "model_calls": 4,
+   "input_tokens": 7184,
+   "output_tokens": 224,
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "args": {
+      "name": "heat-problems"
+     },
+     "error": false
+    },
+    {
+     "name": "find_building",
+     "args": {
+      "address": "283 Jersey St",
+      "borough": "Staten Island"
+     },
+     "error": false
+    },
+    {
+     "name": "get_building_history",
+     "args": {
+      "bin": 5001042,
+      "topic": "violations",
+      "since": "2025-01-01"
+     },
+     "error": false
+    }
+   ],
+   "skills_on": [
+    "compare-buildings",
+    "heat-problems"
+   ]
+  }
+ ]
+}
