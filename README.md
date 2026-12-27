@@ -3,9 +3,10 @@
 An AI agent that answers renters' questions about New York City buildings from public city
 records. The point of the project is to show how to make an agent reliable.
 
-**Status:** phase 5 of 6 done: a local app with live monitoring. Version 0.5 fixes a mistake found in live
+**Status:** ready to launch, not public yet: a local app with live monitoring. Version 0.5 fixes a mistake found in live
 use and passes the full release check. That check uses the development questions: 0.5 has not had a fresh held-back test,
-because both held-back sets were used on earlier versions. The plan is in `PLAN.md`, and what went wrong on the way is in `docs/build-log.md`.
+because both held-back sets were used on earlier versions. What went wrong on the way is in
+`docs/build-log.md`.
 
 ![The app answering a question](docs/screenshots/phase5-app-after-fix.jpg)
 
@@ -23,6 +24,7 @@ make gate NAME=my-change                                       # the release che
 make simulate                                                  # simulated visitors, 3 to 5 cents
 make monitor                                                   # check live answers, fill the review queue
 make label                                                     # score answers by hand in a local page
+make public-db                                                 # the copy of the data that may be published
 make test-sample                                               # tests as GitHub runs them: tiny database, no keys
 ```
 
@@ -82,6 +84,18 @@ expects the mice and roach counts it actually asks for (7 and 4). Without that c
 | Judge: useful to a renter | 60 of 67 (90%) | 69 of 73 (95%) |
 
 Version 0.5 has six more questions, the ones it was fixed on, so part of the gain comes from them. Each column is one run.
+
+## Personal details in the city's data
+
+Some city notes on violations name tenants or give phone numbers. The city publishes them, but this project does not pass them on.
+`make public-db` writes the copy the public app uses:
+
+- no apartment numbers
+- any word seen in fewer than 20 buildings becomes "…", which covers nearly all names, along with some rare or misspelled words
+- notes are cut where a name usually follows, and phone numbers are removed
+
+About 3% of violations have a changed note. Violation counts, topics and dates are compared with the full data for every building and are the same.
+A check against 1,308 first names found none left, only ordinary words such as "leads" and "kit". That is strong evidence, not proof.
 
 ## Results
 

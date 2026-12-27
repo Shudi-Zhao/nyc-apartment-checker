@@ -4,7 +4,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 LOCAL := $(shell PYTHONPATH=src python3 -m nyc_checker.config)
 PY := $(LOCAL)/venv/bin/python
 
-.PHONY: app simulate monitor ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
+.PHONY: public-db app simulate monitor ask eval gate label agreement sample test-sample budget setup data download build checks test check-addresses check-city check-speed serve
 
 setup:            ## Create the Python environment
 	mkdir -p "$(LOCAL)"
@@ -49,8 +49,10 @@ sample:           ## Make the tiny database the tests use on GitHub
 test-sample:      ## The tests as GitHub runs them: tiny database, no keys
 	NYC_LOCAL_DIR=/nonexistent NYC_DB_PATH=tests/sample.duckdb "$(PY)" -m pytest -q
 app:              ## The page, at http://127.0.0.1:8501
-	"$(PY)" -m streamlit run app/main.py
+	"$(PY)" -m streamlit run app/main.py --server.address 127.0.0.1
 simulate:         ## 22 simulated questions through the app's own code, 3 to 5 cents
 	NYC_JUDGE_SAMPLE=0.4 "$(PY)" -W ignore -m evals.simulate
 monitor:          ## Score finished conversations, check limits, fill the review queue
 	"$(PY)" -W ignore -m evals.monitor
+public-db:        ## The copy that may be published: no apartment numbers, no names in notes
+	"$(PY)" -m nyc_checker.data.public

@@ -3,19 +3,26 @@
 import json
 import logging
 import re
+import sys
 import uuid
 from pathlib import Path
 
 import streamlit as st
 
+try:
+    from app import hosting
+except ModuleNotFoundError:  # started by a host, with only this folder on the path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from app import hosting
 from app.evidence import history_rows, panel, safe
 from app.service import respond, thumbs
 from nyc_checker import config
 from nyc_checker.agent import Conversation
-from nyc_checker.limits import Limits
+from nyc_checker.limits import Limits, invites_from_settings
 from nyc_checker.mcp_server import find_building, get_building_history
 
 st.set_page_config(page_title="NYC Apartment Checker", page_icon=":material/apartment:", layout="wide")
+hosting.prepare()
 state = st.session_state
 if "conversation" not in state:
     state.update(visit=uuid.uuid4().hex, conversation=Conversation(), turns=[], building=None, told=None, found=None)
@@ -28,7 +35,7 @@ def examples() -> list[dict]:
 
 @st.cache_resource
 def limits() -> Limits:
-    return Limits()
+    return Limits(invites=invites_from_settings())
 
 
 @st.cache_data
@@ -108,6 +115,13 @@ with side:
                        "problem-free: some problems are never reported.")
         else:
             st.caption("The city lists this address without a building ID, so its records cannot be looked up.")
+    if invites_from_settings():
+        with st.expander("Have an invite code?"):
+            code = st.text_input("Invite code", type="password", max_chars=60, label_visibility="collapsed")
+            state.invite = code.strip() if code.strip() in invites_from_settings() else None
+            if code:
+                st.caption(f"Accepted. You have {config.QUESTIONS_PER_INVITE} questions a day." if state.invite
+                           else "That code is not on the list.")
 
 with chat:
     if not state.turns:
@@ -137,7 +151,7 @@ if question := st.chat_input("Ask about heat, pests, violations, bedbugs or evic
             st.markdown(safe(question))
         with st.chat_message("assistant", avatar=":material/apartment:"), st.spinner("Looking up city records"):
             try:
-                a = respond(with_building(question), state.conversation, state.visit, limits())
+                a = respond(with_building(question), state.conversation, state.visit, limits, code=state.get("invite"))
                 turn = {"text": a.text, "tool_calls": a.tool_calls, "run_id": a.run_id}
             except Exception:  # shown in plain words here; the details are in the log and the trace
                 logging.exception("The app could not answer")

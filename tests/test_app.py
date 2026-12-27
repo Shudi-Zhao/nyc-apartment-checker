@@ -78,3 +78,88 @@ def test_monitor_raises_an_alert_only_past_a_limit():
     bad = measure([3, 4, 50], 1, [0.0004], {"live_finished": (18, 20), "live_judge_useful": (5, 10), "user_thumbs": (1, 5)})
     assert set(trouble(bad)) == {"Failed or unfinished answers, share", "Slowest seconds", "Lowest code check, share passed",
                                  "Lowest judge score, share passed", "Thumbs up, share"}
+
+
+def redis(handler):
+    import httpx
+    from nyc_checker.limits import RedisCounter
+    return RedisCounter("https://counter.example", "secret-token", httpx.MockTransport(handler))
+
+
+def test_hosted_counter_adds_in_one_step_and_expires():
+    import json
+    import httpx
+    seen = []
+
+    def handler(request):
+        seen.append((request.url.path, json.loads(request.content), request.headers["authorization"]))
+        return httpx.Response(200, json=[{"result": 7}, {"result": 1}])
+    assert redis(handler).add("2027-01-01", "everyone") == 7
+    path, commands, auth = seen[0]
+    assert path == "/multi-exec" and auth == "Bearer secret-token"
+    assert commands == [["INCR", "nyc:2027-01-01:everyone"], ["EXPIRE", "nyc:2027-01-01:everyone", 259200]]
+
+
+@pytest.mark.parametrize("status, body", [(500, []), (200, {"error": "x"}), (200, [{"error": "WRONGTYPE"}])])
+def test_no_answers_when_the_counter_is_broken(status, body, monkeypatch):
+    import httpx
+    from app import service
+    from nyc_checker.agent import Conversation
+    monkeypatch.setattr(service, "ask", lambda *a, **k: pytest.fail("the model was called"))
+    limits = Limits(redis(lambda r: httpx.Response(status, json=body)))
+    assert service.respond("Is it warm?", Conversation(), "v", limits).status == "limit_counter"
+
+
+def test_hosted_without_a_counter_answers_nothing(monkeypatch):
+    from app import service
+    from nyc_checker.agent import Conversation
+    monkeypatch.setenv("NYC_DB_URL", "https://example.com/db.gz")
+    monkeypatch.delenv("UPSTASH_REDIS_REST_URL", raising=False)
+    monkeypatch.setattr(service, "ask", lambda *a, **k: pytest.fail("the model was called"))
+    assert service.respond("Is it warm?", Conversation(), "v", lambda: Limits()).status == "limit_counter"
+
+
+def test_invited_and_public_questions_are_counted_apart(tmp_path):
+    limits = Limits(LocalCounter(tmp_path / "n.json"), per_visit=1, per_day=1, invites=frozenset({"friend-code-1", "friend-code-2"}),
+                    per_invite=2, invited_per_day=3)
+    assert [limits.take("a") for _ in range(2)] == [None, "visit"] and limits.take("b") == "day"
+    assert [limits.take("a", "friend-code-1") for _ in range(3)] == [None, None, "invite"]
+    assert [limits.take("a", "friend-code-2") for _ in range(2)] == [None, "day"]
+    assert limits.take("c", "wrong-code-99") == "day"  # a wrong code is an ordinary visit
+    assert "friend-code" not in (tmp_path / "n.json").read_text()
+
+
+def test_short_invite_codes_are_ignored(monkeypatch):
+    from nyc_checker.limits import invites_from_settings
+    monkeypatch.setenv("NYC_INVITE_CODES", "abc, long-enough-code ,")
+    assert invites_from_settings() == {"long-enough-code"}
+
+
+def test_database_download_is_checked(tmp_path, monkeypatch):
+    import gzip
+    import hashlib
+    from contextlib import contextmanager
+
+    import httpx
+    from app import hosting
+    data = b"pretend database" * 1000
+
+    @contextmanager
+    def stream(*a, **k):
+        yield httpx.Response(200, content=gzip.compress(data), request=httpx.Request("GET", "https://example.com"))
+    monkeypatch.setattr(hosting.httpx, "stream", stream)
+    with pytest.raises(RuntimeError):
+        hosting.fetch_database("https://example.com", tmp_path / "a/db", "0" * 64)
+    assert not (tmp_path / "a/db").exists()
+    hosting.fetch_database("https://example.com", tmp_path / "a/db", hashlib.sha256(data).hexdigest())
+    assert (tmp_path / "a/db").read_bytes() == data
+
+
+def test_notes_lose_names_but_keep_pests():
+    from nyc_checker.data.public import clean
+    common = set("DISCONTINUE THE ROOMING UNIT OCCUPIED BY ONE ADULT ABATE INFESTATION OF VERMIN AT YARD CALL TO SUPER WILL".split())
+    assert clean("DISCONTINUE THE ROOMING UNIT OCCUPIED BY MR. WILL", common) == "DISCONTINUE THE ROOMING UNIT …"
+    assert clean("OCCUPIED BY ONE ADULT ( XAVIERA 718-555-0100 )", common) == "OCCUPIED BY ONE ADULT ( … )"
+    assert clean("CALL TO SUPER 7185550100 AT APT 3B YARD", common) == "CALL TO SUPER … AT … YARD"
+    assert clean("ABATE THE INFESTATION OF MICEAT YARD", common) == "ABATE THE INFESTATION OF MICE YARD"
+    assert clean("DISCONTINUE THE UNIT, TENANT NAME: WILL", common | {"TENANT", "NAME"}) == "DISCONTINUE THE UNIT, TENANT …"

@@ -329,3 +329,25 @@ that the next version is compared with.
 
 The judge's most useful complaint, on two questions: asked about mice or roaches in two buildings, the answer compares all pests
 together and does not say so clearly. The exact counts added in 0.5 cover one building, not comparisons. Not fixed.
+
+## Phase 6: getting ready to go public (2026-12-27)
+
+Built: a public copy of the database, a checked download at start, a hosted question counter, invite codes and a launch guide. Nothing has
+been published.
+
+### What went wrong
+
+1. **The city's data holds personal details.** Some violation notes name tenants, once a child, and give phone numbers. The database also
+   had 2.8 million apartment numbers. Phase 1 kept them because they are public records. They are now left out of anything published.
+2. **The first cleaning changed the counts.** Notes with misspelled pests, such as "MICEAT" and "COCKAROACHES", lost the word. The check that
+   compares every building with the full data caught it: 8 pest violations. The pest part of the word is now kept.
+3. **Old commits hold early test data and an email address.** The public repo gets a cleaned copy of the history instead.
+
+### Dress rehearsal
+
+A clean copy, a new Python environment, an empty home folder, the database fetched over HTTP and a stand-in counter. It started, answered
+correctly (9 mouse violations, 4 open), counted the question, refused a wrong invite code and took a right one. Memory: about 320 MB.
+
+All 73 questions on the public data, asked once: 71 passed every code check. Neither failure comes from the data. One asks for a house number without a
+question mark, which has failed in earlier versions too. The other gives the right zeros and says they prove nothing, in words the check does
+not know. The tests were not changed.

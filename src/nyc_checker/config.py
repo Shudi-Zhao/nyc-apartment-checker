@@ -36,7 +36,7 @@ PRICES = {
 }
 
 # Spending stop for everything run on this computer
-LOCAL_BUDGET_USD = 3.30  # raised from 3.00 by the user on 2026-12-27, for the judge check of version 0.5
+LOCAL_BUDGET_USD = float(os.environ.get("NYC_BUDGET_USD") or 3.30)  # raised from 3.00 by the user on 2026-12-27, for the judge check of version 0.5
 USAGE_LOG = LOCAL_DIR / "usage.jsonl"
 
 # Limits for one question
@@ -49,6 +49,8 @@ ANSWER_TIMEOUT_SECONDS = 90
 APP_PROJECT = "nyc-apartment-checker-app"  # its own LangSmith project, so tests do not mix with visitors
 QUESTIONS_PER_VISIT = 5
 QUESTIONS_PER_DAY = 30
+QUESTIONS_PER_INVITE = 20  # a day, for each invite code
+INVITED_QUESTIONS_PER_DAY = 30  # for all invited people together
 JUDGE_SAMPLE = float(os.environ.get("NYC_JUDGE_SAMPLE") or 0.1)  # share of answers the judge also scores
 TRAFFIC = os.environ.get("NYC_TRAFFIC") or "visitor"  # visitor | simulated
 
