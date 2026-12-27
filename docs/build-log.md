@@ -403,3 +403,16 @@ The map is now at `/`, and questions are at `/ask`. Trying every link before pub
 - The map was once still blank after nine seconds. The dots waited for every street tile; now they draw as soon as the map's style is there.
 
 On a phone the map started below the screen, so the address form is shorter there and the color key is under the map.
+
+### A security check before sharing the link
+
+A fresh download of the public repository, with its whole history, was searched for keys, private email addresses and personal paths, and the history was
+compared with the real keys: nothing found. One thing was fixed:
+
+- **Outside links could get into an answer.** The filter knew the usual `[text](address)` form, but not reference links, `//` addresses or
+  capital letters. Now only links to the city's data site are kept, and leftover brackets are made plain, which also covers forms nobody listed.
+
+The check also got one thing wrong. `fastmcp` looked unused, because no file here mentions it, and it was about to be removed. A fresh install without it
+could not start: LangChain's MCP adapter needs it and does not install it by itself. It stays, with a note in `requirements.txt`.
+
+About 400 notes may still mention an apartment number, because the text ran together ("APT3K"). The README now says so.

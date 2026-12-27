@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from app.evidence import panel, safe
@@ -28,6 +30,25 @@ def test_links_and_pictures_from_records_are_not_shown():
                 "[data](https://data.cityofnewyork.us/d/wvxf-dwi5)")
     assert "bad.example" not in text
     assert "(https://data.cityofnewyork.us/d/wvxf-dwi5)" in text and "\\$5" in text
+
+
+@pytest.mark.parametrize("text", [
+    "[a](https://bad.example)", "[a](//bad.example)", "[a [b]](//bad.example)", "<https://bad.example>", "HTTPS://BAD.EXAMPLE/x",
+    "ftp://bad.example", "www.bad.example", "me@bad.example", "[a][1]\n\n[1]: https://bad.example", "[a][1]\n\n[1]: //bad.example",
+    "![a][1]\n\n[1]: //bad.example/x.png", "[a][1]\n\n[1]: javascript:alert(1)", "[a](javascript:alert(1))",
+    "[a](https://data.cityofnewyork.us.bad.example/)", "[a](https://data.cityofnewyork.us@bad.example/)",
+    "[![x][1]](https://data.cityofnewyork.us/d)\n\n[1]: //bad.example/x.png", "<img src=//bad.example/x>", "[a]\n\n[a]: /bad"])
+def test_no_form_of_outside_link_survives(text):
+    """Without a bare bracket, "<" or web address, Markdown has nothing left to make a link or picture from."""
+    shown = safe(text)
+    assert "bad.example" not in shown.lower() and "javascript:" not in shown
+    rest = re.sub(r"(?<!\\)\[(?:\\.|[^\[\]\\])*\]\(https://data\.cityofnewyork\.us/[^)\s]*\)", "", shown)  # links to the city's data
+    assert not re.search(r"(?<!\\)[\[\]<]", rest), rest
+
+
+def test_ordinary_answers_are_left_alone():
+    text = "**7 complaints** (2022-01-01 to 2026-12-27): 4 of 9 open.\n\n- Class C: 58\n- See https://data.cityofnewyork.us/d/wvxf-dwi5"
+    assert safe(text) == text
 
 
 @pytest.fixture

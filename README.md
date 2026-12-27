@@ -8,7 +8,24 @@ use and passes the full release check. That check uses the development questions
 because both held-back sets were used on earlier versions. What went wrong on the way is in
 `docs/build-log.md`.
 
-![The app answering a question](docs/screenshots/phase5-app-after-fix.jpg)
+![The first page: an address box and a map of every building](docs/screenshots/app-map.jpg)
+
+## The app
+
+| Page | What it does | Uses AI |
+|---|---|---|
+| Map, at `/` | Search an address or click one of 354,320 buildings to see its counts since 2022: violations, hazardous violations, complaints, bedbug infestations and evictions | No, so it is free and has no question limit |
+| Questions, at `/ask` | Answers questions and follow-ups about a building, with the records behind each answer. Has four saved examples | Yes: 5 questions per visit, 30 a day |
+
+Dot colors show whether the city lists an open violation, and whether one is immediately hazardous. They are not a rating: large buildings
+collect more violations, and some problems are never reported. Buildings on one tax lot share a dot. The city's data has no place for
+5,166 of the 359,486 buildings, which can still be found by address. Many one and two family homes are not in the housing department's
+list at all; the app then says so instead of showing nothing.
+
+![The question page: a comparison with the records behind it](docs/screenshots/app-ask.jpg)
+
+The street map is [OpenFreeMap](https://openfreemap.org) with [OpenStreetMap](https://www.openstreetmap.org/copyright) data, drawn with
+MapLibre. A small layer in `app/map.js` draws all the dots at once.
 
 ## Run it
 
@@ -25,6 +42,7 @@ make simulate                                                  # simulated visit
 make monitor                                                   # check live answers, fill the review queue
 make label                                                     # score answers by hand in a local page
 make public-db                                                 # the copy of the data that may be published
+make map                                                       # the places on the map, from the city's data
 make test-sample                                               # tests as GitHub runs them: tiny database, no keys
 ```
 
@@ -59,7 +77,7 @@ Two more were written, tested and removed because they did not improve any score
 LangSmith's own alerts need Slack, PagerDuty or a webhook, so a script does that job. The app answers 5 questions per
 visit and 30 a day. Reloading the page starts a new visit, so the daily limit is the real stop.
 
-**One failure through the whole loop.** All traffic so far is simulated.
+**One failure through the whole loop.** The traffic in this example was simulated.
 
 1. **Found:** the first question typed into the app was about mice. It said 8 mouse violations with 2 open. The records have 9, with 4
    open. The agent had counted by hand in a list that stops at 20 records. Every code check passed it. A thumbs down sent it to
@@ -90,12 +108,13 @@ Version 0.5 has six more questions, the ones it was fixed on, so part of the gai
 Some city notes on violations name tenants or give phone numbers. The city publishes them, but this project does not pass them on.
 `make public-db` writes the copy the public app uses:
 
-- no apartment numbers
+- no apartment number column
 - any word seen in fewer than 20 buildings becomes "…", which covers nearly all names, along with some rare or misspelled words
 - notes are cut where a name usually follows, and phone numbers are removed
 
 About 3% of violations have a changed note. Violation counts, topics and dates are compared with the full data for every building and are the same.
 A check against 1,308 first names found none left, only ordinary words such as "leads" and "kit". That is strong evidence, not proof.
+About 400 of 890,000 notes may still mention an apartment number, such as "mailbox at APT3K".
 
 ## Results
 
