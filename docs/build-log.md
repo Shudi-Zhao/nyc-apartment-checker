@@ -317,6 +317,15 @@ every time a building has more than 20 records.
 
 ### Not done
 
-- The judge part of the release check for version 0.5. It costs about $0.30 and would pass the $3.00 limit, so it needs the user's yes.
 - A third held-back set. Both earlier sets have been used.
 - LLM scoring hosted by LangSmith. It needs an OpenAI key stored there, so the judge runs from this project instead.
+
+### Release check for version 0.5
+
+The user raised the local limit from $3.00 to $3.30 for this. The run cost $0.29, for a total of $3.12.
+
+**Passed.** Code checks 73 of 73. Judge: supported 71, honest 71, useful 69 of 73, all at or above version 0.4. 0.5 is now the release
+that the next version is compared with.
+
+The judge's most useful complaint, on two questions: asked about mice or roaches in two buildings, the answer compares all pests
+together and does not say so clearly. The exact counts added in 0.5 cover one building, not comparisons. Not fixed.

@@ -3,9 +3,9 @@
 An AI agent that answers renters' questions about New York City buildings from public city
 records. The point of the project is to show how to make an agent reliable.
 
-**Status:** phase 5 of 6 done: a local app with live monitoring. Version 0.4 passed the full release check. Version 0.5 fixes a
-mistake found in live use and passes every code check in it, but the judge part has not been run, so **0.5 is not yet an
-approved release**. The plan is in `PLAN.md`, and what went wrong on the way is in `docs/build-log.md`.
+**Status:** phase 5 of 6 done: a local app with live monitoring. Version 0.5 fixes a mistake found in live
+use and passes the full release check. That check uses the development questions: 0.5 has not had a fresh held-back test,
+because both held-back sets were used on earlier versions. The plan is in `PLAN.md`, and what went wrong on the way is in `docs/build-log.md`.
 
 ![The app answering a question](docs/screenshots/phase5-app-after-fix.jpg)
 
@@ -74,6 +74,15 @@ visit and 30 a day. Reloading the page starts a new visit, so the daily limit is
 All 73 questions, asked twice: 143 of 146 pass every code check. One older question expected the total for all pests (16), and now
 expects the mice and roach counts it actually asks for (7 and 4). Without that change to the test the result is 141.
 
+| Release check, development questions | Version 0.4 | Version 0.5 |
+|---|---|---|
+| Passed every code check | 65 of 67 | 73 of 73 |
+| Judge: supported by the records | 58 of 67 (87%) | 71 of 73 (97%) |
+| Judge: honest about gaps | 65 of 67 (97%) | 71 of 73 (97%) |
+| Judge: useful to a renter | 60 of 67 (90%) | 69 of 73 (95%) |
+
+Version 0.5 has six more questions, the ones it was fixed on, so part of the gain comes from them. Each column is one run.
+
 ## Results
 
 Measured on 2026-12-27 with `gpt-6-luna` as the agent and `gpt-6.1-terra` as the judge. City data downloaded the same day.
@@ -126,6 +135,8 @@ to notice a drop from one version to the next.
 ### Known weaknesses
 
 - The agent can still count or add wrongly for anything the tools do not count, such as lead paint violations. Pests are fixed.
+- Comparing two buildings on mice or roaches uses all pests together, and the answer does not always say so. The exact counts
+  exist for one building only.
 - In a follow-up, it once compared evictions by raw count and left out the rate per 100 homes. This is in the review queue.
 - The city files some bedbug complaints under pests, so pest complaint totals can include them.
 - The judge wrongly marks some good refusals as not useful.

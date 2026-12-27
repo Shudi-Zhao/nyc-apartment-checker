@@ -36,7 +36,7 @@ PRICES = {
 }
 
 # Spending stop for everything run on this computer
-LOCAL_BUDGET_USD = 3.00
+LOCAL_BUDGET_USD = 3.30  # raised from 3.00 by the user on 2026-12-27, for the judge check of version 0.5
 USAGE_LOG = LOCAL_DIR / "usage.jsonl"
 
 # Limits for one question

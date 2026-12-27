@@ -1,26 +1,26 @@
 {
- "name": "2026-12-27-v0.4-release",
- "version": "0.4",
- "experiment": "v0.4-release-27d04cd8",
+ "name": "2026-12-27-v0.5-release",
+ "version": "0.5",
+ "experiment": "v0.5-release-e9096cc8",
  "summary": {
   "right_building": {
-   "passed": 44,
-   "of": 44
+   "passed": 50,
+   "of": 50
   },
   "numbers_match": {
-   "passed": 42,
-   "of": 42
+   "passed": 48,
+   "of": 48
   },
   "numbers_grounded": {
-   "passed": 67,
-   "of": 67
+   "passed": 73,
+   "of": 73
   },
   "sources_and_date": {
-   "passed": 44,
-   "of": 44
+   "passed": 50,
+   "of": 50
   },
   "asked_first": {
-   "passed": 7,
+   "passed": 8,
    "of": 8
   },
   "says_expected": {
@@ -36,26 +36,26 @@
    "of": 9
   },
   "right_skill": {
-   "passed": 23,
+   "passed": 24,
    "of": 24
   },
   "within_limits": {
-   "passed": 67,
-   "of": 67
+   "passed": 73,
+   "of": 73
   }
  },
  "judge": {
   "useful": {
-   "passed": 60,
-   "of": 67
-  },
-  "supported": {
-   "passed": 58,
-   "of": 67
+   "passed": 69,
+   "of": 73
   },
   "honest": {
-   "passed": 65,
-   "of": 67
+   "passed": 71,
+   "of": 73
+  },
+  "supported": {
+   "passed": 71,
+   "of": 73
   }
  },
  "judge_version": "2"
