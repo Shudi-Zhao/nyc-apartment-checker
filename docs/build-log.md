@@ -120,3 +120,16 @@ was added after runs A and B and applied to their saved answers, so LangSmith do
 - Money is reserved at the worst possible cost before each model call. A failed call stays counted.
 - Full answers with tool results are saved outside the repo, so evaluators can be rerun for free.
 - Expected facts come from separate SQL on the raw city files, not from the agent's tools.
+
+### LangSmith: screenshots, plan limits and a warning
+
+- Screenshots of run A and one full trace are in `docs/screenshots/`, cropped to leave out the
+  account area. They use test questions only. The "right conclusion" check is not in them, because
+  it was added after the run.
+- LangSmith warned that the project's key used an endpoint that is being retired. The cause was a
+  one-off check with `list_runs`, not saved code. Later checks use `client.runs.query()`, so there
+  was nothing to migrate.
+- The forms for alerts, online evaluators and whole-conversation scoring open on the free plan.
+  Nothing was saved, so this is not final proof.
+- Traces are kept for 14 days. New online evaluators extend that to 180 days by default, at a higher
+  cost, so that setting needs turning off in phase 5.
