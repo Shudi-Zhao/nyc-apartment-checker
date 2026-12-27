@@ -2,6 +2,7 @@
 
 import json
 import re
+from html import escape
 
 TOPICS = {"heat": "Heat and hot water", "pests": "Pests", "violations": "Violations", "bedbugs": "Bedbugs",
           "evictions": "Evictions", "overview": "Everything on record"}
@@ -26,6 +27,25 @@ def history_rows(d: dict) -> list[tuple[str, int]]:
     if e := d.get("evictions"):
         rows.append(("Residential evictions", e["residential"]))
     return rows
+
+
+def building_html(b: dict, d: dict | None = None) -> str:
+    """The building as a street sign and, if its records were looked up, the main counts as tiles."""
+    facts = ", ".join(filter(None, [f"{b['homes']} homes" if b["homes"] else None,
+                                     f"built {b['year_built']}" if b["year_built"] else None]))
+    html = (f'<h2 class="sign"><strong>{escape(b["address"].title())}</strong><span>{escape(b["borough"].title())}</span></h2>'
+            + (f'<p class="facts">{escape(facts)}</p>' if facts else ""))
+    if not d:
+        return html
+    c, v, bugs, e = d["complaints"], d["violations"], d["bedbugs"], d["evictions"]
+    tiles = [("Violations", v["violations"], f"{v['still_open']:,} still open", False),
+             ("Immediately hazardous", v["class_c_immediately_hazardous"], "class C violations", True),
+             ("Tenant complaints", c["complaints"], "made to the city", False),
+             ("Bedbug infestations", bugs["filings_with_infestation"], f"in {bugs['filings']:,} owner reports", False),
+             ("Evictions", e["residential"], "residential", False)]
+    return html + '<dl class="tiles">' + "".join(
+        f'<div{" class=hazard" if hazard and n else ""}><dt>{name}</dt><dd class="n">{n:,}</dd><dd class="note">{note}</dd></div>'
+        for name, n, note, hazard in tiles) + "</dl>"
 
 
 def panel(tool_calls: list[dict]) -> list[dict]:

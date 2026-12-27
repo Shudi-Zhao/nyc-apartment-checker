@@ -10,7 +10,12 @@ toolbarMode = "minimal"
 
 [theme]
 base = "light"
-primaryColor = "#1F5F8B"
-textColor = "#1C2733"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F1F5F8"
+font = "Overpass:https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap"
+primaryColor = "#006341"
+linkColor = "#006341"
+textColor = "#16211C"
+backgroundColor = "#FBFCFB"
+secondaryBackgroundColor = "#EDF3F0"
+borderColor = "#D3DDD8"
+baseRadius = "10px"
+headingFontWeights = [800, 700, 700, 600, 600, 600]

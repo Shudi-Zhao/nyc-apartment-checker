@@ -165,15 +165,42 @@ def test_notes_lose_names_but_keep_pests():
     assert clean("DISCONTINUE THE UNIT, TENANT NAME: WILL", common | {"TENANT", "NAME"}) == "DISCONTINUE THE UNIT, TENANT …"
 
 
-def test_page_shows_counts_and_a_saved_example():
+@pytest.fixture
+def page():
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
-    page = AppTest.from_file(str(Path(__file__).parents[1] / "app/main.py"), default_timeout=30).run()
+    return AppTest.from_file(str(Path(__file__).parents[1] / "app/main.py"), default_timeout=30).run()
+
+
+def check(page, address):
+    page.text_input(key="address").set_value(address)
+    next(b for b in page.button if b.label == "Check").click()
+    return page.run()
+
+
+def test_page_shows_the_building_and_its_counts(page):
+    check(page, "1410 Prospect Ave")
     assert not page.exception
-    page.text_input(key="address").set_value("1410 Prospect Ave")
-    next(b for b in page.button if b.label == "Find building").click()
-    page.run()
-    assert not page.exception and list(page.table[0].value.columns) == ["Record", "Count"]
+    shown = " ".join(h.proto.body for h in page.get("html"))
+    assert "1410 Prospect Avenue" in shown and '<dd class="n">151</dd>' in shown and "34 still open" in shown
+
+
+def test_page_shows_a_saved_example(page):
     page.button(key="example-1").click().run()
     assert not page.exception and len(page.chat_message) == 2
+
+
+def test_address_without_records_says_why(page, monkeypatch):
+    from nyc_checker import mcp_server
+    b = mcp_server.Building(bin=None, address="473 73 STREET", borough="BROOKLYN")
+    monkeypatch.setattr(mcp_server, "find_building", lambda *a: mcp_server.FoundBuilding(
+        status="candidates", reason="", notes=[], building=None, candidates=[b], sources=[]))
+    check(page, "473 73rd street")
+    assert not page.exception and "not in the housing department's building list" in page.info[0].value
+    assert not any("73 Street" in b.label for b in page.button)
+
+
+def test_building_html_escapes_text():
+    from app.evidence import building_html
+    assert "<script" not in building_html({"address": "<script>x", "borough": "BRONX", "homes": None, "year_built": None}).lower()

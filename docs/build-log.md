@@ -369,3 +369,13 @@ Every answer was right, but the page was not:
    latest answer.
 
 Phase 5 had checked the phone layout for things wider than the screen, but not for what a visitor sees first.
+
+### A new look, and an address that led nowhere
+
+Trying the live page as a stranger would, the owner typed 473 73rd Street in Brooklyn. The page asked "Which one do you mean?" over a single
+button that could not be clicked, and the chat asked for the address that had just been typed. The house is on the city's tax map but not in the
+housing department's building list, so it has no records to look up. The lookup knew that; the page did not say it, and the chat was never told.
+Now the page gives the reason, and the chat gets the address too.
+
+The page was redesigned at the same time: one column instead of two, the address box first, the building's name as a street sign, its main counts
+as tiles, and suggested questions once a building is found. The agent and its tests did not change.
