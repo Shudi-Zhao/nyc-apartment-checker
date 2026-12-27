@@ -3,7 +3,7 @@
 An AI agent that answers renters' questions about New York City buildings from public city
 records. The point of the project is to show how to make an agent reliable.
 
-**Status:** ready to launch, not public yet: a local app with live monitoring. Version 0.5 fixes a mistake found in live
+**Status:** live at [nyc-apartment-checker.streamlit.app](https://nyc-apartment-checker.streamlit.app), with monitoring. Version 0.5 fixes a mistake found in live
 use and passes the full release check. That check uses the development questions: 0.5 has not had a fresh held-back test,
 because both held-back sets were used on earlier versions. What went wrong on the way is in
 `docs/build-log.md`.

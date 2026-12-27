@@ -163,3 +163,17 @@ def test_notes_lose_names_but_keep_pests():
     assert clean("CALL TO SUPER 7185550100 AT APT 3B YARD", common) == "CALL TO SUPER … AT … YARD"
     assert clean("ABATE THE INFESTATION OF MICEAT YARD", common) == "ABATE THE INFESTATION OF MICE YARD"
     assert clean("DISCONTINUE THE UNIT, TENANT NAME: WILL", common | {"TENANT", "NAME"}) == "DISCONTINUE THE UNIT, TENANT …"
+
+
+def test_page_shows_counts_and_a_saved_example():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+    page = AppTest.from_file(str(Path(__file__).parents[1] / "app/main.py"), default_timeout=30).run()
+    assert not page.exception
+    page.text_input(key="address").set_value("1410 Prospect Ave")
+    next(b for b in page.button if b.label == "Find building").click()
+    page.run()
+    assert not page.exception and list(page.table[0].value.columns) == ["Record", "Count"]
+    page.button(key="example-1").click().run()
+    assert not page.exception and len(page.chat_message) == 2

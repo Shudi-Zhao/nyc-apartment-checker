@@ -76,16 +76,28 @@ def with_building(question: str) -> str:
     return f"{question}\n\n(The building I mean: {b['address'].title()}, {b['borough'].title()})"
 
 
+def scroll_to(target: str) -> None:
+    """Bring a part of the page to the top of the window, once it is laid out. Only our own fixed names are passed in,
+    never visitors' text."""
+    st.html(f"""<script>
+        setTimeout(() => {{
+            const part = document.querySelector(".st-key-{target}");
+            if (part) {{ part.style.scrollMarginTop = "5rem"; part.scrollIntoView({{behavior: "smooth", block: "start"}}); }}
+        }}, 300);
+        </script>""", unsafe_allow_javascript=True)
+
+
 def records(cards: list[dict]) -> None:
     for card in cards:
         st.markdown(f"**{card['title']}**  \n{card['topic']}, {card['period']}")
-        st.dataframe(card["table"], hide_index=True, width="stretch")
+        st.table(card["table"], hide_index=True)
     sources = {s["dataset_id"]: s for card in cards for s in card["sources"]}
     for s in sources.values():
         st.caption(f"[{s['dataset']}]({s['url']}), downloaded {s['data_date']}")
 
 
-st.title("NYC Apartment Checker")
+with st.container(key="top"):
+    st.title("NYC Apartment Checker")
 st.markdown("Ask what the city's records say about a building before you rent there.")
 chat, side = st.columns([5, 3], gap="large")
 
@@ -110,7 +122,7 @@ with side:
             f"{b['homes']} homes" if b["homes"] else None, f"built {b['year_built']}" if b["year_built"] else None])))
         if b["bin"]:
             seen = overview(b["bin"])
-            st.dataframe([{"Record": k, "Count": v} for k, v in history_rows(seen)], hide_index=True, width="stretch")
+            st.table([{"Record": k, "Count": v} for k, v in history_rows(seen)], hide_index=True)
             st.caption(f"{seen['period_start']} to {seen['period_end']}. Few records does not prove a building is "
                        "problem-free: some problems are never reported.")
         else:
@@ -128,27 +140,33 @@ with chat:
         st.subheader("Saved examples")
         for i, e in enumerate(examples()):
             st.button(e["question"], key=f"example-{i}", on_click=show_example, args=(e,), width="stretch")
-    for t in state.turns:
-        with st.chat_message("user", avatar=":material/person:"):
-            st.markdown(safe(t["question"]))
-        with st.chat_message("assistant", avatar=":material/apartment:"):
-            st.markdown(safe(t["text"]))
-            if t.get("saved"):
-                st.caption(f"Saved example, answered {t['answered']} by version {t['version']}")
-            if cards := panel(t["tool_calls"]):
-                with st.expander("Records behind this answer"):
-                    records(cards)
-            if t.get("run_id"):
-                st.feedback("thumbs", key=f"thumbs-{t['run_id']}", on_change=on_thumbs, args=(t["run_id"],))
-    waiting = st.container()
+    for n, t in enumerate(state.turns):
+        with st.container(key=f"turn-{n}"):
+            with st.chat_message("user", avatar=":material/person:"):
+                st.markdown(safe(t["question"]))
+            with st.chat_message("assistant", avatar=":material/apartment:"):
+                st.markdown(safe(t["text"]))
+                if t.get("saved"):
+                    st.caption(f"Saved example, answered {t['answered']} by version {t['version']}")
+                if cards := panel(t["tool_calls"]):
+                    with st.expander("Records behind this answer"):
+                        records(cards)
+                if t.get("run_id"):
+                    st.feedback("thumbs", key=f"thumbs-{t['run_id']}", on_change=on_thumbs, args=(t["run_id"],))
+    waiting = st.empty()
+    scroll_to(f"turn-{len(state.turns) - 1}" if state.turns else "top")
+    # Inside the column on purpose: at the end of the page Streamlit pins the box to the window and keeps pulling the
+    # page down, so on a phone people missed the title and the start of answers.
+    question = st.chat_input("Ask about heat, pests, violations, bedbugs or evictions",
+                             max_chars=config.MAX_QUESTION_CHARS - 200)
     if state.turns:
         st.button("Start over", on_click=start_over, icon=":material/restart_alt:")
 
-if question := st.chat_input("Ask about heat, pests, violations, bedbugs or evictions",
-                             max_chars=config.MAX_QUESTION_CHARS - 200):
-    with waiting:
+if question:
+    with waiting, st.container(key=f"turn-{len(state.turns)}"):
         with st.chat_message("user", avatar=":material/person:"):
             st.markdown(safe(question))
+        scroll_to(f"turn-{len(state.turns)}")
         with st.chat_message("assistant", avatar=":material/apartment:"), st.spinner("Looking up city records"):
             try:
                 a = respond(with_building(question), state.conversation, state.visit, limits, code=state.get("invite"))

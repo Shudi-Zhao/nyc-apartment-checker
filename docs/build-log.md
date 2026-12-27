@@ -355,3 +355,17 @@ not know. The tests were not changed.
 
 The code went public on 2026-12-27, and the tests passed on GitHub without keys. The database is on a `data` branch instead of in a release: the
 browser tool used for the release page takes files up to 10 MB, and pushing with git needed no extra sign-in. The cost is a larger clone.
+
+### Live, and what the first test showed
+
+The app went live on 2026-12-27 at https://nyc-apartment-checker.streamlit.app. On the real host, five questions were answered, the sixth was refused by
+the hosted counter, and all five traces passed the live code checks. These were our own test questions, although they are tagged `visitor`.
+
+Every answer was right, but the page was not:
+
+1. **The Count column was cut off** in the building table when the window was narrow. The labels showed without the numbers. The tables now wrap.
+2. **New answers appeared out of sight.** A first fix scrolled to them, and worked on a wide screen only. On a phone, Streamlit pins the question
+   box to the bottom and keeps pulling the page to its end, which also hid the title on a first visit. The box is now in the page, under the
+   latest answer.
+
+Phase 5 had checked the phone layout for things wider than the screen, but not for what a visitor sees first.
