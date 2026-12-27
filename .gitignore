@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.duckdb
+*.duckdb.wal
+*.csv
+*.csv.gz
+!evals/**/*.csv
+raw/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.claude/

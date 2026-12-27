@@ -1,0 +1,73 @@
+typed,borough,expected_status,expected_bin,official_address,geocoder_label,tests
+"385 West 12th Street, New York, NY 10014",,match,1087979,"385 WEST 12 STREET, Manhattan","385 WEST 12 STREET, New York, NY, USA",full postal form
+875 w 181st st,Manhattan,match,1064331,"875 WEST 181 STREET, Manhattan","875 WEST 181 STREET, New York, NY, USA","abbreviations, lower case"
+"432 Park Ave, Manhattan",,match,1088817,"432 PARK AVENUE, Manhattan","432 PARK AVENUE, New York, NY, USA",abbreviation
+"15 W. 107th St. Apt 3B, New York, NY 10025",,match,1055688,"15 WEST 107 STREET, Manhattan","15 WEST 107 STREET, New York, NY, USA",apartment and dots
+311 E 52 St,manhattan,match,1039820,"311 EAST 52 STREET, Manhattan","311 EAST 52 STREET, New York, NY, USA",short form
+10 Mitchell Pl,Manhattan,match,1040077,"10 MITCHELL PLACE, Manhattan","10 MITCHELL PLACE, New York, NY, USA",abbreviation
+144 Ninth Avenue,Manhattan,match,1013127,"144 9 AVENUE, Manhattan","144 9 AVENUE, New York, NY, USA",number written as a word
+29 East 22nd Street #5N,Manhattan,match,1016283,"29 EAST 22 STREET, Manhattan","29 EAST 22 STREET, New York, NY, USA",apartment with #
+"516 west 134th street, harlem",,match,1059746,"516 WEST 134 STREET, Manhattan","516 WEST 134 STREET, New York, NY, USA",neighborhood instead of borough
+"144 WEST 141ST STREET, NEW YORK, NY 10030",,match,1060069,"144 WEST 141 STREET, Manhattan","144 WEST 141 STREET, New York, NY, USA",capitals
+282 Malcolm X Blvd,Manhattan,match,1083975,"282 LENOX AVENUE, Manhattan","282 LENOX AVENUE, New York, NY, USA",second official street name
+"54 E 3rd St, Manhattan, NY",,match,1006120,"54 EAST 3 STREET, Manhattan","54 EAST 3 STREET, New York, NY, USA",state without ZIP
+"1785 Townsend Ave, Bronx, NY 10453",,match,2008210,"1785 TOWNSEND AVENUE, Bronx","1785 TOWNSEND AVENUE, Bronx, NY, USA",full postal form
+1410 prospect av,bronx,match,2010210,"1410 PROSPECT AVENUE, Bronx","1410 PROSPECT AVENUE, Bronx, NY, USA",AV
+"4118 Carpenter Avenue, The Bronx",,match,2063204,"4118 CARPENTER AVENUE, Bronx","4118 CARPENTER AVENUE, Bronx, NY, USA",The Bronx
+268 E. 165th St.,Bronx,match,2002519,"268 EAST 165 STREET, Bronx","268 EAST 165 STREET, Bronx, NY, USA",dots
+2850 Creston Ave BX,,match,2017576,"2850 CRESTON AVENUE, Bronx","2850 CRESTON AVENUE, Bronx, NY, USA",BX
+"3150 Bailey Avenue, Bronx",,match,2015946,"3150 BAILEY AVENUE, Bronx","3150 BAILEY AVENUE, Bronx, NY, USA",plain
+"2420 Bronx Park E, Bronx",,match,2051216,"2420 BRONX PARK EAST, Bronx","2420 BRONX PARK EAST, Bronx, NY, USA","direction at the end, borough in street name"
+1469 Grand Concourse,Bronx,match,2116440,"1469 GRAND CONCOURSE, Bronx","1469 GRAND CONCOURSE, Bronx, NY, USA",no street type
+"1531 Westchester Ave, Bronx NY 10472",,match,2025162,"1531 WESTCHESTER AVENUE, Bronx","1531 WESTCHESTER AVENUE, Bronx, NY, USA",no comma before state
+735 east 163rd street,Bronx,match,2091966,"735 EAST 163 STREET, Bronx","735 EAST 163 STREET, Bronx, NY, USA",lower case
+20 Richman Plz,Bronx,match,2127134,"20 RICHMAN PLAZA, Bronx","20 RICHMAN PLAZA, Bronx, NY, USA",PLZ
+"228 W Tremont Ave, Bronx",,match,2008963,"228 WEST TREMONT AVENUE, Bronx","228 WEST TREMONT AVENUE, Bronx, NY, USA",direction
+"195 South 9th St, Brooklyn",,match,3059633,"195 SOUTH 9 STREET, Brooklyn","195 SOUTH 9 STREET, Brooklyn, NY, USA",south
+"195 S 9th St, Brooklyn, NY 11211",,match,3059633,"195 SOUTH 9 STREET, Brooklyn","195 SOUTH 9 STREET, Brooklyn, NY, USA",S as south
+28 Herbert St,Brooklyn,match,3067935,"28 HERBERT STREET, Brooklyn","28 HERBERT STREET, Brooklyn, NY, USA",plain
+"431 78th Street, Brooklyn",,match,3149871,"431 78 STREET, Brooklyn","431 78 STREET, Brooklyn, NY, USA",ordinal
+"427 Bay Ridge Ave, Brooklyn",,match,3145306,"427 BAY RIDGE AVENUE, Brooklyn","427 BAY RIDGE AVENUE, Brooklyn, NY, USA",neighborhood name in street
+483 17 st bk,,match,3016588,"483 17 STREET, Brooklyn","483 17 STREET, Brooklyn, NY, USA",BK
+"145 Union Street, Brooklyn 11231",,match,3004272,"145 UNION STREET, Brooklyn","145 UNION STREET, Brooklyn, NY, USA",ZIP without state
+1866 Ocean Ave Apt 4F Brooklyn,,match,3181130,"1866 OCEAN AVENUE, Brooklyn","1866 OCEAN AVENUE, Brooklyn, NY, USA",apartment before borough
+"5300 Clarendon Rd., Brooklyn, New York",,match,3105893,"5300 CLARENDON ROAD, Brooklyn","5300 CLARENDON ROAD, Brooklyn, NY, USA",New York as state
+147 Columbia Hts,Brooklyn,match,3001750,"147 COLUMBIA HEIGHTS, Brooklyn","147 COLUMBIA HEIGHTS, Brooklyn, NY, USA",HTS
+"1101 President St, Crown Heights, Brooklyn",,match,3427018,"1101 PRESIDENT STREET, Brooklyn","1101 PRESIDENT STREET, Brooklyn, NY, USA",neighborhood and borough
+"200 East 19th Street, Brooklyn",,match,3118508,"200 EAST 19 STREET, Brooklyn","200 EAST 19 STREET, Brooklyn, NY, USA",street also in Manhattan
+"1643 St. John's Pl, Brooklyn",,match,3036929,"1643 ST JOHNS PLACE, Brooklyn","1643 SAINT JOHN'S PLACE, Brooklyn, NY, USA",saint with apostrophe
+1643 Saint Johns Place,Brooklyn,match,3036929,"1643 ST JOHNS PLACE, Brooklyn","1643 SAINT JOHN'S PLACE, Brooklyn, NY, USA",saint in full
+"36-12 28th Ave, Astoria, NY 11103",,match,4009248,"36-12 28 AVENUE, Queens","36-12 28 AVENUE, Astoria, NY, USA","Queens number, postal town"
+"3612 28th Avenue, Queens",,match,4009248,"36-12 28 AVENUE, Queens","36-12 28 AVENUE, Astoria, NY, USA",Queens number without hyphen
+"17-24 Himrod St, Ridgewood",,match,4081938,"1724 HIMROD STREET, Queens","1724 HIMROD STREET, Ridgewood, NY, USA",neighborhood only
+"41-17 48th St, Sunnyside, NY",,match,4001191,"41-17 48 STREET, Queens","41-17 48 STREET, Sunnyside, NY, USA",postal town
+41 17 48 street,Queens,match,4001191,"41-17 48 STREET, Queens","41-17 48 STREET, Sunnyside, NY, USA",space instead of hyphen
+"87-87 116th Street, Queens",,match,4195847,"87-87 116 STREET, Queens","87-87 116 STREET, Richmond Hill, NY, USA",ordinal
+"14-20 Redfern Ave, Far Rockaway, NY 11691",,match,4449689,"14-20 REDFERN AVENUE, Queens","14-20 REDFERN AVENUE, Far Rockaway, NY, USA",postal town
+"21-45 44th Drive, Long Island City",,match,4005181,"21-45 44 DRIVE, Queens","21-45 44 DRIVE, Long Island City, NY, USA",drive
+"99-44 67th Rd, Forest Hills, NY 11375",,match,4075095,"99-44 67 ROAD, Queens","99-44 67 ROAD, Forest Hills, NY, USA","road, not street"
+41-27 67 st,queens,match,4030478,"41-27 67 STREET, Queens","41-27 67 STREET, Woodside, NY, USA",short form
+"137-10 Franklin Ave, Flushing",,match,4431722,"137-10 FRANKLIN AVENUE, Queens","137-10 FRANKLIN AVENUE, Flushing, NY, USA",postal town
+"101-66 115th St, South Richmond Hill, NY 11419",,match,4198968,"101-66 115 STREET, Queens","101-66 115 STREET, Richmond Hill, NY, USA",town not in our list
+"173 Brabant St, Staten Island, NY 10303",,match,5109122,"173 BRABANT STREET, Staten Island","173 BRABANT STREET, Staten Island, NY, USA",full postal form
+41 Husson Street,Staten Island,match,5050773,"41 HUSSON STREET, Staten Island","41 HUSSON STREET, Staten Island, NY, USA",plain
+"422 Maryland Ave, SI",,match,5127041,"422 MARYLAND AVENUE, Staten Island","422 MARYLAND AVENUE, Staten Island, NY, USA",SI
+"160 Devon Loop, Staten Island",,match,5124773,"160 DEVON LOOP, Staten Island","160 DEVON LOOP, Staten Island, NY, USA",loop
+62 newberry ave,staten island,match,5048413,"62 NEWBERRY AVENUE, Staten Island","62 NEWBERRY AVENUE, Staten Island, NY, USA",lower case
+"75 Essex Dr, Staten Island",,match,5095348,"75 ESSEX DRIVE, Staten Island","75 ESSEX DRIVE, Staten Island, NY, USA",DR
+"6 Kathy Pl., Staten Island",,match,5162332,"6 KATHY PLACE, Staten Island","6 KATHY PLACE, Staten Island, NY, USA",dot
+283 Jersey St,Staten Island,match,5001042,"283 JERSEY STREET, Staten Island","283 JERSEY STREET, Staten Island, NY, USA",plain
+"920 Armstrong Avenue, Staten Island 10308",,match,5112304,"920 ARMSTRONG AVENUE, Staten Island","920 ARMSTRONG AVENUE, Staten Island, NY, USA",ZIP without state
+1157 Forest Ave,Staten Island,match,5006461,"1157 FOREST AVENUE, Staten Island","1157 FOREST AVENUE, Staten Island, NY, USA",street also in other boroughs
+100 Broadway,,candidates,,,,"street in several boroughs, none named"
+"200 5th Ave, New York",,candidates,,,,Fifth Avenue is also in Brooklyn
+311 52 Street,Manhattan,candidates,,,,East or West missing
+1866 Ocen Avenue,Brooklyn,candidates,,,,misspelled street
+1785 Townsand Ave,Bronx,candidates,,,,misspelled street
+431 78th,Brooklyn,candidates,,,,street type missing
+"385 West 12th Street, New York, NY 11201",,candidates,,,,ZIP is in Brooklyn
+41-27 67,Queens,candidates,,,,"67 Street, Road, Avenue or Drive"
+99999 Broadway,Manhattan,none,,,,number does not exist
+12 Rainbow Unicorn Lane,Queens,none,,,,street does not exist
+West 12th Street,Manhattan,none,,,,no house number
+"1600 Pennsylvania Avenue NW, Washington DC",,none,,,,not in New York City

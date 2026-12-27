@@ -1,0 +1,79 @@
+Phase 1 checks, run 2026-12-27, no model used, cost $0
+
+Hand-checked set: 72/72 right (100.0%)
+  addresses that should match: 60/60 (100.0%)
+    Bronx: 12/12
+    Brooklyn: 14/14
+    Manhattan: 12/12
+    Queens: 12/12
+    Staten Island: 10/10
+  silent wrong matches: 0
+  slowest lookup: 12 ms
+Marshal-typed addresses, 5000 sampled:
+  match, same as city: 4140 (82.8%)
+  candidates (right one listed): 405 (8.1%)
+  none: 241 (4.8%)
+  candidates: 184 (3.7%)
+  match, city uses another ID for this same street address: 26 (0.5%)
+  match by address range, city uses another ID: 4 (0.1%)
+    '2455 THIRD AVENUE AKA 227 EAST 134TH STREET APT 10-A' BRONX: city 2113274, ours 2129674 2457 3 AVENUE (2455-2457)
+    '255 MILL ROAD' STATEN ISLAND: city 5105548, ours 5105547 255 MILL ROAD (255-255)
+    '2779 UNIVERSITY AVE' BRONX: city 2015335, ours 2130576 2779 UNIVERSITY AVENUE (2779-2779)
+    '77 COMMERCIAL STREET A/K/A 87 COMMERCIAL STREET' BROOKLYN: city 3063675, ours 3428895 77 COMMERCIAL STREET (77-77)
+    '224 WEST 124TH STREET' MANHATTAN: city 1079509, ours 1091647 224 WEST 124 STREET (224-224)
+    '445 GERARD AVE' BRONX: city 2001095, ours 2129137 445 GERARD AVENUE (445-445)
+    '92-33 GUY R BREWER BLVD' QUEENS: city 4216212, ours 4623723 92-33 GUY R BREWER BOULEVARD (33-33)
+    '1769 JEROME AVENUE' BRONX: city 2090447, ours 2130601 1769 JEROME AVENUE (1761-1775)
+    '60 WEST 125TH STREET APT.# 604' MANHATTAN: city 1053480, ours 1053478 60 WEST 125 STREET (56-62)
+    '144-32 221ST STREET' QUEENS: city 4534417, ours 4534418 144-32 221 STREET (32-32)
+    '980 WESTCHESTER AVE' BRONX: city 2005661, ours 2129168 980 WESTCHESTER AVENUE (980-984)
+    '887-889 BROADWAY' BROOKLYN: city 3071786, ours 3071784 889 BROADWAY (883-893)
+    '38 MONROE STREET' MANHATTAN: city 1077591, ours 1091022 38 MONROE STREET (38-38)
+    '4784 BROADWAY' MANHATTAN: city 1064894, ours 1091724 4790 BROADWAY (4780-4790)
+    '1575 THIERIOT AVE' BRONX: city 2112832, ours 2028705 1565 THIERIOT AVENUE (1563-1575)
+
+same  790 ELDERT LANE, Brooklyn: violations 2632, class C 976, open 702, heat violations 39, complaints 896, problems 1771, heat complaints 214, pest complaints 120, bedbug filings 3, evictions 12
+same  123 EAST 129 STREET, Manhattan: violations 752, class C 239, open 172, heat violations 13, complaints 272, problems 600, heat complaints 68, pest complaints 66, bedbug filings 2, evictions 0
+same  139 WEST 135 STREET, Manhattan: violations 22, class C 10, open 4, heat violations 0, complaints 13, problems 34, heat complaints 3, pest complaints 2, bedbug filings 5, evictions 0
+same  1079 GERARD AVENUE, Bronx: violations 12, class C 1, open 0, heat violations 0, complaints 6, problems 13, heat complaints 4, pest complaints 0, bedbug filings 5, evictions 0
+same  2126 COLONIAL AVENUE, Bronx: violations 13, class C 6, open 0, heat violations 2, complaints 21, problems 21, heat complaints 21, pest complaints 0, bedbug filings 7, evictions 0
+same  959 ST MARKS AVENUE, Brooklyn: violations 21, class C 8, open 2, heat violations 1, complaints 45, problems 61, heat complaints 25, pest complaints 1, bedbug filings 6, evictions 6
+same  35-63 90 STREET, Queens: violations 23, class C 6, open 3, heat violations 1, complaints 11, problems 21, heat complaints 2, pest complaints 3, bedbug filings 6, evictions 1
+same  37-35 85 STREET, Queens: violations 106, class C 32, open 86, heat violations 3, complaints 82, problems 120, heat complaints 36, pest complaints 19, bedbug filings 4, evictions 0
+same  21 RUPERT AVENUE, Staten Island: violations 18, class C 0, open 15, heat violations 0, complaints 7, problems 19, heat complaints 0, pest complaints 2, bedbug filings 0, evictions 0
+same  74 CLARK LANE, Staten Island: violations 16, class C 1, open 16, heat violations 0, complaints 5, problems 7, heat complaints 1, pest complaints 2, bedbug filings 0, evictions 0
+10 of 10 buildings identical, 100 of 100 numbers, data to 2026-12-27, 7s
+
+first call, including opening the database: 55 ms
+find_building: 95 calls, typical 4 ms, 95% under 18 ms, slowest 20 ms
+get_building_history: 600 calls, typical 8 ms, 95% under 12 ms, slowest 36 ms
+compare_buildings: 20 calls, typical 10 ms, 95% under 20 ms, slowest 20 ms
+get_data_info: 20 calls, typical 2 ms, 95% under 5 ms, slowest 5 ms
+
+ok   rows, violations: 4,597,263 read, city API said 4,597,263
+ok   rows, complaints: 4,150,551 read, city API said 4,150,551
+ok   rows, bedbugs: 558,556 read, city API said 558,556
+ok   rows, evictions: 72,375 read, city API said 72,375
+ok   rows, buildings: 382,666 read, city API said 382,666
+ok   rows, pluto: 858,312 read, city API said 858,312
+ok   unique violationid, violations: 4,597,263 of 4,597,263
+ok   unique problem_id, complaints: 4,150,551 of 4,150,551
+ok   unique buildingid, buildings: 382,666 of 382,666
+ok   unique bbl, pluto: 858,312 of 858,312
+ok   one row per building: 359,486 of 359,486
+ok   one summary per building: 359,486 of 359,486
+ok   dates, violations: 2022-01-01 to 2026-12-26, 0 out of range
+ok   dates, complaints: 2022-01-01 to 2026-12-27, 0 out of range
+ok   dates, bedbugs: 2022-01-01 to 2026-12-14, 0 out of range
+ok   dates, evictions: 2022-01-03 to 2026-12-18, 0 out of range
+ok   violation classes: A, B, C, I
+ok   no placeholder building IDs: 0 found
+ok   linked to a listed building, violations: 4,596,563 of 4,597,263 (100.0%)
+ok   linked to a listed building, complaints: 3,483,481 of 3,493,464 (99.7%)
+ok   linked to a listed building, bedbugs: 558,476 of 558,556 (100.0%)
+ok   linked to a listed building, evictions: 61,643 of 72,375 (85.2%)
+ok   number of homes known: 96.6% of active buildings
+ok   database size: 161 MB (limit 500)
+
+.....................................................................    [100%]
+69 passed in 2.69s
