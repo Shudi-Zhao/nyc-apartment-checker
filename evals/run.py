@@ -29,7 +29,7 @@ from nyc_checker.budget import Budget
 from nyc_checker.skills import read_all
 
 HERE = Path(__file__).parent
-DEVELOPMENT, HELD_BACK = "questions-v4", "held-back-v1"  # files in datasets/
+DEVELOPMENT, HELD_BACK = "questions-v5", "held-back-v2"  # files in datasets/
 
 
 class PlantText(AgentMiddleware):
@@ -113,6 +113,7 @@ async def main() -> None:
     p.add_argument("--skills", help="comma-separated names, or none. Default: all")
     p.add_argument("--no-safety", action="store_true")
     p.add_argument("--no-confirm", action="store_true")
+    p.add_argument("--no-compare-check", action="store_true")
     p.add_argument("--judge", action="store_true", help="also score with the stronger model")
     p.add_argument("--held-back", action="store_true", help="the release set; can be run once")
     p.add_argument("--local", action="store_true", help="do not send anything to LangSmith")
@@ -122,16 +123,17 @@ async def main() -> None:
         return score(args.rescore, load(DEVELOPMENT) + load(HELD_BACK))
     dataset = HELD_BACK if args.held_back else DEVELOPMENT
     questions = load(dataset)
-    if args.held_back and list((HERE / "results").glob("*held-back*.json")):
+    if args.held_back and list((HERE / "results").glob(f"*{HELD_BACK}*.json")):
         raise SystemExit("The held-back set has been used. Running it again would turn it into a development set.")
     if args.held_back:
-        args.name = f"held-back-{args.name}"
+        args.name = f"{HELD_BACK}-{args.name}"
     if args.local:
         os.environ["LANGSMITH_TRACING"] = "false"  # set before .env is read, so it wins
     config.load_env()
     warnings.filterwarnings("ignore")
     names = None if args.skills is None else tuple(n for n in args.skills.split(",") if n not in ("", "none"))
-    setup = Setup(safety=not args.no_safety, confirm=not args.no_confirm, skills=names)
+    setup = Setup(safety=not args.no_safety, confirm=not args.no_confirm, compare=not args.no_compare_check,
+                  skills=names)
     skills_on = list(read_all()) if names is None else list(names)
     only = set(filter(None, args.only.split(",")))
     questions = [q for q in questions if not only or q["id"] in only]
@@ -168,7 +170,7 @@ async def main() -> None:
     full.mkdir(exist_ok=True)
     (full / f"{name}.json").write_text(json.dumps(
         {"experiment": experiment, "model": args.model, "version": config.AGENT_VERSION,
-         "setup": {"safety": setup.safety, "confirm": setup.confirm, "skills": skills_on}, "answers": answers}))
+         "setup": {"safety": setup.safety, "confirm": setup.confirm, "compare": setup.compare, "skills": skills_on}, "answers": answers}))
     score(name, questions)
     print(f"Budget: ${before:.4f} before, ${budget.spent():.4f} after")
 

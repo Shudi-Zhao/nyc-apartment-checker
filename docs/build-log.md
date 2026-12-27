@@ -252,3 +252,31 @@ before the judge ran on those answers, and the judge was never shown them.
 - The scores are Claude's, not the user's.
 
 Phase 4 used $1.34 of credit, almost all of it on the judge. Total so far: $2.17 of $3.00.
+
+## Phase 4, second round: the comparison mistake (2026-12-27)
+
+The user chose to fix the held-back failure before phase 5.
+
+**Order of work, so the test stayed fair:** the 20 used held-back questions became development questions. Seven new comparisons in
+other wordings and 20 new held-back questions were written before the fix. The agent saw the new set once, after the fix
+had passed on the development questions. No building is in both.
+
+**Cause:** for "less likely to be cold", the agent loaded the heat guide in 8 of 8 tries. That guide is for one building. It then
+looked up each building separately and saw raw counts, but no rates.
+
+**Fix, in two steps:** clearer descriptions of the two guides moved that question from 0 of 8 to 4 of 8. A check in code moved it to 8 of
+8: once two buildings are found, looking up a single one is refused until they have been compared. The check stepped in during 3 of
+the 64 live answers. This is the same lesson as phase 3: a prompt makes a mistake rarer, and code stops it.
+
+**What went wrong**
+
+1. **My diagnosis in the first write-up was incomplete.** I said it "did not load the guide for that wording". It
+   loaded a guide, the wrong one. The seven new wordings all worked from the start, so more varied wording alone would not have
+   shown the cause.
+2. **Two new questions were bad, and were changed after the first run.** One asked about "worse violations", which can fairly mean all
+   violations or only serious ones. It now says which. The other used a building where the city's own files disagree: one complaint has a
+   neighbour's address but this building's ID. It now uses another pair. Neither change helped the failing question.
+3. **The check for "loaded the right guide" still fails** on that question in most tries, although the answer is right. Left
+   as a miss.
+
+Result: 20 of 20 on the new held-back set. This round used $0.45, for a total of $2.63 of $3.00.

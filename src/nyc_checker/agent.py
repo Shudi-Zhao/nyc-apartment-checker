@@ -64,6 +64,7 @@ class Setup:
     """Which parts are switched on, so evaluations can measure each one."""
     safety: bool = True
     confirm: bool = True  # the ConfirmBuilding check
+    compare: bool = True  # the CompareFirst check
     skills: tuple[str, ...] | None = None  # None means every skill in the folder
 
     def prompt_and_tools(self) -> tuple[str, list]:
@@ -121,6 +122,31 @@ class ConfirmBuilding(AgentMiddleware):
         return await handler(request)
 
 
+class CompareFirst(AgentMiddleware):
+    """With two or more buildings found, refuse single look-ups until compare_buildings has been used.
+
+    Without this, "where am I less likely to be cold, A or B?" was answered from raw counts, which
+    make the bigger building look worse. After comparing, single look-ups are allowed again."""
+
+    async def awrap_tool_call(self, request, handler):
+        if request.tool_call["name"] == "get_building_history":
+            found, compared = set(), False
+            for m in reversed(request.state["messages"]):
+                if isinstance(m, HumanMessage):
+                    break
+                if isinstance(m, ToolMessage) and m.status != "error":
+                    compared |= m.name == "compare_buildings"
+                    building = json.loads(m.text)["building"] if m.name == "find_building" else None
+                    found |= {building["bin"]} if building else set()
+            if len(found - {None}) > 1 and not compared:
+                return ToolMessage(
+                    "Not looked up yet: two or more buildings were found. Call compare_buildings with all of "
+                    "them first, because raw counts make bigger buildings look worse. Judge by the rates per "
+                    "100 homes. Then look up one building only if you still need its details, such as years.",
+                    tool_call_id=request.tool_call["id"], name="get_building_history", status="error")
+        return await handler(request)
+
+
 @dataclass
 class Answer:
     text: str
@@ -158,6 +184,7 @@ async def ask(question: str, purpose: str = "manual", model: str = config.AGENT_
                     llm, [*await tools.list_tools(), *skill_tools], system_prompt=prompt,
                     middleware=[ModelCallLimitMiddleware(run_limit=config.MAX_MODEL_CALLS), money,
                                 *([ConfirmBuilding()] if setup.confirm else []),
+                                *([CompareFirst()] if setup.compare else []),
                                 *extra_middleware])
                 run = agent.astream(
                     {"messages": [{"role": "user", "content": question}]}, stream_mode="values",

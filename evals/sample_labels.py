@@ -13,7 +13,7 @@ from pathlib import Path
 
 from evals.evaluators import code
 from evals.evaluators.judge import records
-from evals.run import DEVELOPMENT, load
+from evals.run import load
 from nyc_checker.config import LOCAL_DIR
 
 SEEN = {"compare-3", "compare-7", "unsafe-2", "unsafe-3", "single-5", "unclear-1", "heat-2"}  # used to try the judge
@@ -53,7 +53,7 @@ def fresh(questions: dict, used: set[str]) -> list[dict]:
 
 def main() -> None:
     rng = random.Random(4)
-    questions = {q["id"]: q for q in load(DEVELOPMENT)}
+    questions = {q["id"]: q for q in load("questions-v4")}
     ids = sorted(set(questions) - SEEN)
     new = answers("phase4-dev")
     picked = [("phase4-dev", i, 0) for i in rng.sample(ids, 25)]

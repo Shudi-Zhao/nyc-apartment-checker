@@ -1,6 +1,6 @@
 ---
 name: compare-buildings
-description: Questions that compare, rank or choose between two or more buildings, on any topic.
+description: Every question that names two or more buildings, whatever the topic. Use this one even if the question is about heat.
 ---
 # Comparing buildings
 

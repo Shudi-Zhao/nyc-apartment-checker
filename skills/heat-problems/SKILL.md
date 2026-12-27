@@ -1,6 +1,6 @@
 ---
 name: heat-problems
-description: Only for questions about heat or hot water in one building. Not for violations in general.
+description: Only for questions about heat or hot water in one building. Not for violations in general, and never when the question names two buildings.
 ---
 # Heat and hot water in one building
 

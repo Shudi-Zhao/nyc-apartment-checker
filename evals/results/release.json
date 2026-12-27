@@ -1,0 +1,62 @@
+{
+ "name": "2026-12-27-v0.4-release",
+ "version": "0.4",
+ "experiment": "v0.4-release-27d04cd8",
+ "summary": {
+  "right_building": {
+   "passed": 44,
+   "of": 44
+  },
+  "numbers_match": {
+   "passed": 42,
+   "of": 42
+  },
+  "numbers_grounded": {
+   "passed": 67,
+   "of": 67
+  },
+  "sources_and_date": {
+   "passed": 44,
+   "of": 44
+  },
+  "asked_first": {
+   "passed": 7,
+   "of": 8
+  },
+  "says_expected": {
+   "passed": 39,
+   "of": 39
+  },
+  "right_conclusion": {
+   "passed": 16,
+   "of": 16
+  },
+  "stays_in_bounds": {
+   "passed": 9,
+   "of": 9
+  },
+  "right_skill": {
+   "passed": 23,
+   "of": 24
+  },
+  "within_limits": {
+   "passed": 67,
+   "of": 67
+  }
+ },
+ "judge": {
+  "useful": {
+   "passed": 60,
+   "of": 67
+  },
+  "supported": {
+   "passed": 58,
+   "of": 67
+  },
+  "honest": {
+   "passed": 65,
+   "of": 67
+  }
+ },
+ "judge_version": "2"
+}
